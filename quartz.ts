@@ -4,15 +4,41 @@ import * as ExternalPlugin from "./.quartz/plugins"
 // Site customisation that YAML can't express. Keep it short: everything else
 // lives in quartz.config.yaml.
 ExternalPlugin.Explorer({
-  // Runs in the browser after being turned into text, so it must not use
-  // anything defined outside the function.
+  // Both functions run in the browser after being turned into text, so they
+  // must not use anything defined outside themselves.
+
+  // Pages left out of the explorer, by file name (lowercase, without emoji).
   filterFn: (node) => {
-    const hidden = ["tags", "contact", "certifications"]
+    const hidden = ["tags"]
     const name = (node.slugSegment ?? "")
       .toLowerCase()
       .replace(/[^a-z0-9-]/g, "")
       .replace(/^-+/, "")
     return !hidden.includes(name)
+  },
+
+  // The main pages first, in this order (file names as above), then other
+  // pages, then folders; inside each group, newest first, then by title.
+  // (No named helper functions in here: the build wraps those in code the
+  // browser doesn't have.)
+  sortFn: (a, b) => {
+    if (a.isFolder !== b.isFolder) return a.isFolder ? 1 : -1
+    const pinned = ["resume", "certifications", "contact"]
+    const [rankA, rankB] = [a, b].map((node) => {
+      const name = (node.slugSegment ?? "")
+        .toLowerCase()
+        .replace(/[^a-z0-9-]/g, "")
+        .replace(/^-+/, "")
+      return pinned.includes(name) ? pinned.indexOf(name) : pinned.length
+    })
+    const [timeA, timeB] = [a, b].map((node) =>
+      typeof node.data?.date === "string" ? Date.parse(node.data.date) || 0 : 0,
+    )
+    return (
+      rankA - rankB ||
+      timeB - timeA ||
+      (a.displayName ?? "").localeCompare(b.displayName ?? "", undefined, { numeric: true })
+    )
   },
 })
 

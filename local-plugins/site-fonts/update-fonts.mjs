@@ -1,28 +1,47 @@
 // Copies the site's fonts from the Fontsource packages (installed in
 // local-plugins/node_modules) into fonts/, and writes src/fonts.css with their
 // @font-face rules. Run `npm run update-fonts` in local-plugins after changing
-// FONTS below or updating @fontsource/*, then `npm run build`, and commit
-// fonts/ and src/fonts.css.
+// FONTS below, updating @fontsource/*, or adding emojis to notes (after a
+// `git pull`), then `npm run build`, and commit fonts/ and src/fonts.css.
 //
-// Only the Latin and Latin Extended subsets are kept (English and French, with
-// accents); browsers download a file only when a page uses one of its
+// Text fonts: only the Latin and Latin Extended subsets (English and French,
+// with accents). Browsers download a file only when a page uses one of its
 // characters (unicode-range), and only the weights a page uses.
+//
+// Emojis: Noto Emoji, a one-colour emoji font that takes the text colour, so
+// emojis look the same on every system and match the site. Two kinds of file,
+// one weight (regular strokes, used for all text weights):
+// - small files holding only the emojis found in the notes and plugins
+//   (scanned below): what pages normally load;
+// - Fontsource's pieces of the whole font, for every other emoji, so one
+//   added later still shows in the same style (its piece, up to ~110 KB,
+//   loads only on pages that use it) until this script runs again.
+// Each character is in exactly one file's unicode-range, so a browser never
+// downloads a piece for an emoji that has a small file.
 import fs from "node:fs"
 import path from "node:path"
+import subsetFont from "subset-font"
 
 const FONTS = [
   { pkg: "ibm-plex-sans", styles: ["400", "400-italic", "600", "700"] },
   { pkg: "ibm-plex-mono", styles: ["400", "600"] },
 ]
 const SUBSETS = ["latin", "latin-ext"]
+// One emoji weight for all text: the files' weight is 400, used from 100 to 900
+const EMOJI_WEIGHT = "100 900"
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"))
+const root = path.join(here, "..", "..")
 const outDir = path.join(here, "fonts")
+const modules = path.join(here, "..", "node_modules", "@fontsource")
+const url = (file) => `url(/static/plugins/site-fonts/${file}) format('woff2')`
 
 fs.rmSync(outDir, { recursive: true, force: true })
 fs.mkdirSync(outDir)
 const rules = []
+
+// --- Text fonts
 for (const { pkg, styles } of FONTS) {
-  const pkgDir = path.join(here, "..", "node_modules", "@fontsource", pkg)
+  const pkgDir = path.join(modules, pkg)
   for (const style of styles) {
     const css = fs.readFileSync(path.join(pkgDir, `${style}.css`), "utf8")
     for (const block of css.split(/(?=\/\* )/)) {
@@ -31,18 +50,97 @@ for (const { pkg, styles } of FONTS) {
       const file = block.match(/url\(\.\/files\/([^)]+\.woff2)\)/)[1]
       fs.copyFileSync(path.join(pkgDir, "files", file), path.join(outDir, file))
       // woff2 only (every current browser), served from the site itself
-      rules.push(
-        block
-          .replace(/src: [^;]+;/, `src: url(/static/plugins/site-fonts/${file}) format('woff2');`)
-          .trim(),
-      )
+      rules.push(block.replace(/src: [^;]+;/, `src: ${url(file)};`).trim())
     }
   }
   fs.copyFileSync(path.join(pkgDir, "LICENSE"), path.join(outDir, `${pkg}-LICENSE.txt`))
 }
+
+// --- Emojis: which ones the site uses
+function walk(dir, test) {
+  if (!fs.existsSync(dir)) return []
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.name === "node_modules" || entry.name.startsWith(".")) return []
+    const full = path.join(dir, entry.name)
+    return entry.isDirectory() ? walk(full, test) : test(entry.name) ? [full] : []
+  })
+}
+const sources = [
+  ...walk(path.join(root, "content"), (name) => name.endsWith(".md")),
+  ...walk(path.join(root, "local-plugins"), (name) => /\.(tsx?|css)$/.test(name)),
+  path.join(root, "quartz.config.yaml"),
+]
+const used = new Set()
+for (const file of sources) {
+  const text = fs.readFileSync(file, "utf8")
+  for (const [char] of text.matchAll(/\p{Extended_Pictographic}|\p{Emoji_Component}/gu)) {
+    const cp = char.codePointAt(0)
+    // not digits, #, *, ©, ®: the text font has those; not the invisible
+    // joiner and variation selector, which every cut-down file gets anyway
+    if (cp > 0xff && cp !== 0xfe0f && cp !== 0x200d) used.add(cp)
+  }
+}
+
+// --- Emojis: Fontsource's pieces, and the cut-down files
+const emojiDir = path.join(modules, "noto-emoji")
+const parseRange = (range) =>
+  range.split(",").map((part) => {
+    const [from, to] = part.trim().replace(/^U\+/i, "").split("-")
+    return [parseInt(from, 16), parseInt(to ?? from, 16)]
+  })
+// sorted code points -> "U+1f4c4,U+1f4dc-1f4dd"
+function toRange(cps) {
+  const parts = []
+  for (let i = 0; i < cps.length; i++) {
+    let j = i
+    while (j + 1 < cps.length && cps[j + 1] === cps[j] + 1) j++
+    const hex = (cp) => cp.toString(16)
+    parts.push(j > i ? `U+${hex(cps[i])}-${hex(cps[j])}` : `U+${hex(cps[i])}`)
+    i = j
+  }
+  return parts.join(",")
+}
+const fallback = []
+const small = []
+const emojiCss = fs.readFileSync(path.join(emojiDir, "400.css"), "utf8")
+for (const block of emojiCss.split(/(?=\/\* )/)) {
+  if (!block.includes("@font-face")) continue
+  const file = block.match(/url\(\.\/files\/([^)]+\.woff2)\)/)[1]
+  const ranges = parseRange(block.match(/unicode-range: ([^;]+);/)[1])
+  const all = ranges.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, k) => a + k))
+  const inPiece = all.filter((cp) => used.has(cp))
+  const rest = all.filter((cp) => !used.has(cp))
+  const face = (name, range) =>
+    `@font-face {\n  font-family: 'Noto Emoji';\n  font-style: normal;\n  font-display: swap;\n  font-weight: ${EMOJI_WEIGHT};\n  src: ${url(name)};\n  unicode-range: ${range};\n}`
+
+  // the piece itself, for the emojis the site doesn't use yet
+  if (rest.length > 0) {
+    fs.copyFileSync(path.join(emojiDir, "files", file), path.join(outDir, file))
+    fallback.push(`/* ${file}: other emojis */\n${face(file, toRange(rest))}`)
+  }
+  // a small file with only the emojis in use
+  if (inPiece.length > 0) {
+    const name = file.replace("-normal.woff2", "-site.woff2")
+    const text = String.fromCodePoint(...inPiece, 0xfe0f, 0x200d)
+    const source = fs.readFileSync(path.join(emojiDir, "files", file))
+    const font = await subsetFont(source, text, { targetFormat: "woff2" })
+    fs.writeFileSync(path.join(outDir, name), font)
+    small.push(`/* ${name}: the emojis the site uses */\n${face(name, toRange(inPiece))}`)
+  }
+}
+fs.copyFileSync(path.join(emojiDir, "LICENSE"), path.join(outDir, "noto-emoji-LICENSE.txt"))
+rules.push(...fallback, ...small)
+
 fs.writeFileSync(
   path.join(here, "src", "fonts.css"),
   `/* Generated by update-fonts.mjs from Fontsource (OFL-1.1). Don't edit by hand. */\n${rules.join("\n")}\n`,
 )
 const size = fs.readdirSync(outDir).reduce((n, f) => n + fs.statSync(path.join(outDir, f)).size, 0)
-console.log(`${rules.length} @font-face rules, fonts/ is ${(size / 1024).toFixed(0)} KB`)
+const smallSize = fs
+  .readdirSync(outDir)
+  .filter((f) => f.endsWith("-site.woff2"))
+  .reduce((n, f) => n + fs.statSync(path.join(outDir, f)).size, 0)
+console.log(
+  `${rules.length} @font-face rules, fonts/ is ${(size / 1024).toFixed(0)} KB; ` +
+    `${used.size} emojis in use, their files ${(smallSize / 1024).toFixed(0)} KB`,
+)

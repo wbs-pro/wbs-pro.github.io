@@ -153,8 +153,11 @@ shows each option's description on hover.
 - Turn a feature off: set its plugin's `enabled: false`.
 - Move a sidebar item: change its plugin's `layout.position` (`left`, `right`,
   `beforeBody`, `afterBody`, `footer`) and `priority` (lower comes first).
-- Hide a page from the explorer only: add its file name (lowercase, no emoji)
-  to the `hidden` list in `quartz.ts`. To hide it everywhere use `unlisted: true`.
+- Explorer order and hidden pages: `quartz.ts`. `pinned` lists the pages
+  shown first, in order (Resume, Certifications, Contact); then come other
+  pages, then folders, each group newest first. `hidden` lists pages left
+  out of the explorer. Both use file names in lowercase without emoji. To
+  hide a page everywhere use `unlisted: true`.
 - Extra CSS: `quartz/styles/custom.scss`. Its rules win over plugin styles.
 
 ### The site's look
@@ -177,13 +180,29 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   `site-fonts/update-fonts.mjs`, install the matching `@fontsource/<font>`
   package in `local-plugins`, run `npm run update-fonts` and `npm run build`
   there, and update `typography` in the config.
+- Emojis: the same plugin serves Noto Emoji, a one-colour emoji font, so
+  emojis look the same on Windows, Mac and phones and take the text colour.
+  The emojis used in the notes have small files of their own (18 KB in all);
+  any other emoji loads its piece of the full font (up to 110 KB) and still
+  shows correctly. After adding new emojis to notes, `git pull` and run
+  `npm run update-fonts` in `local-plugins` to give them small files too
+  (optional). The `emoji-text` plugin removes the invisible "show in colour"
+  character (U+FE0F) that some emojis carry, at build time only; the notes
+  don't change.
+- Logos: GitHub and LinkedIn links in the footer and the home page buttons
+  show the site's logo (Bootstrap Icons), the footer's Contact link an
+  envelope. They are drawn in `custom.scss` (section "Site logos"), matched
+  by the link's address, so no note needs changing.
 - `quartz/styles/custom.scss`: the design rules (at the top of the file:
   spacing scale, control size, corners, highlight rings, which font for
   what), then shapes and details in sections: layout, the faint grid
   behind the page, headings, links, code and tables, tags, sidebar labels,
-  search box with its "Ctrl K" hint, square icon buttons, explorer rows, the
-  table of contents (sections not reached yet are dimmed and the one being
-  read is marked on its left rail), footer and callouts (including `wip`).
+  search box with its "Ctrl K" hint, square icon buttons, the explorer (a
+  folder's row opens its page; its arrow, a button of its own, opens or closes
+  it; names line up in one column), the table of contents (sections not
+  reached yet are dimmed and the one being read is marked on its left rail),
+  footer, callouts (including `wip`), logos and scrollbars (thin, in the
+  theme's grays).
 - Also in `quartz.config.yaml`: "No backlinks found" (`backlinks` →
   `hideWhenEmpty: false`).
 
@@ -271,7 +290,7 @@ stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
 `contact-form` and `resume` are described above (Contact form, Resume),
 `site-fonts` and `profile` in "The site's look" and "Site title, tagline
-and home page". `security-txt` writes `/.well-known/security.txt` (see
+and home page", `emoji-text` there too. `security-txt` writes `/.well-known/security.txt` (see
 Security). The tour opens only from the ⓘ button.
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,

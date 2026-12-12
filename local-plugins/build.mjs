@@ -63,7 +63,7 @@ for (const dir of plugins) {
     path.join(dir, "dist", "index.d.ts"),
     `import type { QuartzComponentConstructor } from "@quartz-community/types"\n` +
       names.map((name) => `export declare const ${name}: QuartzComponentConstructor\n`).join("") +
-      (manifest.category === "emitter"
+      (manifest.category !== "component"
         ? "declare const plugin: () => unknown\nexport default plugin\n"
         : ""),
   )

@@ -361,6 +361,10 @@ plugins:
       policy: ""
       validDays: 180
     order: 50
+  - source: ./local-plugins/emoji-text
+    enabled: true
+    options: {}
+    order: 50
 layout:
   groups:
     toolbar:

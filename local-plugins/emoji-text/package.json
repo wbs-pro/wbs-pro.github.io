@@ -1,0 +1,27 @@
+{
+  "name": "emoji-text",
+  "version": "1.0.0",
+  "description": "Lets every emoji use the site's one-colour emoji font: removes the colour-emoji request (U+FE0F) from notes as they are built.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "emoji-text",
+    "displayName": "One-colour emojis",
+    "category": "transformer",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {}
+  }
+}

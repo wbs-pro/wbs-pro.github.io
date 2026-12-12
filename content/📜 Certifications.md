@@ -1,5 +1,5 @@
 ---
-title: Certifications & Training
+title: 📜 Certifications & Training
 draft: false
 permalink: certifications
 date: 2025-03-18

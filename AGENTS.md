@@ -4,7 +4,11 @@ This repository is a personal website (https://wbs-pro.github.io) built with
 Quartz 5, a static site generator for Markdown notes. It is a copy of upstream
 `jackyzha0/quartz` (remote `upstream`, branch `v5`) plus the site's own
 content and settings. Read `MAINTAINING.md` first: it is the owner's manual and
-lists which files belong to the site and which to upstream.
+lists which files belong to the site and which to upstream. The owner reads
+it in Obsidian: after changing it, if the vault exists on this machine, copy
+it to `Documents\Obsidian\Portfolio\_Site manual\Owner's manual.md` (keep that
+note's frontmatter and first callout), and keep the task list in
+`_Site manual\🧭 Start here.md` in step.
 
 ## Rules
 
@@ -56,7 +60,11 @@ viewer on the resume page; the deploy workflow fetches `/resume.pdf` from
 Reactive Resume), `profile` (tagline under the title, schema.org Person on
 the home page), and two emitters (`default` export, `category: emitter`):
 `site-fonts` (serves the woff2 fonts; regenerate with `npm run update-fonts`)
-and `security-txt` (`/.well-known/security.txt`). Quartz places one component per plugin, so new features
+and `security-txt` (`/.well-known/security.txt`), and one transformer,
+`emoji-text` (removes U+FE0F at build time so every emoji uses the site's
+one-colour emoji font). Explorer order and filter: `quartz.ts`; its
+functions run in the browser after `toString()`, so no named inner functions
+(the build wraps them in an `__name` helper the browser lacks). Quartz places one component per plugin, so new features
 get their own folder. Follow the design rules at the top of
 `quartz/styles/custom.scss` in plugin CSS.
 
