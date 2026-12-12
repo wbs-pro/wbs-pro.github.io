@@ -1,0 +1,65 @@
+# Instructions for AI assistants
+
+This repository is a personal website (https://wbs-pro.github.io) built with
+Quartz 5, a static site generator for Markdown notes. It is a copy of upstream
+`jackyzha0/quartz` (remote `upstream`, branch `v5`) plus the site's own
+content and settings. Read `MAINTAINING.md` first: it is the owner's manual and
+lists which files belong to the site and which to upstream.
+
+## Rules
+
+- **Never edit files under `quartz/`, `docs/`, `package.json`,
+  `package-lock.json` or upstream workflows.** They come from upstream and are
+  replaced by `npx quartz upgrade`. Change the site through:
+  1. `quartz.config.yaml` (settings, plugins, layout; schema in
+     `quartz/plugins/quartz-plugins.schema.json`),
+  2. `quartz.ts` (callback options YAML can't express; keep it minimal),
+  3. `quartz/styles/custom.scss` (CSS overrides; the one upstream file meant
+     for editing),
+  4. a plugin in `local-plugins/`.
+- Look for an existing option or community plugin (`docs/plugins/`,
+  `npx quartz plugin list`) before writing code.
+- `content/` is the owner's Obsidian vault. Don't reformat notes or change
+  their wording unless asked. Pages with `permalink:` keep URLs from the old
+  site; don't remove them.
+- Everything in this repository is public. Don't add secrets.
+- Work on a branch; `v5` is deployed on every push. Don't push or force-push
+  without being asked.
+
+## Commands
+
+```shell
+npm ci && npm run install-plugins   # setup (install-plugins also links local-plugins/)
+npx quartz build --serve            # preview at http://localhost:8080
+npx quartz build                    # build into public/
+npm test                            # upstream test suite
+npx prettier . --check              # formatting
+cd local-plugins && npm run build && npm run check   # after editing a local plugin
+```
+
+`npm run check` currently fails on `Duplicate identifier 'SortDirection'` in
+the generated `.quartz/plugins/index.ts`: an upstream 5.5 bug, not caused by
+this site.
+
+## Local plugins (`local-plugins/`)
+
+One folder per component plugin: `scroll-to-top`, `onboarding-tour`
+(driver.js), `gallery`, `page-stats`. Quartz places one component per plugin,
+so new features get their own folder.
+
+- `src/index.tsx` exports the component constructor by the name in
+  `package.json` → `quartz.components` (Quartz loads it from the `./components`
+  export).
+- Browser code lives in `src/*.client.ts` and is imported as
+  `inline:./x.client.ts`; `build.mjs` bundles it to a string used as
+  `afterDOMLoaded`. Set up per page in a `nav` listener and register removal
+  with `window.addCleanup` (SPA navigation replaces the page without reload).
+- `dist/` is committed and used as-is by CI. Rebuild after any `src/` change.
+- Register a new plugin with `npx quartz plugin add ./local-plugins/<name>`.
+
+## Deployment
+
+`.github/workflows/deploy-site.yaml` builds on push/PR to `v5` and deploys
+pushes to GitHub Pages. It runs `npm run install-plugins`, not
+`npx quartz plugin install`: the lockfile stores local plugins by absolute
+Windows path, which doesn't exist in CI.
