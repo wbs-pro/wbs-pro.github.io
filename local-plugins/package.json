@@ -14,7 +14,7 @@
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/noto-emoji": "^5.3.3",
     "bootstrap-icons": "^1.13.2",
-    "intro.js": "7.2.0",
+    "intro.js": "8.7.0",
     "opentype.js": "^2.0.2",
     "subset-font": "^2.10.0"
   }

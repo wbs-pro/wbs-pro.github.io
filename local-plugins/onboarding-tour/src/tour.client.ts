@@ -1,6 +1,8 @@
 import introJs from "intro.js"
 
-type Step = { element?: HTMLElement; title: string; intro: string; position?: string }
+// intro.js 8 has no exported name for this; "floating" is a centred box without a target
+type TooltipPosition = "floating" | "top" | "bottom" | "left" | "right"
+type Step = { element?: HTMLElement; title: string; intro: string; position?: TooltipPosition }
 
 function isShown(element: Element | null): element is HTMLElement {
   return element instanceof HTMLElement && element.getClientRects().length > 0
@@ -23,9 +25,9 @@ function buildSteps(mobile: boolean): Step[] {
   const explorer = narrow ? menuButton : document.querySelector(".explorer .desktop-explorer")
   const steps: (Step | null)[] = [
     {
-      title: "👋 Welcome",
-      intro: "Let me show you around this digital garden!",
-      position: "center",
+      title: "🧭 Welcome",
+      intro: "A quick look around Field Notes: where things are and how to find them.",
+      position: "floating",
     },
     {
       element: document.querySelector(".search-button") as HTMLElement,
@@ -94,7 +96,7 @@ function labelTour(current: number) {
 function startTour() {
   // Phone wording ("Tap …"), at the same width as on the v4 site.
   const mobile = window.innerWidth <= 768
-  const tour = introJs().setOptions({
+  const tour = introJs.tour().setOptions({
     steps: buildSteps(mobile),
     showProgress: false,
     showBullets: true,
@@ -102,7 +104,10 @@ function startTour() {
     exitOnEsc: true,
     disableInteraction: true,
     helperElementPadding: 12,
-    tooltipPosition: "auto",
+    // where a tooltip goes when its step names no position; it moves to the
+    // next side in positionPrecedence if it doesn't fit
+    tooltipPosition: "bottom",
+    autoPosition: true,
     positionPrecedence: ["bottom", "top", "right", "left"],
     showStepNumbers: false,
     keyboardNavigation: true,
@@ -112,10 +117,9 @@ function startTour() {
     nextLabel: "Next →",
     prevLabel: "← Back",
     overlayOpacity: 0.5,
-    tooltipOffset: 10,
-  } as Parameters<ReturnType<typeof introJs>["setOptions"]>[0])
+  })
 
-  tour.onbeforechange((element) => {
+  tour.onBeforeChange((element) => {
     // intro.js places its highlight by page position and doesn't follow a
     // sticky bar (the phone header): go back to the top, where the bar is in
     // its normal place, before such a step is shown.
@@ -125,8 +129,8 @@ function startTour() {
     return true
   })
 
-  tour.onafterchange(function (element) {
-    labelTour(this.currentStep() ?? 0)
+  tour.onAfterChange((element) => {
+    labelTour(tour.getCurrentStep() ?? 0)
 
     // Bring the highlighted element into view if it is off screen.
     if (element && element !== document.body) {
@@ -145,7 +149,7 @@ function startTour() {
     if (!prev) return
     const button = prev.cloneNode(true) as HTMLElement
     prev.replaceWith(button)
-    if (this.currentStep() === 0) {
+    if (tour.getCurrentStep() === 0) {
       button.textContent = "Exit"
       button.classList.remove("introjs-disabled")
       button.addEventListener("click", () => tour.exit(true))
@@ -155,7 +159,7 @@ function startTour() {
     }
   })
 
-  tour.onexit(() => {
+  tour.onExit(() => {
     if (mobile && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" })
   })
 

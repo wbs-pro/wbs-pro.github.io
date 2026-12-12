@@ -229,7 +229,7 @@
     U+1f3df-1f3e6, U+1f3e8-1f3ed, U+1f3ef-1f3f0, U+1f488, U+1f492, U+1f4ba, U+1f54b-1f54d,
     U+1f5fa-1f5ff, U+1f681-1f6a2, U+1f6a4-1f6a8, U+1f6b2, U+1f6d1, U+1f6d5-1f6d6, U+1f6dd-1f6df,
     U+1f6e2-1f6e5, U+1f6e9, U+1f6eb-1f6ec, U+1f6f3-1f6f6, U+1f6f8, U+1f6fa-1f6fb, U+1f9bc-1f9bd,
-    U+1f9ed, U+1f9f3, U+1fa7c;
+    U+1f9f3, U+1fa7c;
 }
 /* noto-emoji-6-400-normal.woff2: other emojis */
 @font-face {
@@ -339,5 +339,5 @@
     U+2699, U+26a1, U+2705, U+2728, U+2753, U+2764, U+1f30d, U+1f310, U+1f3a8, U+1f3af, U+1f3d7,
     U+1f427, U+1f4a1, U+1f4ac, U+1f4bc, U+1f4bf, U+1f4c2, U+1f4c4, U+1f4ca, U+1f4cd, U+1f4da,
     U+1f4dc-1f4dd, U+1f4e7, U+1f50d, U+1f512, U+1f51d, U+1f528, U+1f5a5, U+1f5c3, U+1f680, U+1f6e0,
-    U+1f916, U+1f9e9-1f9ea, U+1f9f0, U+1fa9f;
+    U+1f916, U+1f9e9-1f9ea, U+1f9ed, U+1f9f0, U+1fa9f;
 }

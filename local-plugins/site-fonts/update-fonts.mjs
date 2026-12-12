@@ -70,6 +70,7 @@ const ICONS = {
   "🌍": "globe-europe-africa",
   "📊": "bar-chart",
   // the help tour and post details
+  "🧭": "compass", // tour welcome
   "🔍": "search",
   "📂": "folder2-open",
   "❓": "question-circle",

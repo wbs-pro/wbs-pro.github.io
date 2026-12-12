@@ -4,8 +4,8 @@ import css from "./tour.css"
 import script from "inline:./tour.client.ts"
 
 // ⓘ button next to the theme toggle. It starts a guided tour of the site
-// (intro.js, bundled: no CDN), which also opens by itself on a reader's first
-// visit. The tour's steps are in tour.client.ts.
+// (intro.js 8, bundled: no CDN). It opens only from this button. The tour's
+// steps are in tour.client.ts.
 export const OnboardingTour = (() => {
   const OnboardingTour: QuartzComponent = () => (
     <button type="button" class="tour-button" aria-label="Start site tutorial">

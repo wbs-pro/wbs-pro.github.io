@@ -52,7 +52,7 @@ this site.
 ## Local plugins (`local-plugins/`)
 
 One folder per component plugin: `scroll-to-top`, `onboarding-tour`
-(intro.js 7.2.0, bundled), `gallery`, `page-stats` (writes into the footer's
+(intro.js 8.7.0, bundled; its v8 theme variables are mapped to the site's colours in `tour.css`), `gallery`, `page-stats` (writes into the footer's
 first line), `last-updated`, `explorer-helpers` (script only: saves folders
 opened by name, closes the small-screen menu), `contact-form` (posts to the
 form service in its `action` option; Formspree), `resume` (buttons and PDF

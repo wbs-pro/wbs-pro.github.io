@@ -390,12 +390,24 @@ Incoming"). Then `git add` the files and `git commit`. To abandon a merge:
 - **GitHub** sends Dependabot alerts and opens a PR when a dependency has a
   known vulnerability; merge those PRs after the PR's checks pass.
 - Monthly, Dependabot also opens PRs for `local-plugins` (intro.js, the
-  Fontsource font packages; after one of those, run `npm run update-fonts`
-  there and commit) and for the
-  workflow actions. intro.js is pinned to 7.2.0, the version the site has
-  always used: before merging a PR for a newer major version, preview the
-  site and click through the tour (ⓘ button). intro.js is AGPL-3.0, which is
-  fine for this public, open-source site.
+  Fontsource font packages, Bootstrap Icons) and for the workflow actions.
+  A `local-plugins` PR only changes `package.json` and the lockfile: the
+  site uses the committed `dist/` and `fonts/`, so its green check proves
+  little and merging it alone changes nothing on the site. To take one:
+
+  ```shell
+  gh pr checkout <number>
+  cd local-plugins
+  npm ci
+  npm run update-fonts   # only for font or icon packages
+  npm run build && npm run check
+  ```
+
+  Preview the site (for intro.js, click through the tour: ⓘ button, in
+  light and dark), commit `dist/` (and `fonts/`) to the PR's branch, push,
+  then merge. intro.js is pinned to an exact version (8.7.0); it is
+  AGPL-3.0, which is fine for this public, open-source site.
+
 - Quartz's own dependencies are updated by upgrading Quartz (above), not by
   Dependabot, so they don't conflict with upgrades.
 - Check by hand any time:

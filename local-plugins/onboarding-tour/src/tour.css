@@ -18,6 +18,29 @@
 
 /* intro.js in the site's colours and fonts. Loaded after intro.js's own
    stylesheet (see index.tsx), so these rules win. */
+
+/* intro.js 8 colours its parts with these variables, set by its "light" or
+   "dark" theme class on the tour's wrapper (div.introjs-tour). The site's
+   colours replace both, so the tour follows the site's own light/dark switch
+   (the doubled class outranks intro.js's own rule). */
+.introjs-light.introjs-light,
+.introjs-dark.introjs-dark {
+  --introjs-bg: var(--light);
+  --introjs-color: var(--darkgray);
+  --introjs-arrow-color: var(--light);
+  --introjs-overlay-bg: rgb(5, 10, 16);
+  --introjs-btn-bg: transparent;
+  --introjs-btn-color: var(--darkgray);
+  --introjs-btn-border: var(--lightgray);
+  --introjs-btn-hover-bg: transparent;
+  --introjs-btn-hover-color: var(--secondary);
+  --introjs-btn-focus-bg: transparent;
+  --introjs-btn-focus-color: var(--secondary);
+  --introjs-btn-active-bg: transparent;
+  --introjs-btn-active-color: var(--secondary);
+  --introjs-btn-active-border: var(--secondary);
+  --introjs-btn-textShadow: transparent;
+}
 .introjs-tooltip {
   background-color: var(--light);
   color: var(--darkgray);
