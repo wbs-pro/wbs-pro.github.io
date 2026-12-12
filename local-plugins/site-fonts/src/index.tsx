@@ -1,10 +1,11 @@
 // Serves the site's fonts from the site itself: no request to Google, files
 // ~4x smaller than the TTFs Quartz's own self-hosting downloads (woff2, Latin
-// and Latin Extended only), plus Noto Emoji so emojis look the same on every
-// system. The font names are set in quartz.config.yaml ->
+// and Latin Extended only), plus two fonts so emojis look the same on every
+// system: "Site Icons" (emojis drawn as Bootstrap Icons) and Noto Emoji (the
+// others, in one colour). The font names are set in quartz.config.yaml ->
 // configuration.theme.typography; with fontOrigin "local" Quartz uses those
-// names and loads nothing itself. This plugin adds "Noto Emoji" right after
-// each of them, so characters the text font lacks (emojis) come from it.
+// names and loads nothing itself. This plugin adds the two emoji fonts right
+// after each of them, so characters the text font lacks come from them.
 //
 // fonts/ and fonts.css come from update-fonts.mjs (see that file to change
 // fonts or weights, or after adding emojis to notes).
@@ -14,6 +15,8 @@ import fontFaces from "./fonts.css"
 const FONT_DIR = "site-fonts"
 // Body text font, needed for the first paint of every page.
 const PRELOAD = "ibm-plex-sans-latin-400-normal.woff2"
+// Emojis listed in update-fonts.mjs (ICONS) as Bootstrap Icons, then the rest
+const ICONS = "Site Icons"
 const EMOJI = "Noto Emoji"
 const SANS = `system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`
 const MONO = `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
@@ -30,7 +33,7 @@ function fontVariables(typography: Record<string, Font>): string {
     const name = fontName(typography[key])
     if (!name) return []
     const fallback = key === "code" || /mono/i.test(name) ? MONO : SANS
-    return [`--${variable}:"${name}","${EMOJI}",${fallback}`]
+    return [`--${variable}:"${name}","${ICONS}","${EMOJI}",${fallback}`]
   })
   // doubled :root: wins over Quartz's own definition, wherever it comes in the page.
   // Quartz also gives headings the bare header font name (no emoji font after

@@ -180,19 +180,24 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   `site-fonts/update-fonts.mjs`, install the matching `@fontsource/<font>`
   package in `local-plugins`, run `npm run update-fonts` and `npm run build`
   there, and update `typography` in the config.
-- Emojis: the same plugin serves Noto Emoji, a one-colour emoji font, so
-  emojis look the same on Windows, Mac and phones and take the text colour.
-  The emojis used in the notes have small files of their own (18 KB in all);
-  any other emoji loads its piece of the full font (up to 110 KB) and still
-  shows correctly. After adding new emojis to notes, `git pull` and run
-  `npm run update-fonts` in `local-plugins` to give them small files too
-  (optional). The `emoji-text` plugin removes the invisible "show in colour"
-  character (U+FE0F) that some emojis carry, at build time only; the notes
-  don't change.
+- Emojis: the same plugin shows the emojis in the notes as line icons from
+  Bootstrap Icons (MIT), the set the GitHub and LinkedIn logos come from, so
+  every emoji looks the same on Windows, Mac and phones and takes the text
+  colour. Which icon replaces which emoji is the `ICONS` list in
+  `site-fonts/update-fonts.mjs` (names: https://icons.getbootstrap.com); the
+  plugin turns them into one small font, `site-icons.woff2` (8 KB). An emoji
+  not in the list (such as 👋 and 👿) falls back to Noto Emoji, a one-colour
+  emoji font: the ones used in the notes have small files of their own, any
+  other loads its piece of the full font (up to 110 KB). After adding new
+  emojis to notes, `git pull`, add them to `ICONS` if you want an icon, and
+  run `npm run update-fonts` then `npm run build` in `local-plugins`. To make
+  the icons bigger or move them, change `ICON_LOOK` there. The `emoji-text`
+  plugin removes the invisible "show in colour" character (U+FE0F) that
+  some emojis carry, at build time only; the notes don't change.
 - Logos: GitHub and LinkedIn links in the footer and the home page buttons
-  show the site's logo (Bootstrap Icons), the footer's Contact link an
-  envelope. They are drawn in `custom.scss` (section "Site logos"), matched
-  by the link's address, so no note needs changing.
+  show their logo, the Contact links an envelope (all Bootstrap Icons). They
+  are drawn in `custom.scss` (section "Site logos"), matched by the link's
+  address, so no note needs changing.
 - `quartz/styles/custom.scss`: the design rules (at the top of the file:
   spacing scale, control size, corners, highlight rings, which font for
   what), then shapes and details in sections: layout, the faint grid

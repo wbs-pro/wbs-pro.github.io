@@ -8,7 +8,14 @@
 // with accents). Browsers download a file only when a page uses one of its
 // characters (unicode-range), and only the weights a page uses.
 //
-// Emojis: Noto Emoji, a one-colour emoji font that takes the text colour, so
+// Icons: emojis listed in ICONS below are drawn as Bootstrap Icons (outline
+// style, like the site's GitHub and LinkedIn logos) by "Site Icons", a font
+// made here that maps each emoji to its icon. Notes keep their emojis (and
+// Obsidian shows them as usual); on the site they look like one icon set. To
+// change an icon or add one, edit ICONS (names: https://icons.getbootstrap.com)
+// and run this script.
+//
+// Other emojis: Noto Emoji, a one-colour emoji font that takes the text colour, so
 // emojis look the same on every system and match the site. Two kinds of file,
 // one weight (regular strokes, used for all text weights):
 // - small files holding only the emojis found in the notes and plugins
@@ -21,6 +28,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import subsetFont from "subset-font"
+import { buildIconFont } from "./lib/icon-font.mjs"
 
 const FONTS = [
   { pkg: "ibm-plex-sans", styles: ["400", "400-italic", "600", "700"] },
@@ -29,6 +37,50 @@ const FONTS = [
 const SUBSETS = ["latin", "latin-ext"]
 // One emoji weight for all text: the files' weight is 400, used from 100 to 900
 const EMOJI_WEIGHT = "100 900"
+// emoji -> Bootstrap Icons name (outline). Emojis not listed use Noto Emoji.
+const ICONS = {
+  // pages and navigation
+  "📄": "file-earmark-person", // Resume
+  "📜": "award", // Certifications & Training
+  "📧": "envelope", // Contact
+  "📝": "journal-text", // Blog
+  "🧰": "tools", // Knowledge Base
+  "🧪": "flask", // Projects & labs
+  "📍": "geo-alt",
+  // blog posts
+  "🏗": "cone-striped",
+  "💡": "lightbulb",
+  "🎯": "bullseye",
+  "🔝": "arrow-up-square",
+  "🧩": "puzzle",
+  "🚀": "rocket-takeoff",
+  // knowledge base sections
+  "💿": "disc",
+  "🐧": "tux",
+  "🪟": "windows",
+  "🤖": "android2",
+  "🗃": "archive",
+  "🛠": "wrench-adjustable",
+  "🌐": "globe",
+  "🖥": "display",
+  "🔒": "lock",
+  "⚙": "gear",
+  "🌍": "globe-europe-africa",
+  "📊": "bar-chart",
+  // the help tour and post details
+  "🔍": "search",
+  "📂": "folder2-open",
+  "❓": "question-circle",
+  "✨": "stars",
+  "🔨": "hammer",
+  "🎨": "palette",
+  "⚡": "lightning",
+  "✅": "check-circle",
+  "📚": "book",
+  "❤": "heart",
+}
+// size of an icon, how far it sits below the baseline, width it takes (in em)
+const ICON_LOOK = { scale: 0.92, shift: 0.14, advance: 1.25 }
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"))
 const root = path.join(here, "..", "..")
 const outDir = path.join(here, "fonts")
@@ -81,6 +133,15 @@ for (const file of sources) {
   }
 }
 
+// --- Icons
+const iconsDir = path.join(here, "..", "node_modules", "bootstrap-icons")
+const icons = await buildIconFont(iconsDir, ICONS, ICON_LOOK)
+if (icons.missing.length > 0)
+  throw new Error(`Unknown Bootstrap Icons names: ${icons.missing.join(", ")}`)
+fs.writeFileSync(path.join(outDir, "site-icons.woff2"), icons.woff2)
+fs.copyFileSync(path.join(iconsDir, "LICENSE"), path.join(outDir, "bootstrap-icons-LICENSE.txt"))
+const iconCps = new Set(icons.codepoints)
+
 // --- Emojis: Fontsource's pieces, and the cut-down files
 const emojiDir = path.join(modules, "noto-emoji")
 const parseRange = (range) =>
@@ -107,7 +168,9 @@ for (const block of emojiCss.split(/(?=\/\* )/)) {
   if (!block.includes("@font-face")) continue
   const file = block.match(/url\(\.\/files\/([^)]+\.woff2)\)/)[1]
   const ranges = parseRange(block.match(/unicode-range: ([^;]+);/)[1])
-  const all = ranges.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, k) => a + k))
+  const all = ranges
+    .flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, k) => a + k))
+    .filter((cp) => !iconCps.has(cp)) // drawn by Site Icons
   const inPiece = all.filter((cp) => used.has(cp))
   const rest = all.filter((cp) => !used.has(cp))
   const face = (name, range) =>
@@ -129,7 +192,11 @@ for (const block of emojiCss.split(/(?=\/\* )/)) {
   }
 }
 fs.copyFileSync(path.join(emojiDir, "LICENSE"), path.join(outDir, "noto-emoji-LICENSE.txt"))
-rules.push(...fallback, ...small)
+rules.push(
+  ...fallback,
+  ...small,
+  `/* site-icons.woff2: emojis drawn as Bootstrap Icons */\n@font-face {\n  font-family: 'Site Icons';\n  font-style: normal;\n  font-display: swap;\n  font-weight: ${EMOJI_WEIGHT};\n  src: ${url("site-icons.woff2")};\n  unicode-range: ${toRange(icons.codepoints)};\n}`,
+)
 
 fs.writeFileSync(
   path.join(here, "src", "fonts.css"),
@@ -142,5 +209,6 @@ const smallSize = fs
   .reduce((n, f) => n + fs.statSync(path.join(outDir, f)).size, 0)
 console.log(
   `${rules.length} @font-face rules, fonts/ is ${(size / 1024).toFixed(0)} KB; ` +
-    `${used.size} emojis in use, their files ${(smallSize / 1024).toFixed(0)} KB`,
+    `${used.size} emojis in use: ${iconCps.size} as icons (${(icons.woff2.length / 1024).toFixed(0)} KB), ` +
+    `the others in ${(smallSize / 1024).toFixed(0)} KB`,
 )

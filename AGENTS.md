@@ -59,10 +59,12 @@ form service in its `action` option; Formspree), `resume` (buttons and PDF
 viewer on the resume page; the deploy workflow fetches `/resume.pdf` from
 Reactive Resume), `profile` (tagline under the title, schema.org Person on
 the home page), and two emitters (`default` export, `category: emitter`):
-`site-fonts` (serves the woff2 fonts; regenerate with `npm run update-fonts`)
+`site-fonts` (serves the woff2 fonts and draws emojis as Bootstrap Icons
+through a generated "Site Icons" font, `ICONS` map in `update-fonts.mjs`,
+Noto Emoji for the rest; regenerate with `npm run update-fonts`)
 and `security-txt` (`/.well-known/security.txt`), and one transformer,
 `emoji-text` (removes U+FE0F at build time so every emoji uses the site's
-one-colour emoji font). Explorer order and filter: `quartz.ts`; its
+one-colour fonts). Explorer order and filter: `quartz.ts`; its
 functions run in the browser after `toString()`, so no named inner functions
 (the build wraps them in an `__name` helper the browser lacks). Quartz places one component per plugin, so new features
 get their own folder. Follow the design rules at the top of

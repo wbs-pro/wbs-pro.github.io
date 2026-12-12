@@ -308,36 +308,7 @@
   font-display: swap;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-2-400-site.woff2) format("woff2");
-  unicode-range: U+20e3, U+2197, U+2705, U+2753, U+2764, U+1f310, U+1f51d;
-}
-/* noto-emoji-3-400-site.woff2: the emojis the site uses */
-@font-face {
-  font-family: "Noto Emoji";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url(/static/plugins/site-fonts/noto-emoji-3-400-site.woff2) format("woff2");
-  unicode-range:
-    U+2699, U+1f4a1, U+1f4bf, U+1f4c2, U+1f4c4, U+1f4ca, U+1f4cd, U+1f4da, U+1f4dc-1f4dd, U+1f4e7,
-    U+1f50d, U+1f512, U+1f528, U+1f5a5, U+1f5c3, U+1f6e0, U+1f9ea, U+1f9f0, U+1fa9f;
-}
-/* noto-emoji-4-400-site.woff2: the emojis the site uses */
-@font-face {
-  font-family: "Noto Emoji";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url(/static/plugins/site-fonts/noto-emoji-4-400-site.woff2) format("woff2");
-  unicode-range: U+1f3a8, U+1f3af, U+1f9e9;
-}
-/* noto-emoji-5-400-site.woff2: the emojis the site uses */
-@font-face {
-  font-family: "Noto Emoji";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url(/static/plugins/site-fonts/noto-emoji-5-400-site.woff2) format("woff2");
-  unicode-range: U+1f310, U+1f3d7, U+1f680;
+  unicode-range: U+20e3, U+2197;
 }
 /* noto-emoji-6-400-site.woff2: the emojis the site uses */
 @font-face {
@@ -348,24 +319,6 @@
   src: url(/static/plugins/site-fonts/noto-emoji-6-400-site.woff2) format("woff2");
   unicode-range: U+1f37a;
 }
-/* noto-emoji-7-400-site.woff2: the emojis the site uses */
-@font-face {
-  font-family: "Noto Emoji";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url(/static/plugins/site-fonts/noto-emoji-7-400-site.woff2) format("woff2");
-  unicode-range: U+26a1, U+2728, U+1f30d, U+1f427;
-}
-/* noto-emoji-8-400-site.woff2: the emojis the site uses */
-@font-face {
-  font-family: "Noto Emoji";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url(/static/plugins/site-fonts/noto-emoji-8-400-site.woff2) format("woff2");
-  unicode-range: U+2764, U+1f3a8, U+1f680;
-}
 /* noto-emoji-9-400-site.woff2: the emojis the site uses */
 @font-face {
   font-family: "Noto Emoji";
@@ -373,5 +326,18 @@
   font-display: swap;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-9-400-site.woff2) format("woff2");
-  unicode-range: U+26a1, U+2728, U+2764, U+1f44b, U+1f47f, U+1f916;
+  unicode-range: U+1f44b, U+1f47f;
+}
+/* site-icons.woff2: emojis drawn as Bootstrap Icons */
+@font-face {
+  font-family: "Site Icons";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/static/plugins/site-fonts/site-icons.woff2) format("woff2");
+  unicode-range:
+    U+2699, U+26a1, U+2705, U+2728, U+2753, U+2764, U+1f30d, U+1f310, U+1f3a8, U+1f3af, U+1f3d7,
+    U+1f427, U+1f4a1, U+1f4bf, U+1f4c2, U+1f4c4, U+1f4ca, U+1f4cd, U+1f4da, U+1f4dc-1f4dd, U+1f4e7,
+    U+1f50d, U+1f512, U+1f51d, U+1f528, U+1f5a5, U+1f5c3, U+1f680, U+1f6e0, U+1f916, U+1f9e9-1f9ea,
+    U+1f9f0, U+1fa9f;
 }
