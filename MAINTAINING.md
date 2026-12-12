@@ -222,6 +222,15 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   options in the config override them. The changes are marked `site:` in
   `graph.client.ts`. Being a copy, it doesn't get upstream's fixes: when
   `@quartz-community/graph` releases a new version, compare its changelog.
+- The Obsidian vault has the same look, through a CSS snippet
+  (`.obsidian/snippets/field-notes.css` in the vault, turned on in Settings →
+  Appearance → CSS snippets): the theme colours, the fonts and emoji icons
+  (embedded in it), tags, callouts and graph colours. It is generated from
+  `quartz.config.yaml` by `local-plugins/obsidian-theme.mjs`: after changing
+  colours or fonts, run `npm run obsidian-theme` in `local-plugins` (give the
+  vault's path after `--` if it isn't `..\..\Obsidian\Portfolio` from the
+  repository). The vault note "Writing for the site" says how to write notes
+  that look right on the site.
 
 To go back to Quartz 5's own look, empty `custom.scss` below its first lines,
 and remove `typography`, `colors` and that option from the config.

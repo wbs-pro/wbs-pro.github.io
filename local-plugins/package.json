@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.mjs",
     "check": "tsc -p .",
-    "update-fonts": "node site-fonts/update-fonts.mjs && node ../node_modules/prettier/bin/prettier.cjs --write site-fonts/src/fonts.css"
+    "update-fonts": "node site-fonts/update-fonts.mjs && node ../node_modules/prettier/bin/prettier.cjs --write site-fonts/src/fonts.css",
+    "obsidian-theme": "node obsidian-theme.mjs"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
