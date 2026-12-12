@@ -11,7 +11,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 0
-  # This site's own plugins (driver.js for the onboarding tour).
+  # This site's own plugins (intro.js, the fonts and icons).
   - package-ecosystem: "npm"
     directory: "/local-plugins"
     schedule:

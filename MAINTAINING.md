@@ -345,6 +345,11 @@ git branch -d try-new-theme     # tidy up
 - Mark a known-good state: `git tag -a good-2026-06 -m "before redesign"` then
   `git push origin good-2026-06`.
 - The last v4 site is kept in the `v4` branch and the `backup/v4-final` tag.
+  v5 went live on 2026-12-12; since then only `v5` may deploy (GitHub →
+  Settings → Environments → github-pages → Deployment branches). To put the
+  v4 site back: add `v4` to that list, then in Actions open the last
+  "Deploy Quartz site to GitHub Pages" run on `v4` and click "Re-run all
+  jobs". To return to v5, run "Deploy site to GitHub Pages" on `v5` (Run workflow).
 
 ## Upgrading Quartz
 
