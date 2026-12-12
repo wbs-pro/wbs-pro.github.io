@@ -5,13 +5,16 @@ last-modified: 2026-12-12
 description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering. Notes, lab write-ups and resume."
 publish: true
 ---
-# Hi, I'm William 👋
+# Hi, I'm William
 
 **IT & Cybersecurity** · Security operations · Systems & networks · AI-assisted engineering
 
 I'm a self-taught IT enthusiast working towards a career in cybersecurity. This site documents what I learn and build: how I approach problems, the tools I use, and write-ups of my labs and projects.
 
-📍 France · French (native), English (fluent) · **Open to entry-level IT and cybersecurity roles** (SOC analyst, IT support / systems)
+> [!facts] At a glance
+> - 📍 France
+> - 💬 French (native) · English (fluent)
+> - 💼 **Open to entry-level IT and cybersecurity roles** (SOC analyst, IT support / systems)
 
 > [!actions] Links
 > [📄 Resume](./resume) [📧 Contact](./contact) [LinkedIn](https://www.linkedin.com/in/williambornetsediey) [GitHub](https://github.com/wbs-pro)

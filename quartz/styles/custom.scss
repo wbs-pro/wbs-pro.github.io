@@ -73,7 +73,7 @@ h4 {
   letter-spacing: -0.015em;
 }
 
-.page article > h1,
+.page article h1,
 h1.article-title {
   font-size: 2.25rem;
   font-weight: 700;
@@ -527,10 +527,77 @@ body[data-slug="index"] {
     display: none;
   }
 
-  // the line under the heading: field of work
-  & article > h1 + p {
+  // the line under the heading: field of work (each block is wrapped in a
+  // div.el-<tag>, as in Obsidian's reading view)
+  & article :is(h1 + p, .el-h1 + .el-p > p) {
     margin-top: calc(-1 * var(--space-2));
     color: var(--gray);
+  }
+
+  // the greeting's hidden "#" link to itself would sit between it and the light
+  & article h1 > a[role="anchor"] {
+    display: none;
+  }
+
+  // a small "online" light after the greeting (the page's only h1), pulsing softly
+  & article h1::after {
+    content: "";
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-left: 0.4em;
+    vertical-align: 0.12em;
+    border-radius: 50%;
+    background: var(--status-ok);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-ok) 55%, transparent);
+    animation: status-pulse 2.4s ease-out infinite;
+  }
+}
+
+:root {
+  --status-ok: #1f883d;
+}
+
+:root[saved-theme="dark"] {
+  --status-ok: #3fb950;
+}
+
+@keyframes status-pulse {
+  70% {
+    box-shadow: 0 0 0 0.4em transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-slug="index"] article h1::after {
+    animation: none;
+  }
+}
+
+// "> [!facts]" callout: short facts, one per line with its icon, no box
+.callout[data-callout="facts"] {
+  border: 0;
+  background: none;
+  padding: 0;
+
+  & > .callout-title {
+    display: none;
+  }
+
+  & ul {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & li {
+    margin: 0;
+    padding: 0;
   }
 }
 
@@ -539,6 +606,13 @@ body[data-slug="index"] {
   border: 0;
   background: none;
   padding: 0;
+  // callouts clip their content to their rounded corners, which cut into the
+  // corner buttons (and their focus rings)
+  overflow: visible;
+
+  & > .callout-content {
+    overflow: visible;
+  }
 
   & > .callout-title {
     display: none;

@@ -1,7 +1,7 @@
 // Gives the Obsidian vault the website's look, so a note looks in Obsidian
 // much as it will on the site: the theme colours from quartz.config.yaml
 // (light and dark), the site's fonts and emoji icons (embedded, nothing to
-// install), its tags, callouts (`wip`, `actions` as buttons) and graph colours.
+// install), its tags, callouts (`wip`, `actions` as buttons, `facts`, `compare`) and graph colours.
 //
 // Writes one CSS snippet into the vault: <vault>/.obsidian/snippets/field-notes.css
 // Run it again after changing colours or fonts on the site:
@@ -221,6 +221,33 @@ a.tag {
 }
 .markdown-rendered .callout[data-callout="actions"] .callout-content a:hover {
   border-color: var(--interactive-accent);
+}
+/* "facts": short facts, one per line with its icon, no box */
+.callout[data-callout="facts"] {
+  --callout-color: var(--site-secondary-rgb);
+  --callout-icon: lucide-list;
+}
+.markdown-rendered .callout[data-callout="facts"] {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.markdown-rendered .callout[data-callout="facts"] > .callout-title {
+  display: none;
+}
+.markdown-rendered .callout[data-callout="facts"] ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.markdown-rendered .callout[data-callout="facts"] li {
+  margin: 0 0 4px;
+  padding: 0;
+}
+.markdown-rendered .callout[data-callout="facts"] li > .list-bullet,
+.markdown-rendered .callout[data-callout="facts"] li::marker {
+  display: none;
+  content: "";
 }
 `
 

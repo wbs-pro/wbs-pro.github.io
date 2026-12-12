@@ -174,10 +174,10 @@
     U+2b05-2b07, U+2b1b-2b1c, U+2b55, U+3030, U+303d, U+3297, U+3299, U+fe0f, U+1f170-1f171,
     U+1f17e-1f17f, U+1f18e, U+1f191-1f19a, U+1f201-1f202, U+1f21a, U+1f22f, U+1f232-1f23a,
     U+1f250-1f251, U+1f3a6, U+1f3b5-1f3b6, U+1f3bc, U+1f3e7, U+1f441, U+1f499-1f49c, U+1f49f-1f4a0,
-    U+1f4ac-1f4ad, U+1f4b1-1f4b2, U+1f4b9, U+1f4db, U+1f4f2-1f4f6, U+1f500-1f507, U+1f515,
-    U+1f518-1f51c, U+1f51e-1f524, U+1f52f-1f53d, U+1f549, U+1f54e, U+1f5a4, U+1f5e8, U+1f5ef,
-    U+1f6ab, U+1f6ad-1f6b1, U+1f6b3, U+1f6b7-1f6bc, U+1f6be, U+1f6c2-1f6c5, U+1f6d0-1f6d1, U+1f6d7,
-    U+1f6dc, U+1f7e0-1f7eb, U+1f7f0, U+1f90d-1f90e, U+1f9d1-1f9d2, U+1f9e1, U+1fa75-1fa77, U+1faaf;
+    U+1f4ad, U+1f4b1-1f4b2, U+1f4b9, U+1f4db, U+1f4f2-1f4f6, U+1f500-1f507, U+1f515, U+1f518-1f51c,
+    U+1f51e-1f524, U+1f52f-1f53d, U+1f549, U+1f54e, U+1f5a4, U+1f5e8, U+1f5ef, U+1f6ab,
+    U+1f6ad-1f6b1, U+1f6b3, U+1f6b7-1f6bc, U+1f6be, U+1f6c2-1f6c5, U+1f6d0-1f6d1, U+1f6d7, U+1f6dc,
+    U+1f7e0-1f7eb, U+1f7f0, U+1f90d-1f90e, U+1f9d1-1f9d2, U+1f9e1, U+1fa75-1fa77, U+1faaf;
 }
 /* noto-emoji-3-400-normal.woff2: other emojis */
 @font-face {
@@ -190,7 +190,7 @@
     U+200d, U+231a-231b, U+2328, U+23f0-23f3, U+2602, U+260e, U+2692, U+2694, U+2696-2697,
     U+26b0-26b1, U+26cf, U+26d1, U+26d3, U+2702, U+2709, U+270f, U+2712, U+fe0f, U+1f302, U+1f321,
     U+1f392-1f393, U+1f3a9, U+1f3bd, U+1f3ee, U+1f3f7, U+1f3fa, U+1f451-1f462, U+1f484,
-    U+1f489-1f48a, U+1f48c-1f48e, U+1f4a3, U+1f4a5, U+1f4b0, U+1f4b3-1f4b8, U+1f4bb-1f4be,
+    U+1f489-1f48a, U+1f48c-1f48e, U+1f4a3, U+1f4a5, U+1f4b0, U+1f4b3-1f4b8, U+1f4bb, U+1f4bd-1f4be,
     U+1f4c0-1f4c1, U+1f4c3, U+1f4c5-1f4c9, U+1f4cb-1f4cc, U+1f4ce-1f4d9, U+1f4de-1f4e6,
     U+1f4e8-1f4f1, U+1f4ff, U+1f508-1f50c, U+1f50e-1f511, U+1f513-1f514, U+1f516-1f517,
     U+1f526-1f527, U+1f529, U+1f52c-1f52e, U+1f550-1f567, U+1f56f-1f570, U+1f576, U+1f587,
@@ -269,9 +269,9 @@
     U+200d, U+2640, U+2642, U+2695-2696, U+26f7, U+26f9, U+2708, U+27a1, U+fe0f, U+1f33e, U+1f373,
     U+1f37c, U+1f384-1f385, U+1f393, U+1f3a4, U+1f3c2-1f3c4, U+1f3c7, U+1f3ca-1f3cc, U+1f3eb,
     U+1f3ed, U+1f3fb-1f3ff, U+1f430, U+1f466-1f469, U+1f46b-1f478, U+1f47c, U+1f481-1f483,
-    U+1f486-1f487, U+1f48b, U+1f48f, U+1f491, U+1f4bb-1f4bc, U+1f527, U+1f52c, U+1f574-1f575,
-    U+1f57a, U+1f645-1f647, U+1f64b, U+1f64d-1f64e, U+1f692, U+1f6a3, U+1f6b4-1f6b6, U+1f6c0,
-    U+1f6cc, U+1f91d, U+1f926, U+1f930-1f931, U+1f934-1f93a, U+1f93c-1f93e, U+1f977, U+1f9af-1f9b3,
+    U+1f486-1f487, U+1f48b, U+1f48f, U+1f491, U+1f4bb, U+1f527, U+1f52c, U+1f574-1f575, U+1f57a,
+    U+1f645-1f647, U+1f64b, U+1f64d-1f64e, U+1f692, U+1f6a3, U+1f6b4-1f6b6, U+1f6c0, U+1f6cc,
+    U+1f91d, U+1f926, U+1f930-1f931, U+1f934-1f93a, U+1f93c-1f93e, U+1f977, U+1f9af-1f9b3,
     U+1f9b8-1f9b9, U+1f9bc-1f9bd, U+1f9cc-1f9cf, U+1f9d1-1f9df, U+1fa70, U+1fa82, U+1fac3-1fac5,
     U+1fac8, U+1faef;
 }
@@ -337,7 +337,7 @@
   src: url(/static/plugins/site-fonts/site-icons.woff2) format("woff2");
   unicode-range:
     U+2699, U+26a1, U+2705, U+2728, U+2753, U+2764, U+1f30d, U+1f310, U+1f3a8, U+1f3af, U+1f3d7,
-    U+1f427, U+1f4a1, U+1f4bf, U+1f4c2, U+1f4c4, U+1f4ca, U+1f4cd, U+1f4da, U+1f4dc-1f4dd, U+1f4e7,
-    U+1f50d, U+1f512, U+1f51d, U+1f528, U+1f5a5, U+1f5c3, U+1f680, U+1f6e0, U+1f916, U+1f9e9-1f9ea,
-    U+1f9f0, U+1fa9f;
+    U+1f427, U+1f4a1, U+1f4ac, U+1f4bc, U+1f4bf, U+1f4c2, U+1f4c4, U+1f4ca, U+1f4cd, U+1f4da,
+    U+1f4dc-1f4dd, U+1f4e7, U+1f50d, U+1f512, U+1f51d, U+1f528, U+1f5a5, U+1f5c3, U+1f680, U+1f6e0,
+    U+1f916, U+1f9e9-1f9ea, U+1f9f0, U+1fa9f;
 }
