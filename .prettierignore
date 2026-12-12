@@ -1,3 +1,8 @@
 public
 node_modules
 .quartz-cache
+# this site: notes are formatted by Obsidian, dist/ is generated, the workspace file is local
+content
+local-plugins/*/dist
+local-plugins/package-lock.json
+quartz.code-workspace

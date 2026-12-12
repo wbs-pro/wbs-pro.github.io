@@ -1,0 +1,13 @@
+{
+  // Extensions useful for this site. VS Code offers to install them when the
+  // folder is opened ("Extensions: Show Recommended Extensions").
+  "recommendations": [
+    "esbenp.prettier-vscode", // formats code the way Quartz expects (npm run format)
+    "redhat.vscode-yaml", // checks quartz.config.yaml against Quartz's schema as you type
+    "yzhang.markdown-all-in-one", // writing notes in content/
+    "bierner.markdown-mermaid", // previews mermaid diagrams in notes
+    "github.vscode-github-actions", // workflow runs and syntax for .github/workflows
+    "github.vscode-pull-request-github", // pull requests (e.g. Dependabot) inside VS Code
+    "mhutchie.git-graph" // see branches, tags and commits as a graph
+  ]
+}

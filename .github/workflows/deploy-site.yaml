@@ -1,0 +1,67 @@
+# Builds the site on every push and pull request to v5, and publishes it to
+# GitHub Pages (https://wbs-pro.github.io) on pushes to v5.
+#
+# This file is ours, not upstream Quartz's (their workflows only run in
+# jackyzha0/quartz), so upgrading Quartz never conflicts with it.
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [v5]
+  pull_request:
+    branches: [v5]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history: page dates come from git
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Links the local plugins in local-plugins/ (from their committed dist/)
+      # and generates .quartz/plugins. `npx quartz plugin install` is not used
+      # because it looks local plugins up by the absolute Windows path stored
+      # in quartz.lock.json, which doesn't exist here.
+      - name: Install Quartz plugins
+        run: npm run install-plugins
+
+      - name: Build site
+        run: npx quartz build
+
+      - name: Upload site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/v5'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

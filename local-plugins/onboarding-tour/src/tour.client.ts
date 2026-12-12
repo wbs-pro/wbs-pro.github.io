@@ -9,7 +9,11 @@ function stepList(mobile: boolean): [string, string, string][] {
   return [
     [".search-button", "🔍 Search", "Quickly find any content using the search feature."],
     mobile
-      ? [".explorer-toggle.mobile-explorer", "📂 Explorer", "Tap this menu button to browse all pages and folders."]
+      ? [
+          ".explorer-toggle.mobile-explorer",
+          "📂 Explorer",
+          "Tap this menu button to browse all pages and folders.",
+        ]
       : [".explorer", "📂 Explorer", "Browse through all pages and folders here."],
     [".graph", "📊 Graph view", "See how pages are connected to each other."],
     [".darkmode", "💡 Theme", "Switch between light and dark themes."],
@@ -25,7 +29,9 @@ function isShown(element: Element | null): element is HTMLElement {
 function buildSteps(): DriveStep[] {
   const mobile = window.matchMedia("(max-width: 800px)").matches
   const steps: DriveStep[] = [
-    { popover: { title: "👋 Welcome", description: "Let me show you around this digital garden!" } },
+    {
+      popover: { title: "👋 Welcome", description: "Let me show you around this digital garden!" },
+    },
   ]
   for (const [selector, title, description] of stepList(mobile)) {
     const element = document.querySelector(selector)

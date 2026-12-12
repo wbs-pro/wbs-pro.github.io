@@ -8,7 +8,10 @@ ExternalPlugin.Explorer({
   // anything defined outside the function.
   filterFn: (node) => {
     const hidden = ["tags", "contact", "certifications"]
-    const name = node.slugSegment.toLowerCase().replace(/[^a-z0-9-]/g, "").replace(/^-+/, "")
+    const name = (node.slugSegment ?? "")
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/^-+/, "")
     return !hidden.includes(name)
   },
 })
