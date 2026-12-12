@@ -175,6 +175,20 @@ a.tag {
   --callout-color: var(--site-secondary-rgb);
   --callout-icon: lucide-mouse-pointer-click;
 }
+/* "compare" (before/after slider on the site): the two images side by side */
+.callout[data-callout="compare"] {
+  --callout-color: var(--site-secondary-rgb);
+  --callout-icon: lucide-columns-2;
+}
+.callout[data-callout="compare"] .callout-content > p {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.callout[data-callout="compare"] .callout-content > p > br {
+  display: none;
+}
 .markdown-rendered .callout[data-callout="actions"] {
   border: 0;
   background: none;

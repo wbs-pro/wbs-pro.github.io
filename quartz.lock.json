@@ -25,6 +25,12 @@
       "commit": "local",
       "installedAt": "2026-12-12T15:40:24.450Z"
     },
+    "image-compare": {
+      "source": "./local-plugins/image-compare",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\image-compare",
+      "commit": "local",
+      "installedAt": "2026-12-12T21:25:56.701Z"
+    },
     "last-updated": {
       "source": "./local-plugins/last-updated",
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\last-updated",

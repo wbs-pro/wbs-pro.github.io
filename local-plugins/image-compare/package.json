@@ -1,0 +1,38 @@
+{
+  "name": "image-compare",
+  "version": "1.0.0",
+  "description": "Before/after slider: a [!compare] callout with two images becomes one picture with a handle to drag.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "image-compare",
+    "displayName": "Image compare",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "ImageCompare": {
+        "displayName": "Image compare",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 93
+      }
+    }
+  }
+}

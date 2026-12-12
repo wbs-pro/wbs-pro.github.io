@@ -316,7 +316,7 @@ stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
 `contact-form` and `resume` are described above (Contact form, Resume),
 `site-fonts` and `profile` in "The site's look" and "Site title, tagline
-and home page", `emoji-text` and `site-graph` there too. `security-txt` writes `/.well-known/security.txt` (see
+and home page", `emoji-text` and `site-graph` there too. `image-compare` turns a `> [!compare]` callout holding two images (before, then after; the text after `|` labels each side, and must not end with a number, which Obsidian and Quartz read as a width) into a before/after slider. `security-txt` writes `/.well-known/security.txt` (see
 Security). The tour opens only from the ⓘ button.
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,

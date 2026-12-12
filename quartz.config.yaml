@@ -371,6 +371,13 @@ plugins:
     enabled: true
     options: {}
     order: 50
+  - source: ./local-plugins/image-compare
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: afterBody
+      priority: 93
 layout:
   groups:
     toolbar:

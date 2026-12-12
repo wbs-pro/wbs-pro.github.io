@@ -14,6 +14,22 @@ publish: true
 
 The first version of this site ([[🏗️ Building This Website]]) ran on Quartz 4, and I had customised it the quick way: by editing Quartz's own files. It worked, but every upgrade became a merge conflict, so the site stayed frozen on an old version. When Quartz 5 came out, I took the chance to rebuild it properly, with one rule: **never edit the framework**. Everything that makes the site mine had to live in places an upgrade doesn't touch.
 
+### Before and after
+
+Drag the handle (or focus it and use the arrow keys) to compare the old site with the new one.
+
+> [!compare] The home page, in dark mode
+> ![[rebuild-home-before.webp|Before (Quartz 4)]]
+> ![[rebuild-home-after.webp|After (Quartz 5)]]
+
+> [!compare] A blog post, in light mode
+> ![[rebuild-post-before.webp|Before (Quartz 4)]]
+> ![[rebuild-post-after.webp|After (Quartz 5)]]
+
+> [!compare] The home page on a phone
+> ![[rebuild-phone-before.webp|Before]]
+> ![[rebuild-phone-after.webp|After]]
+
 ### What changed
 
 - **Upgrades in one command.** All my changes now live in the site's settings file, one stylesheet meant for overrides, and thirteen small plugins of my own written in TypeScript (the contact form, the resume viewer, the onboarding tour, the gallery, this graph, and more).
