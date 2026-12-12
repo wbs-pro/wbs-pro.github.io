@@ -318,7 +318,7 @@ plugins:
   - source: ./local-plugins/contact-form
     enabled: true
     options:
-      action: ""
+      action: https://formspree.io/f/xbgyorwe
       pages:
         - contact
       honeypot: _gotcha

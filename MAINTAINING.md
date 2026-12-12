@@ -263,9 +263,10 @@ The contact page's form is the `contact-form` plugin. It sends messages to
 Formspree, which emails them to you (free: 50 messages a month; messages
 are also kept in your Formspree dashboard).
 
-Setup: create a free account at https://formspree.io, create a form, and put
-its address in `quartz.config.yaml` → `contact-form` → `options.action`
-(`https://formspree.io/f/<form id>`). The form id is public by design. The
+The form "Website contact" on your Formspree account (https://formspree.io)
+is set up: its address is in `quartz.config.yaml` → `contact-form` →
+`options.action` (`https://formspree.io/f/<form id>`). For a new form,
+create it there and replace the address. The form id is public by design. The
 site sends the form in the background; if Formspree answers with a captcha
 error, turn reCAPTCHA off in the form's settings. The hidden trap field
 (`_gotcha`) and Formspree's spam filter still stop bots.
