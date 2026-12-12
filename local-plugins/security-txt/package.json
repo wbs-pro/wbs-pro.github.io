@@ -1,0 +1,32 @@
+{
+  "name": "security-txt",
+  "version": "1.0.0",
+  "description": "Writes /.well-known/security.txt (RFC 9116): how to report a security problem with the site.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "security-txt",
+    "displayName": "security.txt",
+    "category": "emitter",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "contact": [],
+      "preferredLanguages": "en",
+      "policy": "",
+      "validDays": 180
+    }
+  }
+}

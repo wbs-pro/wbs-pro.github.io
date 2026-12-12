@@ -1,8 +1,5 @@
 import introJs from "intro.js"
 
-// Same key as the v4 tour, so returning readers don't see it again.
-const STORAGE_KEY = "quartzTutorialShown"
-
 type Step = { element?: HTMLElement; title: string; intro: string; position?: string }
 
 function isShown(element: Element | null): element is HTMLElement {
@@ -74,6 +71,26 @@ function buildSteps(mobile: boolean): Step[] {
   })
 }
 
+// Names for screen readers, which intro.js leaves out: the dialog is named by
+// its title, and the step dots are plain buttons ("Step 2 of 6"), not tabs.
+function labelTour(current: number) {
+  const tooltip = document.querySelector(".introjs-tooltip")
+  const title = document.querySelector(".introjs-tooltip-title")
+  if (tooltip && title) {
+    title.id = "introjs-title"
+    tooltip.setAttribute("aria-labelledby", title.id)
+  }
+  document.querySelector(".introjs-bullets ul")?.removeAttribute("role")
+  const dots = document.querySelectorAll(".introjs-bullets a")
+  dots.forEach((dot, i) => {
+    dot.parentElement?.removeAttribute("role")
+    dot.setAttribute("aria-label", `Step ${i + 1} of ${dots.length}`)
+    if (i === current) dot.setAttribute("aria-current", "step")
+    else dot.removeAttribute("aria-current")
+  })
+}
+
+// Opened only from the help (ⓘ) button, never by itself.
 function startTour() {
   // Phone wording ("Tap …"), at the same width as on the v4 site.
   const mobile = window.innerWidth <= 768
@@ -109,6 +126,8 @@ function startTour() {
   })
 
   tour.onafterchange(function (element) {
+    labelTour(this.currentStep() ?? 0)
+
     // Bring the highlighted element into view if it is off screen.
     if (element && element !== document.body) {
       const rect = element.getBoundingClientRect()
@@ -137,14 +156,11 @@ function startTour() {
   })
 
   tour.onexit(() => {
-    localStorage.setItem(STORAGE_KEY, "true")
     if (mobile && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" })
   })
 
   tour.start()
 }
-
-let shownThisLoad = false
 
 document.addEventListener("nav", () => {
   const button = document.querySelector(".tour-button")
@@ -155,12 +171,5 @@ document.addEventListener("nav", () => {
     }
     button.addEventListener("click", onClick)
     window.addCleanup(() => button.removeEventListener("click", onClick))
-  }
-
-  // First visit: open the tour by itself once.
-  if (!shownThisLoad && !localStorage.getItem(STORAGE_KEY)) {
-    shownThisLoad = true
-    // Wait for the explorer and graph to render so their steps can be found.
-    setTimeout(startTour, 300)
   }
 })

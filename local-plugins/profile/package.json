@@ -1,0 +1,45 @@
+{
+  "name": "profile",
+  "version": "1.0.0",
+  "description": "Tagline under the site title, and schema.org data about the site's owner on the home page.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "profile",
+    "displayName": "Profile",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "tagline": "",
+      "name": "",
+      "jobTitle": "",
+      "description": "",
+      "sameAs": [],
+      "knowsLanguage": []
+    },
+    "components": {
+      "Profile": {
+        "displayName": "Profile",
+        "defaultPosition": "left",
+        "defaultPriority": 15
+      }
+    }
+  }
+}

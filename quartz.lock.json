@@ -37,6 +37,12 @@
       "commit": "local",
       "installedAt": "2026-12-12T15:40:26.897Z"
     },
+    "profile": {
+      "source": "./local-plugins/profile",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\profile",
+      "commit": "local",
+      "installedAt": "2026-12-12T19:14:57.778Z"
+    },
     "resume": {
       "source": "./local-plugins/resume",
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\resume",
@@ -48,6 +54,18 @@
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\scroll-to-top",
       "commit": "local",
       "installedAt": "2026-12-12T15:40:19.116Z"
+    },
+    "security-txt": {
+      "source": "./local-plugins/security-txt",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\security-txt",
+      "commit": "local",
+      "installedAt": "2026-12-12T19:17:37.233Z"
+    },
+    "site-fonts": {
+      "source": "./local-plugins/site-fonts",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\site-fonts",
+      "commit": "local",
+      "installedAt": "2026-12-12T19:14:22.472Z"
     }
   }
 }

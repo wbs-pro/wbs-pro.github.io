@@ -52,7 +52,7 @@ for (const dir of plugins) {
     target: "es2022",
     jsx: "automatic",
     jsxImportSource: "preact",
-    external: ["preact", "preact/*"],
+    external: ["preact", "preact/*", "node:*"],
     loader: { ".css": "text" },
     plugins: [inlineClientScripts],
   })
@@ -62,7 +62,10 @@ for (const dir of plugins) {
   fs.writeFileSync(
     path.join(dir, "dist", "index.d.ts"),
     `import type { QuartzComponentConstructor } from "@quartz-community/types"\n` +
-      names.map((name) => `export declare const ${name}: QuartzComponentConstructor\n`).join(""),
+      names.map((name) => `export declare const ${name}: QuartzComponentConstructor\n`).join("") +
+      (manifest.category === "emitter"
+        ? "declare const plugin: () => unknown\nexport default plugin\n"
+        : ""),
   )
 
   const size = fs.statSync(path.join(dir, "dist", "index.js")).size

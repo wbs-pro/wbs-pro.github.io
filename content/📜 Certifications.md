@@ -1,14 +1,25 @@
 ---
-title: Certifications
+title: Certifications & Training
 draft: false
 permalink: certifications
 date: 2025-03-18
-last-modified: 2025-05-05
+last-modified: 2026-12-12
 tags:
+publish: true
 ---
-# [Cybrary](https://app.cybrary.it/profile/WilliamBS)
+Courses and hands-on virtual labs I have completed on training platforms, with links to my public profiles. Their certificates of completion show finished training; they are not industry certifications.
 
-## IT and Cybersecurity Foundations
+%% Industry certifications go here once earned (shown on the site when this block is uncommented):
+## Certifications
+
+| Certification | Issuer | Earned | Verify |
+| --- | --- | --- | --- |
+| (example) CompTIA Security+ | CompTIA | YYYY-MM | [Credly](https://www.credly.com/badges/...) |
+%%
+
+## [Cybrary](https://app.cybrary.it/profile/WilliamBS)
+
+### IT and Cybersecurity Foundations
 
 I have been working intensively and diligently, spending hours on self-directed learning every day for multiple weeks on end to enhance my skills and address my potential gaps; here's a high-level overview of what I learned:
 
@@ -25,9 +36,9 @@ I have been working intensively and diligently, spending hours on self-directed 
   Learned the basics of popular scripting and programming languages, including BASH, PowerShell, and Python.
 <br><br>
 
-## Certificates of Completion
+### Certificates of Completion
 
-### Courses
+#### Courses
 
 <div class="gallery">
   <div class="gallery-track">
@@ -70,7 +81,7 @@ I have been working intensively and diligently, spending hours on self-directed 
   </div>
 </div>
 
-### Virtual Labs
+#### Virtual Labs
 
 <div class="gallery">
   <div class="gallery-track">
@@ -186,9 +197,9 @@ I have been working intensively and diligently, spending hours on self-directed 
 
 <hr />
 
-# [LetsDefend](https://app.letsdefend.io/user/WilliamBS)
+## [LetsDefend](https://app.letsdefend.io/user/WilliamBS)
 
-## SOC Analyst Learning Path
+### SOC Analyst Learning Path
 
 I am building upon my foundational knowledge through hands-on practice and targeted learning, focusing on acquiring the essential skills required for the role of SOC Analyst; here’s an overview of the objectives guiding my learning process:
 

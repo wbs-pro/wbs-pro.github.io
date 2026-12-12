@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: 🪴 Home
-  pageTitleSuffix: ""
+  pageTitle: Field Notes
+  # Added to every tab title, so search results and bookmarks carry the name.
+  pageTitleSuffix: " — William Bornet-Sédiey"
   enableSPA: true
   enablePopovers: true
   prefetch: viewport
@@ -20,10 +21,11 @@ configuration:
   # "Slate" look: cool blue-gray, after OINK's Slate style (oink.pgsty.com).
   # Every text colour has at least 4.5:1 contrast with its background.
   theme:
-    fontOrigin: googleFonts
-    cdnCaching: true
+    # The font files are served by local-plugins/site-fonts ("local" = Quartz
+    # loads none itself). Weights must match that plugin's update-fonts.mjs.
+    fontOrigin: local
     typography:
-      title: { name: Chakra Petch, weights: [700] }
+      title: { name: IBM Plex Mono, weights: [600] }
       header: { name: IBM Plex Sans, weights: [600, 700] }
       body: { name: IBM Plex Sans, weights: [400, 600], includeItalic: true }
       code: IBM Plex Mono
@@ -48,10 +50,6 @@ configuration:
         tertiary: "#5ec4c4"
         highlight: rgba(93, 162, 221, 0.12)
         textHighlight: "#b3aa0288"
-  # Fonts are downloaded at build time and served from the site itself:
-  # readers' browsers never contact Google.
-  fonts:
-    fontOrigin: selfHosted
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -95,8 +93,9 @@ plugins:
   - source: "@quartz-community/description"
     enabled: true
     order: 70
+  # Off: no published note uses math, and it loads KaTeX from a CDN on every page.
   - source: "@quartz-community/latex"
-    enabled: true
+    enabled: false
     options:
       renderEngine: katex
     order: 80
@@ -333,6 +332,35 @@ plugins:
     layout:
       position: afterBody
       priority: 5
+  - source: ./local-plugins/site-fonts
+    enabled: true
+    options: {}
+    order: 50
+  # Tagline under the title; who the site belongs to, for search engines
+  - source: ./local-plugins/profile
+    enabled: true
+    options:
+      tagline: IT & Cybersecurity
+      name: William Bornet-Sédiey
+      jobTitle: ""
+      description: "IT and cybersecurity: security operations, systems and networks, AI-assisted engineering."
+      sameAs:
+        - https://www.linkedin.com/in/williambornetsediey
+        - https://github.com/wbs-pro
+      knowsLanguage: [fr, en]
+    order: 50
+    layout:
+      position: left
+      priority: 15
+  # /.well-known/security.txt: how to report a security problem with the site
+  - source: ./local-plugins/security-txt
+    enabled: true
+    options:
+      contact: [https://wbs-pro.github.io/contact]
+      preferredLanguages: en, fr
+      policy: ""
+      validDays: 180
+    order: 50
 layout:
   groups:
     toolbar:

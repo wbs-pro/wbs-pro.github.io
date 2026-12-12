@@ -166,11 +166,17 @@ two from 800 to 1200px wide (graph and table of contents under the page), and
 a top bar with a full-screen menu on phones. Two places hold the look:
 
 - `quartz.config.yaml` → `configuration.theme`: the colours (light and dark)
-  and fonts: Chakra Petch for the site title, IBM Plex Sans for text and
-  headings, IBM Plex Mono for code, tags and labels. Every text colour has at least 4.5:1 contrast with the
-  background; keep it that way when changing one (any "contrast checker"
-  website tells you). `configuration.fonts.fontOrigin: selfHosted` downloads
-  the fonts at build time, so readers' browsers never contact Google.
+  and font names: IBM Plex Mono for the site title, code, tags and labels,
+  IBM Plex Sans for text and headings. Every text colour has at least 4.5:1
+  contrast with the background; keep it that way when changing one (any
+  "contrast checker" website tells you).
+- `local-plugins/site-fonts`: the font files themselves, served from the site
+  (woff2, Latin and Latin Extended only, 222 KB for all weights; a page
+  downloads only the weights it uses). `theme.fontOrigin: local` tells Quartz
+  not to load fonts itself. To change fonts or weights, edit `FONTS` in
+  `site-fonts/update-fonts.mjs`, install the matching `@fontsource/<font>`
+  package in `local-plugins`, run `npm run update-fonts` and `npm run build`
+  there, and update `typography` in the config.
 - `quartz/styles/custom.scss`: the design rules (at the top of the file:
   spacing scale, control size, corners, highlight rings, which font for
   what), then shapes and details in sections: layout, the faint grid
@@ -183,6 +189,25 @@ a top bar with a full-screen menu on phones. Two places hold the look:
 
 To go back to Quartz 5's own look, empty `custom.scss` below its first lines,
 and remove `typography`, `colors` and that option from the config.
+
+### Site title, tagline and home page
+
+- `pageTitle` ("Field Notes") is the name at the top of the sidebar;
+  `pageTitleSuffix` adds your name to every tab title (and so to search
+  results and bookmarks).
+- The `profile` plugin shows the tagline under the title (`tagline`) and,
+  on the home page only, adds schema.org data about you (name, description,
+  LinkedIn and GitHub as `sameAs`), which search engines read. Keep it in
+  step with LinkedIn when your headline changes.
+- The home page is `index.md`. Its `description:` is the text search engines
+  and link previews show. Its own "Hi, I'm William" heading replaces the page
+  title and dates (hidden on that page in `custom.scss`). A
+  `> [!actions]` callout shows its links as buttons, the first one filled.
+- Lab and project write-ups go in a `Projects` folder in the vault, written
+  from `Blog/Templates/Template - Lab write-up`. When the first one is
+  ready, add `publish: true` to it and to `Projects/index.md`, and remove the
+  `%%` around the Projects line on the home page. Industry certifications
+  go in the table hidden in `%%` at the top of the Certifications note.
 
 ### Contact form
 
@@ -244,7 +269,10 @@ when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
 `modified`). `explorer-helpers` makes a folder opened by clicking its name
 stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
-`contact-form` and `resume` are described above (Contact form, Resume).
+`contact-form` and `resume` are described above (Contact form, Resume),
+`site-fonts` and `profile` in "The site's look" and "Site title, tagline
+and home page". `security-txt` writes `/.well-known/security.txt` (see
+Security). The tour opens only from the ⓘ button.
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,
 the `name` fields and the export in its `package.json` and `src/index.tsx`,
@@ -303,7 +331,9 @@ Incoming"). Then `git add` the files and `git commit`. To abandon a merge:
 
 - **GitHub** sends Dependabot alerts and opens a PR when a dependency has a
   known vulnerability; merge those PRs after the PR's checks pass.
-- Monthly, Dependabot also opens PRs for `local-plugins` (intro.js) and for the
+- Monthly, Dependabot also opens PRs for `local-plugins` (intro.js, the
+  Fontsource font packages; after one of those, run `npm run update-fonts`
+  there and commit) and for the
   workflow actions. intro.js is pinned to 7.2.0, the version the site has
   always used: before merging a PR for a newer major version, preview the
   site and click through the tour (ⓘ button). intro.js is AGPL-3.0, which is
@@ -319,6 +349,16 @@ Incoming"). Then `git add` the files and `git commit`. To abandon a merge:
 
 - Never put passwords or keys in notes or config: everything in this repository
   is public. The Umami website ID in the config is meant to be public.
+- `/.well-known/security.txt` (the `security-txt` plugin) tells people where
+  to report a security problem with the site: the contact page. Its
+  `Expires` date is renewed by every build (180 days ahead); the weekly
+  rebuild keeps it current. The deploy workflow uploads hidden folders
+  (`include-hidden-files`) so GitHub Pages serves it.
+- The site loads nothing from other servers except the graph's two libraries
+  (jsDelivr, pinned versions with integrity checks, only once the graph is on
+  screen) and Umami analytics (cookieless). GitHub Pages can't send security
+  headers such as Content-Security-Policy; that would need a host like
+  Cloudflare Pages or Netlify.
 
 ## Troubleshooting
 

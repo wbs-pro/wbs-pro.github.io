@@ -53,7 +53,10 @@ first line), `last-updated`, `explorer-helpers` (script only: saves folders
 opened by name, closes the small-screen menu), `contact-form` (posts to the
 form service in its `action` option; Formspree), `resume` (buttons and PDF
 viewer on the resume page; the deploy workflow fetches `/resume.pdf` from
-Reactive Resume). Quartz places one component per plugin, so new features
+Reactive Resume), `profile` (tagline under the title, schema.org Person on
+the home page), and two emitters (`default` export, `category: emitter`):
+`site-fonts` (serves the woff2 fonts; regenerate with `npm run update-fonts`)
+and `security-txt` (`/.well-known/security.txt`). Quartz places one component per plugin, so new features
 get their own folder. Follow the design rules at the top of
 `quartz/styles/custom.scss` in plugin CSS.
 
@@ -70,8 +73,9 @@ get their own folder. Follow the design rules at the top of
 ## The site's look
 
 Quartz 5's own layout with a "Slate" look (after OINK's Slate style):
-colours and fonts in `quartz.config.yaml` → `configuration.theme` (keep text
-colours at 4.5:1 contrast or more; fonts are self-hosted), shapes and details
+colours and font names in `quartz.config.yaml` → `configuration.theme` (keep
+text colours at 4.5:1 contrast or more; `fontOrigin: local`, the files come
+from `local-plugins/site-fonts`), shapes and details
 in `quartz/styles/custom.scss`. Explorer folder memory is in
 `local-plugins/explorer-helpers`. MAINTAINING.md → "The site's look" lists
 each piece. To check a change, screenshot the site at 1920, 1100 and 390px

@@ -1,0 +1,15 @@
+/* Mono label under the site title (see the design rules in custom.scss) */
+.site-tagline {
+  margin: 0;
+  font-family: var(--codeFont);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+@media all and (max-width: 800px) {
+  .site-tagline {
+    display: none;
+  }
+}

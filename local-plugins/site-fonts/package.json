@@ -1,0 +1,27 @@
+{
+  "name": "site-fonts",
+  "version": "1.0.0",
+  "description": "Serves the site's fonts (IBM Plex Sans and Mono, woff2, Latin subsets) from the site itself.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "site-fonts",
+    "displayName": "Site fonts",
+    "category": "emitter",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.1.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {}
+  }
+}
