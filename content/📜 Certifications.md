@@ -1,6 +1,7 @@
 ---
 title: Certifications
 draft: false
+permalink: certifications
 date: 2025-03-18
 last-modified: 2025-05-05
 tags:

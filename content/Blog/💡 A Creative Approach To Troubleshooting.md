@@ -1,6 +1,7 @@
 ---
 title: 💡 A Creative Approach To Troubleshooting
 draft: false
+permalink: blog/a-creative-approach-to-troubleshooting
 created: 2024-09-21
 tags:
   - Troubleshooting

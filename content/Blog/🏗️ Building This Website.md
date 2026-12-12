@@ -1,6 +1,7 @@
 ---
 title: 🏗️ Building This Website
 draft: false
+permalink: blog/building-this-website
 created: 2024-09-08
 tags:
   - WebDevelopment
