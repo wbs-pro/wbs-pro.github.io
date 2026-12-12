@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "plugins": {
+    "gallery": {
+      "source": "./local-plugins/gallery",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\gallery",
+      "commit": "local",
+      "installedAt": "2026-12-12T15:40:24.450Z"
+    },
+    "onboarding-tour": {
+      "source": "./local-plugins/onboarding-tour",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\onboarding-tour",
+      "commit": "local",
+      "installedAt": "2026-12-12T15:40:21.789Z"
+    },
+    "page-stats": {
+      "source": "./local-plugins/page-stats",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\page-stats",
+      "commit": "local",
+      "installedAt": "2026-12-12T15:40:26.897Z"
+    },
+    "scroll-to-top": {
+      "source": "./local-plugins/scroll-to-top",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\scroll-to-top",
+      "commit": "local",
+      "installedAt": "2026-12-12T15:40:19.116Z"
+    }
+  }
+}

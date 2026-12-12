@@ -1,0 +1,77 @@
+/* The "?" button: same size and colour as the dark mode button next to it. */
+.tour-button {
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.tour-button svg {
+  position: absolute;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  fill: var(--darkgray);
+}
+
+.tour-button:hover svg {
+  fill: var(--secondary);
+}
+
+/* The tour popover, recoloured with the site's theme (works in dark mode too). */
+.driver-popover.site-tour {
+  background-color: var(--light);
+  color: var(--darkgray);
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+  font-family: var(--bodyFont);
+  max-width: 300px;
+}
+
+.driver-popover.site-tour .driver-popover-title {
+  font-family: var(--headerFont);
+  color: var(--dark);
+}
+
+.driver-popover.site-tour .driver-popover-description {
+  color: var(--darkgray);
+}
+
+.driver-popover.site-tour .driver-popover-close-btn {
+  color: var(--gray);
+}
+
+.driver-popover.site-tour .driver-popover-footer button {
+  background-color: var(--lightgray);
+  color: var(--dark);
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+  text-shadow: none;
+  font-family: var(--bodyFont);
+}
+
+.driver-popover.site-tour .driver-popover-footer button:hover,
+.driver-popover.site-tour .driver-popover-footer button:focus-visible {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--light);
+}
+
+.driver-popover.site-tour .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: var(--light);
+}
+.driver-popover.site-tour .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: var(--light);
+}
+.driver-popover.site-tour .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: var(--light);
+}
+.driver-popover.site-tour .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: var(--light);
+}

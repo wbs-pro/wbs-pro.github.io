@@ -1,0 +1,13 @@
+{
+  "name": "local-plugins",
+  "private": true,
+  "description": "Build setup shared by this site's own Quartz plugins (one per folder).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc -p ."
+  },
+  "devDependencies": {
+    "driver.js": "^1.14.0"
+  }
+}

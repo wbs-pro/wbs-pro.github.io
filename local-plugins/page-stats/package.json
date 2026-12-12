@@ -1,0 +1,38 @@
+{
+  "name": "page-stats",
+  "version": "1.0.0",
+  "description": "Page size and load time in the footer.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "page-stats",
+    "displayName": "Page stats",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "PageStats": {
+        "displayName": "Page stats",
+        "defaultPosition": "footer",
+        "defaultPriority": 60
+      }
+    }
+  }
+}

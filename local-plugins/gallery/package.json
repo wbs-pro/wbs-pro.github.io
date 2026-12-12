@@ -1,0 +1,38 @@
+{
+  "name": "gallery",
+  "version": "1.0.0",
+  "description": "Scrolling thumbnail strip with a full-size viewer for .gallery blocks in notes.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "gallery",
+    "displayName": "Image gallery",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "Gallery": {
+        "displayName": "Image gallery",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 91
+      }
+    }
+  }
+}

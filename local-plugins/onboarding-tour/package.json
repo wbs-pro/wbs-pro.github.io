@@ -1,0 +1,38 @@
+{
+  "name": "onboarding-tour",
+  "version": "1.0.0",
+  "description": "Help button and guided tour of the site, shown once to new readers.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "onboarding-tour",
+    "displayName": "Onboarding tour",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "OnboardingTour": {
+        "displayName": "Onboarding tour",
+        "defaultPosition": "left",
+        "defaultPriority": 36
+      }
+    }
+  }
+}

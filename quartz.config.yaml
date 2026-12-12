@@ -15,6 +15,8 @@ configuration:
     - private
     - templates
     - .obsidian
+    # private notes about the site itself
+    - Issues.canvas
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
@@ -228,8 +230,9 @@ plugins:
     enabled: true
     options: {}
     order: 50
+  # Off: it repeats the tags already shown by tag-list.
   - source: "@quartz-community/note-properties"
-    enabled: true
+    enabled: false
     options:
       includeAll: false
       includedProperties:
@@ -261,6 +264,32 @@ plugins:
       position: afterBody
       priority: 50
       display: all
+  - source: ./local-plugins/scroll-to-top
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: afterBody
+      priority: 90
+  - source: ./local-plugins/onboarding-tour
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: left
+      priority: 36
+      group: toolbar
+  - source: ./local-plugins/gallery
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: afterBody
+      priority: 91
+  - source: ./local-plugins/page-stats
+    enabled: true
+    options: {}
+    order: 50
 layout:
   groups:
     toolbar:
