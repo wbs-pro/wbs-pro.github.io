@@ -1,0 +1,38 @@
+{
+  "name": "site-graph",
+  "version": "1.0.0",
+  "description": "The graph view, adapted from @quartz-community/graph 1.0.11: labels from the start, fits the view, keeps clusters together, bigger nodes, opens notes without reloading.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "site-graph",
+    "displayName": "Graph view",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "Graph": {
+        "displayName": "Graph view",
+        "defaultPosition": "right",
+        "defaultPriority": 10
+      }
+    }
+  }
+}

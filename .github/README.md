@@ -53,11 +53,11 @@ on Reactive Resume, so the site never needs a manual step to stay current.
 - **Upstream stays untouched.** Quartz is updated with one command. Everything that
   makes this site mine lives outside the upstream files: settings in
   [`quartz.config.yaml`](../quartz.config.yaml), styles in
-  [`custom.scss`](../quartz/styles/custom.scss) and twelve small plugins in
+  [`custom.scss`](../quartz/styles/custom.scss) and thirteen small plugins in
   [`local-plugins/`](../local-plugins), so an upgrade doesn't fight my changes.
 - **Plugins in TypeScript and Preact**, bundled with esbuild: a contact form, a resume
   viewer, an onboarding tour, an image gallery, a "last updated" line, page stats,
-  explorer helpers, schema.org profile data, a scroll-to-top button,
+  explorer helpers, schema.org profile data, a scroll-to-top button, a navigable graph view,
   a `security.txt` emitter, self-served fonts and a build-time emoji filter.
 - **Privacy by default.** Fonts and icons are served from the site itself (no requests
   to Google Fonts or a font CDN), and analytics use Umami, which sets no cookies.

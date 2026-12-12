@@ -1,0 +1,133 @@
+/* Upstream's graph styles (@quartz-community/graph 1.0.11), plus a larger full
+   graph with a line saying how to use it. Corners and borders follow the
+   design rules in quartz/styles/custom.scss. */
+.graph > h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.graph > .graph-outer {
+  border-radius: var(--radius, 10px);
+  border: 1px solid var(--lightgray);
+  box-sizing: border-box;
+  height: 250px;
+  margin: 0.5em 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.graph > .graph-outer > .global-graph-icon {
+  cursor: pointer;
+  border: none;
+  color: var(--dark);
+  opacity: 0.6;
+  width: 28px;
+  height: 28px;
+  position: absolute;
+  padding: 0.3rem;
+  margin: 0.3rem;
+  top: 0;
+  right: 0;
+  border-radius: var(--radius-small, 6px);
+  background-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.graph > .graph-outer > .global-graph-icon:hover,
+.graph > .graph-outer > .global-graph-icon:focus-visible {
+  background-color: var(--lightgray);
+  opacity: 1;
+}
+
+.graph > .graph-outer > .global-graph-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.graph > .global-graph-outer {
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  backdrop-filter: blur(4px);
+  background-color: color-mix(in srgb, var(--light) 40%, transparent);
+  display: none;
+  overflow: hidden;
+}
+
+.graph > .global-graph-outer.active {
+  display: inline-block;
+}
+
+.graph > .global-graph-outer > .global-graph-container {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: var(--radius, 10px);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+  box-sizing: border-box;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 88vh;
+  width: 92vw;
+  overflow: hidden;
+}
+
+.graph > .global-graph-outer > .global-graph-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(6vh + 0.75rem);
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: 88vw;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-small, 6px);
+  background-color: color-mix(in srgb, var(--light) 85%, transparent);
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media all and (max-width: 800px) {
+  .graph > .global-graph-outer > .global-graph-container {
+    width: 96vw;
+    height: 84vh;
+  }
+
+  .graph > .global-graph-outer > .global-graph-hint {
+    bottom: calc(8vh + 0.5rem);
+  }
+}
+
+.graph-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* Colours the graph reads, by the class names Obsidian's graph uses, so
+   Obsidian themes can restyle them. Zero specificity: any theme rule wins. */
+:where(.graph-view.color-fill) {
+  color: var(--gray);
+}
+:where(.graph-view.color-fill-focused) {
+  color: var(--secondary);
+}
+:where(.graph-view.color-fill-tag) {
+  color: var(--tertiary);
+}
+:where(.graph-view.color-line) {
+  color: var(--lightgray);
+}
+:where(.graph-view.color-line-highlight) {
+  color: var(--gray);
+}
+:where(.graph-view.color-text) {
+  color: var(--dark);
+}

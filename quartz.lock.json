@@ -72,6 +72,12 @@
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\site-fonts",
       "commit": "local",
       "installedAt": "2026-12-12T19:14:22.472Z"
+    },
+    "site-graph": {
+      "source": "./local-plugins/site-graph",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\site-graph",
+      "commit": "local",
+      "installedAt": "2026-12-12T20:33:06.709Z"
     }
   }
 }

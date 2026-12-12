@@ -211,6 +211,17 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   theme's grays).
 - Also in `quartz.config.yaml`: "No backlinks found" (`backlinks` →
   `hideWhenEmpty: false`).
+- The graph view is `local-plugins/site-graph`, a copy of Quartz's graph
+  plugin (`@quartz-community/graph` 1.0.11) changed so it can be used to
+  navigate: titles show without zooming, the view fits all notes (double-click
+  fits again), separate groups stay together, nodes are bigger, hovering a
+  note fades unrelated titles, clicking opens the note without reloading, and
+  the full graph (icon or Ctrl+G) is larger with a line saying how to use it.
+  Its settings are `defaultOptions` in `site-graph/src/index.tsx` (the same
+  names as Quartz's graph, plus `nodeSize`, `gravity`, `fit`, `maxFitZoom`);
+  options in the config override them. The changes are marked `site:` in
+  `graph.client.ts`. Being a copy, it doesn't get upstream's fixes: when
+  `@quartz-community/graph` releases a new version, compare its changelog.
 
 To go back to Quartz 5's own look, empty `custom.scss` below its first lines,
 and remove `typography`, `colors` and that option from the config.
@@ -296,7 +307,7 @@ stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
 `contact-form` and `resume` are described above (Contact form, Resume),
 `site-fonts` and `profile` in "The site's look" and "Site title, tagline
-and home page", `emoji-text` there too. `security-txt` writes `/.well-known/security.txt` (see
+and home page", `emoji-text` and `site-graph` there too. `security-txt` writes `/.well-known/security.txt` (see
 Security). The tour opens only from the ⓘ button.
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,

@@ -58,7 +58,8 @@ opened by name, closes the small-screen menu), `contact-form` (posts to the
 form service in its `action` option; Formspree), `resume` (buttons and PDF
 viewer on the resume page; the deploy workflow fetches `/resume.pdf` from
 Reactive Resume), `profile` (tagline under the title, schema.org Person on
-the home page), and two emitters (`default` export, `category: emitter`):
+the home page), `site-graph` (a copy of `@quartz-community/graph` 1.0.11,
+replacing it; changes marked `site:` in `graph.client.ts`), and two emitters (`default` export, `category: emitter`):
 `site-fonts` (serves the woff2 fonts and draws emojis as Bootstrap Icons
 through a generated "Site Icons" font, `ICONS` map in `update-fonts.mjs`,
 Noto Emoji for the rest; regenerate with `npm run update-fonts`)

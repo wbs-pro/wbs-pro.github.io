@@ -148,8 +148,14 @@ plugins:
     layout:
       position: left
       priority: 50
-  - source: "@quartz-community/graph"
+  # The graph view: a copy of @quartz-community/graph with changes that make
+  # it usable for navigating (titles shown, fits the view, bigger nodes; see
+  # local-plugins/site-graph/src/index.tsx). Its defaults are set there; any
+  # option here (localGraph / globalGraph, same names as upstream) overrides them.
+  - source: ./local-plugins/site-graph
     enabled: true
+    options: {}
+    order: 50
     layout:
       position: right
       priority: 10
