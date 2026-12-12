@@ -1,0 +1,120 @@
+/* Follows the design rules in quartz/styles/custom.scss: fields are controls
+   (1px border, small radius, accent border on focus), spacing from the scale. */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+  max-width: none;
+  margin: var(--space-6, 24px) 0 var(--space-8, 32px);
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4, 16px);
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+
+.contact-form label > span {
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.contact-form input,
+.contact-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control-size, 2.25rem);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small, 6px);
+  background-color: color-mix(in srgb, var(--lightgray) 25%, var(--light));
+  color: var(--dark);
+  font-family: var(--bodyFont);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.contact-form input:hover,
+.contact-form textarea:hover {
+  border-color: color-mix(in srgb, var(--secondary) 50%, var(--lightgray));
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 1px;
+  border-color: var(--secondary);
+}
+
+/* Bots fill this in; people never see it. */
+.contact-form .contact-form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.contact-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4, 16px);
+}
+
+.contact-form button {
+  height: var(--control-size, 2.25rem);
+  padding: 0 var(--space-4, 16px);
+  border: 1px solid var(--secondary);
+  border-radius: var(--radius-small, 6px);
+  background-color: var(--secondary);
+  color: var(--light);
+  font-family: var(--bodyFont);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.contact-form button:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--secondary) 85%, var(--dark));
+}
+
+.contact-form button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.contact-form button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.contact-form-status {
+  margin: 0;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.contact-form-status[data-state="sent"] {
+  color: var(--secondary);
+}
+
+.contact-form-status[data-state="error"] {
+  color: var(--code-ink, #b02a37);
+}

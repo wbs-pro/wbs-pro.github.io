@@ -84,7 +84,7 @@ function startTour() {
     exitOnOverlayClick: false,
     exitOnEsc: true,
     disableInteraction: true,
-    helperElementPadding: 8,
+    helperElementPadding: 12,
     tooltipPosition: "auto",
     positionPrecedence: ["bottom", "top", "right", "left"],
     showStepNumbers: false,

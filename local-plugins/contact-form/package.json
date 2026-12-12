@@ -1,0 +1,45 @@
+{
+  "name": "contact-form",
+  "version": "1.0.0",
+  "description": "A contact form in the site's style that posts to any form service (Formspree, Web3Forms, ...) set in quartz.config.yaml.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "contact-form",
+    "displayName": "Contact form",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "action": "",
+      "pages": [
+        "contact"
+      ],
+      "honeypot": "_gotcha",
+      "hiddenFields": {}
+    },
+    "components": {
+      "ContactForm": {
+        "displayName": "Contact form",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 5
+      }
+    }
+  }
+}

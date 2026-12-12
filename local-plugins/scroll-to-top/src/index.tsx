@@ -16,7 +16,7 @@ export const ScrollToTop = (() => {
         stroke-linejoin="round"
         aria-hidden="true"
       >
-        <polyline points="18 15 12 9 6 15" />
+        <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
     </button>
   )

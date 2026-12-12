@@ -7,9 +7,29 @@
 // Slate style (oink.pgsty.com). Colours and fonts are in quartz.config.yaml
 // (theme); this file sets shapes and details on top of Quartz's own layout.
 // Plugins' CSS comes before this file, so these rules win at equal specificity.
+//
+// Design rules (keep new styles to these so everything lines up):
+// - Spacing comes from the scale below: 4, 8, 12, 16, 24, 32px. 32px
+//   (--space-8) separates the columns and is the sidebars' inner margin.
+// - Every element in a column starts at the same left edge; nothing is
+//   indented with its own padding unless it is nested (explorer, TOC levels).
+// - Controls (search box, icon buttons, scroll-to-top) are --control-size
+//   tall, 1px --lightgray border, --radius-small corners; hover = --secondary
+//   border. Cards and frames (graph, code, tables, callouts, popovers) use
+//   --radius.
+// - Highlights and focus rings: 2px --secondary, the same gap on every side.
+// - Text: sans (theme body font) for reading and titles, mono (theme code
+//   font) for code, tags and small uppercase labels.
 // ============================================================================
 
 :root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --control-size: 2.25rem;
   --radius: 10px;
   --radius-small: 6px;
   // inline code text
@@ -162,21 +182,78 @@ ul.tags a.tag-link,
   }
 }
 
-// A line between the left sidebar and the page, on screens wide enough for columns
+// --- Layout ---------------------------------------------------------------------
+// Columns are --space-8 apart (the grid gap, so the page, its footer and the
+// sections stacked under it on tablets share one left edge), with a line
+// between the left sidebar and the page.
 @media all and not ($mobile) {
-  .page > #quartz-body .sidebar.left {
-    border-right: 1px solid var(--lightgray);
+  .page > #quartz-body {
+    column-gap: var(--space-8);
+    row-gap: 0;
   }
 
-  .page > #quartz-body .center {
-    box-sizing: border-box;
-    padding-left: 2.5rem;
+  .page > #quartz-body .sidebar.left {
+    border-right: 1px solid var(--lightgray);
+
+    // Left sidebar: title with the theme and help buttons on one row, the
+    // search box under it, then the explorer filling the rest.
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-2);
+    row-gap: var(--space-6);
+
+    & > .page-title {
+      grid-area: 1 / 1;
+    }
+
+    & > .flex-component {
+      grid-area: 1 / 2;
+    }
+
+    & > .search {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+
+    & > .explorer {
+      grid-area: 3 / 1 / 4 / -1;
+      align-self: stretch;
+      min-height: 0;
+    }
+  }
+
+  .page > #quartz-body .sidebar.right {
+    gap: var(--space-8);
   }
 }
 
+// Tablets: the graph, contents and backlinks sit between the page and the footer
+@media all and ($tablet) {
+  .page > #quartz-body .sidebar.right {
+    padding-bottom: var(--space-8);
+  }
+}
+
+// The theme and help buttons side by side, centred on the same line
+.sidebar .flex-component:has(> .darkmode) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 // Search: a bordered box with a keyboard hint
+@media all and not ($mobile) {
+  .search {
+    width: 100%;
+    max-width: none;
+  }
+}
+
 .search > .search-button {
-  height: 2.25rem;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--control-size);
   border: 1px solid var(--lightgray);
   border-radius: var(--radius-small);
   background-color: color-mix(in srgb, var(--lightgray) 25%, var(--light));
@@ -207,8 +284,13 @@ ul.tags a.tag-link,
 // Icon buttons (theme, tour): square, bordered
 .darkmode,
 .tour-button {
-  width: 2.25rem;
-  height: 2.25rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  margin: 0;
   flex-shrink: 0;
   border: 1px solid var(--lightgray);
   border-radius: var(--radius-small);
@@ -255,9 +337,16 @@ ul.tags a.tag-link,
 
 // Explorer: rows with a highlighted current page
 .explorer .explorer-content {
+  // Titles start with an emoji: a hanging indent lines wrapped lines up with
+  // the text after it.
   & ul li > a {
     display: inline-block;
-    padding: 0.05rem 0.4rem;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 2px var(--space-2) 2px calc(var(--space-2) + 1.45em);
+    text-indent: -1.45em;
+    font-size: 0.95rem;
+    line-height: 1.45;
     font-weight: 400;
     border-radius: var(--radius-small);
     transition: background-color 0.2s ease;
@@ -320,9 +409,32 @@ ul.tags a.tag-link,
 }
 
 // --- Footer ---------------------------------------------------------------------
+// Same spacing above and below; the two lines 8px apart.
 footer {
+  margin: 0;
+  padding-bottom: var(--space-8);
   color: var(--gray);
   font-size: 0.9rem;
+
+  & > p {
+    margin: 0 0 var(--space-2);
+  }
+
+  & > ul {
+    margin: 0;
+    padding: 0;
+    gap: var(--space-4);
+  }
+
+  & > ul > li > a {
+    margin: 0;
+  }
+}
+
+.center > hr,
+#quartz-body > hr,
+footer > hr {
+  margin: var(--space-8) 0;
 }
 
 // The page doesn't scroll behind the open menu on phones

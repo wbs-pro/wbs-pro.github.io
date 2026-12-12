@@ -1,6 +1,12 @@
 {
   "version": "1.0.0",
   "plugins": {
+    "contact-form": {
+      "source": "./local-plugins/contact-form",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\contact-form",
+      "commit": "local",
+      "installedAt": "2026-12-12T17:50:39.064Z"
+    },
     "explorer-helpers": {
       "source": "./local-plugins/explorer-helpers",
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\explorer-helpers",
@@ -30,6 +36,12 @@
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\page-stats",
       "commit": "local",
       "installedAt": "2026-12-12T15:40:26.897Z"
+    },
+    "resume": {
+      "source": "./local-plugins/resume",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\resume",
+      "commit": "local",
+      "installedAt": "2026-12-12T17:54:05.471Z"
     },
     "scroll-to-top": {
       "source": "./local-plugins/scroll-to-top",

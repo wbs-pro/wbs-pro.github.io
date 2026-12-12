@@ -1,5 +1,6 @@
 # Builds the site on every push and pull request to v5, and publishes it to
-# GitHub Pages (https://wbs-pro.github.io) on pushes to v5.
+# GitHub Pages (https://wbs-pro.github.io) on pushes to v5, every Monday and
+# from the "Run workflow" button.
 #
 # This file is ours, not upstream Quartz's (their workflows only run in
 # jackyzha0/quartz), so upgrading Quartz never conflicts with it.
@@ -10,6 +11,12 @@ on:
     branches: [v5]
   pull_request:
     branches: [v5]
+  # Weekly rebuild, so resume edits made on Reactive Resume reach the site
+  # without a push. GitHub runs schedules from the default branch only.
+  schedule:
+    - cron: "23 5 * * 1"
+  # "Run workflow" button on the Actions tab: rebuild now (e.g. after
+  # updating the resume).
   workflow_dispatch:
 
 permissions:
@@ -44,6 +51,21 @@ jobs:
 
       - name: Build site
         run: npx quartz build
+
+      # The resume is edited on Reactive Resume (rxresu.me). Its public PDF is
+      # copied into the site at each build and served as /resume.pdf. If
+      # rxresu.me can't be reached the site is still published, without it.
+      - name: Add the resume PDF
+        env:
+          RESUME_PDF_URL: https://rxresu.me/api/resumes/william.bs.pro/soc-analyst-public/pdf
+        run: |
+          if curl -fsSL --retry 3 --max-time 60 -o public/resume.pdf "$RESUME_PDF_URL" &&
+            head -c 5 public/resume.pdf | grep -q '%PDF-'; then
+            echo "resume.pdf: $(stat -c %s public/resume.pdf) bytes"
+          else
+            rm -f public/resume.pdf
+            echo "::warning::Could not fetch the resume PDF from $RESUME_PDF_URL"
+          fi
 
       - name: Upload site
         if: github.event_name != 'pull_request'

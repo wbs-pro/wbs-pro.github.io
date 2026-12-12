@@ -29,7 +29,7 @@ I am a native French speaker and fluent in English. I am also in the early stage
 <br><br>
 * **[[📜 Certifications]]:** A collection of my certificates of completion for courses and virtual labs is available here, along with links to public profiles on related websites and details about the skills I learned.
 <br><br>
-* **[📄 Reactive Resume](https://rxresu.me/william.bs.pro/soc-analyst-public):** For an up-to-date summary of my relevant education and early work experience, please refer to my resume.
+* **[📄 Resume](./resume):** For an up-to-date summary of my relevant education and early work experience, please refer to my resume.
 
 
 ## Discover More

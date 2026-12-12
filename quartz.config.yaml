@@ -23,9 +23,9 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      title: { name: Chakra Petch, weights: [600, 700] }
-      header: { name: Inter, weights: [600, 700] }
-      body: { name: Inter, weights: [400, 600], includeItalic: true }
+      title: { name: Chakra Petch, weights: [700] }
+      header: { name: IBM Plex Sans, weights: [600, 700] }
+      body: { name: IBM Plex Sans, weights: [400, 600], includeItalic: true }
       code: IBM Plex Mono
     colors:
       lightMode:
@@ -310,6 +310,29 @@ plugins:
     layout:
       position: afterBody
       priority: 92
+  - source: ./local-plugins/contact-form
+    enabled: true
+    options:
+      action: ""
+      pages:
+        - contact
+      honeypot: _gotcha
+      hiddenFields: {}
+    order: 50
+    layout:
+      position: afterBody
+      priority: 5
+  - source: ./local-plugins/resume
+    enabled: true
+    options:
+      pages:
+        - resume
+      pdf: /resume.pdf
+      profileUrl: https://rxresu.me/william.bs.pro/soc-analyst-public
+    order: 50
+    layout:
+      position: afterBody
+      priority: 5
 layout:
   groups:
     toolbar:

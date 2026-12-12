@@ -1,0 +1,44 @@
+{
+  "name": "resume",
+  "version": "1.0.0",
+  "description": "Download button and inline viewer for the resume PDF on the resume page.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "resume",
+    "displayName": "Resume",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "pages": [
+        "resume"
+      ],
+      "pdf": "/resume.pdf",
+      "profileUrl": ""
+    },
+    "components": {
+      "Resume": {
+        "displayName": "Resume",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 5
+      }
+    }
+  }
+}

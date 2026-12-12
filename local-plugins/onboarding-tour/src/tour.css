@@ -12,8 +12,8 @@
 }
 
 .tour-button svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 /* intro.js in the site's colours and fonts. Loaded after intro.js's own
@@ -22,7 +22,7 @@
   background-color: var(--light);
   color: var(--darkgray);
   border: 1px solid var(--lightgray);
-  border-radius: 12px;
+  border-radius: var(--radius, 10px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
   font-family: var(--bodyFont);
   max-width: 320px;
@@ -30,7 +30,7 @@
 }
 
 .introjs-tooltip-header {
-  padding: 16px 18px 0;
+  padding: 16px 16px 0;
 }
 
 .introjs-tooltip-title {
@@ -51,7 +51,7 @@
 }
 
 .introjs-tooltiptext {
-  padding: 12px 18px;
+  padding: 12px 16px;
   line-height: 1.55;
 }
 
@@ -77,12 +77,14 @@
   border-left-color: var(--light);
 }
 
+/* The highlight: intro.js sizes it to the element plus helperElementPadding
+   (tour.client.ts); border-box keeps its 2px border inside that size, so the
+   gap is the same on every side. */
 .introjs-helperLayer {
+  box-sizing: border-box;
   border: 2px solid var(--secondary);
-  border-radius: 8px;
-  box-shadow:
-    0 0 0 5000px rgba(5, 10, 16, 0.6),
-    0 0 0 6px color-mix(in srgb, var(--secondary) 25%, transparent) !important;
+  border-radius: calc(var(--radius, 10px) + 2px);
+  box-shadow: 0 0 0 5000px rgba(5, 10, 16, 0.6) !important;
 }
 
 .introjs-bullets {
@@ -104,7 +106,15 @@
 
 .introjs-tooltipbuttons {
   border-top: 1px solid var(--lightgray);
-  padding: 12px 18px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* intro.js's float clearfix would become a third flex item */
+.introjs-tooltipbuttons::after {
+  display: none;
 }
 
 .introjs-button {
@@ -112,8 +122,11 @@
   font-size: 0.9rem;
   font-weight: 600;
   text-shadow: none;
-  border-radius: 6px;
-  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-small, 6px);
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.85rem;
   background: transparent;
   color: var(--darkgray);
   border: 1px solid var(--lightgray);
