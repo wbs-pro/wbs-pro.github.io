@@ -26,7 +26,7 @@ written in Obsidian and published as a static site.
 
 ## What you'll find on the site
 
-|                                                                           |                                                                                                                                          |
+| Page                                                                      | What it holds                                                                                                                            |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | **[Resume](https://wbs-pro.github.io/resume)**                            | Viewable in the page and as a PDF, rebuilt from my Reactive Resume profile on every deploy.                                              |
 | **[Knowledge Base](https://wbs-pro.github.io/blog/knowledge-base)**       | The operating systems, security solutions, diagnostic, virtualisation, remote-access and automation tools I have worked with.            |
@@ -40,7 +40,7 @@ flowchart LR
     A["Obsidian vault<br/>(notes marked publish: true)"] -->|Quartz Syncer| B["GitHub<br/>branch v5"]
     B --> C["GitHub Actions<br/>build with Quartz 5"]
     R["Reactive Resume<br/>public PDF"] -.->|fetched at build| C
-    C --> D["GitHub Pages<br/>wbs-pro.github.io"]
+    C --> D["GitHub Pages<br/>(live site)"]
 ```
 
 I write in Obsidian. A plugin commits the notes I mark for publishing straight to this
