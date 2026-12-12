@@ -7,7 +7,7 @@ Commands are for PowerShell or Git Bash, run from the repository folder.
 
 | Path                                                                  | What it is                                                                    | Yours or upstream's? |
 | --------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------- |
-| `content/`                                                            | The notes (an Obsidian vault). Everything public on the site comes from here. | yours                |
+| `content/`                                                            | The published notes, written by Quartz Syncer from the Obsidian vault.        | yours (generated)    |
 | `quartz.config.yaml`                                                  | All site settings: title, colors, analytics, which plugins run and where.     | yours                |
 | `quartz.ts`                                                           | The few settings YAML can't hold (pages hidden from the explorer).            | yours (small edit)   |
 | `quartz.lock.json`                                                    | Which plugin versions are installed. Updated by Quartz commands; commit it.   | yours (generated)    |
@@ -44,7 +44,15 @@ exactly this version is in `docs/` (preview it with `npm run docs`).
 
 ## Writing and previewing
 
-1. Write in Obsidian (open `content/` as the vault) or in VS Code.
+Notes are written in the Obsidian vault `Documents\Obsidian\Portfolio`, which
+lives outside this repository: drafts and private notes stay on your computer.
+Only notes you publish (next section) are copied into `content/` on GitHub.
+The vault isn't backed up by GitHub: keep it in a synced folder (OneDrive) or
+back it up another way.
+
+To preview on this computer before publishing:
+
+1. `git pull` (gets what Quartz Syncer published).
 2. Preview the site:
 
    ```shell
@@ -61,7 +69,8 @@ Useful frontmatter (the block between `---` lines at the top of a note):
 
 | Field                       | Effect                                                                   |
 | --------------------------- | ------------------------------------------------------------------------ |
-| `draft: true`               | Not published.                                                           |
+| `publish: true`             | Sent to the site by Quartz Syncer. Without it the note stays private.    |
+| `draft: true`               | In the repository but not shown on the site.                             |
 | `unlisted: true`            | Published, but left out of the explorer, search, graph, RSS and sitemap. |
 | `permalink: blog/some-name` | Fixed URL for the page, whatever the file is called.                     |
 | `aliases: [old-name]`       | Extra URLs that redirect to the page.                                    |
@@ -74,10 +83,52 @@ want a clean URL, add a `permalink:` (the five older posts with emoji have one).
 ## Publishing
 
 The site is rebuilt and published by GitHub Actions each time the `v5` branch
-is pushed. It takes about two minutes; follow it in the repository's **Actions**
-tab (or the GitHub Actions panel in VS Code).
+changes, every Monday, and when you press **Run workflow** on the
+repository's **Actions** tab. A build takes about two minutes.
 
-With plain Git, which shows you exactly what goes out:
+### From Obsidian (Quartz Syncer)
+
+1. In a note, tick the `publish` property (Command palette →
+   "Quartz Syncer: Add publish flag"). Only notes with `publish: true` are
+   ever sent; everything else stays private.
+2. Open the Publication Center (leaf icon in the left ribbon), check the list
+   and click **Publish selected changes**. Syncer commits the notes (and the
+   images they embed with `![[...]]`) to `content/` on the `v5` branch, and the
+   site rebuilds.
+3. To take a page down, select it under "Published notes" in the Publication
+   Center. Deleting it in the vault is not enough.
+
+Images that a note only refers to in HTML (the certificate gallery's
+`<img src="...">`) aren't detected; add new ones to `content/` with Git or on
+GitHub's website.
+
+One-time setup, already done in this vault except the token:
+
+1. Open `Documents\Obsidian\Portfolio` in Obsidian ("Open folder as vault"),
+   and allow its community plugins when asked. Remove the old
+   `GitHub\quartz\content` vault from the vault list, so you don't edit the
+   wrong copy.
+2. Create a GitHub token: GitHub → Settings → Developer settings →
+   Fine-grained tokens → Generate new token. Repository access: only
+   `wbs-pro/wbs-pro.github.io`. Permissions: Contents → Read and write.
+   Expiry: up to a year (put a reminder in your calendar).
+3. Obsidian → Settings → Quartz Syncer → Git: paste the token in Access Token.
+   A green check means it works. Obsidian keeps the token in Windows
+   Credential Manager, not in a file.
+
+Settings that matter (already set): repository and branch `v5`, content
+folder `content`, "Include all notes by default" off, "Include all
+frontmatter" on (keeps `permalink:` and the other fields), and Syncer's own
+styles off (they would edit `custom.scss`).
+
+Because Syncer commits to GitHub directly, run `git pull` in this repository
+before changing anything here, and don't edit `content/` by hand: change the
+note in the vault and publish it.
+
+### Code and settings (Git)
+
+Changes to the site itself (settings, styles, plugins) go out with Git, which
+shows you exactly what is sent:
 
 ```shell
 git status                      # what changed
@@ -115,12 +166,14 @@ two from 800 to 1200px wide (graph and table of contents under the page), and
 a top bar with a full-screen menu on phones. Two places hold the look:
 
 - `quartz.config.yaml` → `configuration.theme`: the colours (light and dark)
-  and fonts: Chakra Petch for the site title, Inter for text, IBM Plex Mono
-  for code and labels. Every text colour has at least 4.5:1 contrast with the
+  and fonts: Chakra Petch for the site title, IBM Plex Sans for text and
+  headings, IBM Plex Mono for code, tags and labels. Every text colour has at least 4.5:1 contrast with the
   background; keep it that way when changing one (any "contrast checker"
   website tells you). `configuration.fonts.fontOrigin: selfHosted` downloads
   the fonts at build time, so readers' browsers never contact Google.
-- `quartz/styles/custom.scss`: shapes and details, in sections: the faint grid
+- `quartz/styles/custom.scss`: the design rules (at the top of the file:
+  spacing scale, control size, corners, highlight rings, which font for
+  what), then shapes and details in sections: layout, the faint grid
   behind the page, headings, links, code and tables, tags, sidebar labels,
   search box with its "Ctrl K" hint, square icon buttons, explorer rows, the
   table of contents (sections not reached yet are dimmed and the one being
@@ -130,6 +183,34 @@ a top bar with a full-screen menu on phones. Two places hold the look:
 
 To go back to Quartz 5's own look, empty `custom.scss` below its first lines,
 and remove `typography`, `colors` and that option from the config.
+
+### Contact form
+
+The contact page's form is the `contact-form` plugin. It sends messages to
+Formspree, which emails them to you (free: 50 messages a month; messages
+are also kept in your Formspree dashboard).
+
+Setup: create a free account at https://formspree.io, create a form, and put
+its address in `quartz.config.yaml` → `contact-form` → `options.action`
+(`https://formspree.io/f/<form id>`). The form id is public by design. The
+site sends the form in the background; if Formspree answers with a captcha
+error, turn reCAPTCHA off in the form's settings. The hidden trap field
+(`_gotcha`) and Formspree's spam filter still stop bots.
+
+To change service, change `action` (and `honeypot` / `hiddenFields` if the
+new service asks for them). The comments at the top of
+`local-plugins/contact-form/src/index.tsx` show Web3Forms as an example.
+
+### Resume
+
+Edit the resume on Reactive Resume (rxresu.me) as before, and keep it public
+there. The site's `/resume` page (note `resume.md`, plus the `resume` plugin
+for the buttons and viewer) shows the PDF, which the deploy workflow copies
+from Reactive Resume into the site as `/resume.pdf` at each build. After
+editing the resume, press **Run workflow** on GitHub's Actions tab, or wait
+for Monday's rebuild. The PDF's address is `RESUME_PDF_URL` in
+`.github/workflows/deploy-site.yaml`; the "Online version" link is
+`profileUrl` in the `resume` plugin's options.
 
 What each built-in plugin does and its options: `docs/plugins/`, or run
 `npx quartz plugin list` and `npx quartz plugin config <name>`.
@@ -161,8 +242,9 @@ The tour (intro.js) steps and wording are in `buildSteps` in
 next to it. The "Last updated" line under the date (`last-updated`) shows
 when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
 `modified`). `explorer-helpers` makes a folder opened by clicking its name
-stay open on later pages, and closes the phone menu on Esc. The gallery's markup is described at the top of
-`local-plugins/gallery/src/index.tsx`.
+stay open on later pages, and closes the phone menu on Esc. The gallery's
+markup is described at the top of `local-plugins/gallery/src/index.tsx`.
+`contact-form` and `resume` are described above (Contact form, Resume).
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,
 the `name` fields and the export in its `package.json` and `src/index.tsx`,

@@ -19,9 +19,13 @@ lists which files belong to the site and which to upstream.
   4. a plugin in `local-plugins/`.
 - Look for an existing option or community plugin (`docs/plugins/`,
   `npx quartz plugin list`) before writing code.
-- `content/` is the owner's Obsidian vault. Don't reformat notes or change
-  their wording unless asked. Pages with `permalink:` keep URLs from the old
-  site; don't remove them.
+- `content/` holds the published notes. The owner writes them in a separate
+  Obsidian vault (`Documents\Obsidian\Portfolio`, outside the repo) and
+  Quartz Syncer commits notes marked `publish: true` straight to `v5`. So:
+  `git pull` before working; change a note in the vault, not in `content/`
+  (a later publish would overwrite it); don't reformat notes or change their
+  wording unless asked. Pages with `permalink:` keep URLs from the old site;
+  don't remove them.
 - Everything in this repository is public. Don't add secrets.
 - Work on a branch; `v5` is deployed on every push. Don't push or force-push
   without being asked.
@@ -46,8 +50,12 @@ this site.
 One folder per component plugin: `scroll-to-top`, `onboarding-tour`
 (intro.js 7.2.0, bundled), `gallery`, `page-stats` (writes into the footer's
 first line), `last-updated`, `explorer-helpers` (script only: saves folders
-opened by name, closes the small-screen menu). Quartz places one component per plugin,
-so new features get their own folder.
+opened by name, closes the small-screen menu), `contact-form` (posts to the
+form service in its `action` option; Formspree), `resume` (buttons and PDF
+viewer on the resume page; the deploy workflow fetches `/resume.pdf` from
+Reactive Resume). Quartz places one component per plugin, so new features
+get their own folder. Follow the design rules at the top of
+`quartz/styles/custom.scss` in plugin CSS.
 
 - `src/index.tsx` exports the component constructor by the name in
   `package.json` → `quartz.components` (Quartz loads it from the `./components`
