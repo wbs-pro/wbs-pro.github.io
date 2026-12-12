@@ -48,10 +48,13 @@ exactly this version is in `docs/` (preview it with `npm run docs`).
 2. Preview the site:
 
    ```shell
-   npx quartz build --serve
+   npx quartz build --serve --port 8090 --wsPort 3091
    ```
 
-   Open http://localhost:8080. The page reloads when you save a note.
+   Open http://localhost:8090. The page reloads when you save a note.
+   (Quartz's default port, 8080, is taken on this computer by a Docker
+   nginx container: with it, the browser shows "Welcome to nginx!" instead of
+   the site. Any free port works.)
    Stop the preview with `Ctrl+C`.
 
 Useful frontmatter (the block between `---` lines at the top of a note):
@@ -90,7 +93,7 @@ out.
 
 ## Changing settings
 
-Edit `quartz.config.yaml` and keep `npx quartz build --serve` running to see
+Edit `quartz.config.yaml` and keep `npx quartz build --serve --port 8090 --wsPort 3091` running to see
 the result. VS Code (with the YAML extension) underlines invalid settings and
 shows each option's description on hover.
 
@@ -124,7 +127,7 @@ To change one:
    cd ..
    ```
 
-3. Preview with `npx quartz build --serve`.
+3. Preview with `npx quartz build --serve --port 8090 --wsPort 3091`.
 4. Commit both `src/` and `dist/`. GitHub Actions uses `dist/` as committed and
    does not rebuild it, so a forgotten build means the old version goes live.
 
@@ -170,7 +173,7 @@ npx quartz upgrade               # pulls the new Quartz from upstream
 npm ci
 npm run install-plugins
 npx quartz plugin install --latest   # newer versions of the built-in plugins
-npx quartz build --serve         # check the site still looks right
+npx quartz build --serve --port 8090 --wsPort 3091         # check the site still looks right
 git switch v5
 git merge upgrade-quartz
 git push

@@ -30,7 +30,7 @@ lists which files belong to the site and which to upstream.
 
 ```shell
 npm ci && npm run install-plugins   # setup (install-plugins also links local-plugins/)
-npx quartz build --serve            # preview at http://localhost:8080
+npx quartz build --serve --port 8090 --wsPort 3091   # preview at http://localhost:8090 (8080/3001 are taken by other local services)
 npx quartz build                    # build into public/
 npm test                            # upstream test suite
 npx prettier . --check              # formatting
