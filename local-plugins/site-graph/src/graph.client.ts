@@ -220,26 +220,34 @@ import { cssColorToRgb } from "./cssColor"
         return (2 + Math.sqrt(degree.get(d.id) || 0)) * nodeSize
       }
 
-      var styles = getComputedStyle(document.documentElement)
-      var secondary = resolveColor(styles.getPropertyValue("--secondary").trim(), "#c792ea")
-      var tertiary = resolveColor(styles.getPropertyValue("--tertiary").trim(), "#82aaff")
-      var gray = resolveColor(styles.getPropertyValue("--gray").trim(), "#6c6c6c")
-      var lightgray = resolveColor(styles.getPropertyValue("--lightgray").trim(), "#d4d4d4")
-      var dark = resolveColor(styles.getPropertyValue("--dark").trim(), "#1a1a1a")
-      var light = resolveColor(styles.getPropertyValue("--light").trim(), "#f5f5f5")
-      var bodyFont = styles.getPropertyValue("--bodyFont").trim() || "inherit"
+      var bodyFont =
+        getComputedStyle(document.documentElement).getPropertyValue("--bodyFont").trim() ||
+        "inherit"
+      var light, nodeFill, focusedFill, tagStroke, lineColor, lineHighlight, labelColor, visitedFill
+      // site: read again on a theme change, which recolours the graph in place (upstream drew
+      // it again from scratch, so the layout jumped)
+      function readColors() {
+        var styles = getComputedStyle(document.documentElement)
+        var secondary = resolveColor(styles.getPropertyValue("--secondary").trim(), "#c792ea")
+        var tertiary = resolveColor(styles.getPropertyValue("--tertiary").trim(), "#82aaff")
+        var gray = resolveColor(styles.getPropertyValue("--gray").trim(), "#6c6c6c")
+        var lightgray = resolveColor(styles.getPropertyValue("--lightgray").trim(), "#d4d4d4")
+        var dark = resolveColor(styles.getPropertyValue("--dark").trim(), "#1a1a1a")
+        light = resolveColor(styles.getPropertyValue("--light").trim(), "#f5f5f5")
 
-      var themed = readGraphColors(graph)
-      var pick = function (key, fallback) {
-        return themed[key] || { color: fallback, alpha: 1 }
+        var themed = readGraphColors(graph)
+        var pick = function (key, fallback) {
+          return themed[key] || { color: fallback, alpha: 1 }
+        }
+        nodeFill = pick("node", gray)
+        focusedFill = pick("focused", secondary)
+        tagStroke = pick("tag", tertiary)
+        lineColor = pick("line", lightgray)
+        lineHighlight = pick("lineHighlight", gray)
+        labelColor = pick("text", dark)
+        visitedFill = { color: tertiary, alpha: 1 }
       }
-      var nodeFill = pick("node", gray)
-      var focusedFill = pick("focused", secondary)
-      var tagStroke = pick("tag", tertiary)
-      var lineColor = pick("line", lightgray)
-      var lineHighlight = pick("lineHighlight", gray)
-      var labelColor = pick("text", dark)
-      var visitedFill = { color: tertiary, alpha: 1 }
+      readColors()
 
       var app = new PIXI.Application()
       await app.init({
@@ -338,6 +346,38 @@ import { cssColorToRgb } from "./cssColor"
         } else {
           return nodeFill
         }
+      }
+
+      function paintNode(gfx, node) {
+        var color = nodeColor(node)
+        gfx.clear()
+        gfx.circle(0, 0, nodeRadius(node))
+        if (node.id.startsWith("tags/")) {
+          gfx.fill({ color: light })
+          gfx.stroke({ width: 2, color: color.color, alpha: color.alpha })
+        } else {
+          gfx.fill({ color: color.color, alpha: color.alpha })
+        }
+      }
+
+      function recolor() {
+        readColors()
+        for (var i = 0; i < nodeRenderData.length; i++) {
+          var n = nodeRenderData[i]
+          paintNode(n.gfx, n.simulationData)
+          if (n.label) n.label.style.fill = labelColor.color
+        }
+        requestRender()
+      }
+
+      // site: which title wins when two would overlap: the hovered note, then its neighbours,
+      // then the current page, then the notes with the most links
+      function labelPriority(d) {
+        if (d.id === hoveredNodeId) return 3e6
+        if (hoveredNodeId !== null && hoveredNeighbours.has(d.id))
+          return 2e6 + (degree.get(d.id) || 0)
+        if (d.id === slug) return 1e6
+        return degree.get(d.id) || 0
       }
 
       var renderQueued = false
@@ -441,6 +481,7 @@ import { cssColorToRgb } from "./cssColor"
         var maxX = minX + width / k
         var maxY = minY + height / k
         var defaultScale = 1 / scale
+        var shown = []
 
         for (var i = 0; i < nodeRenderData.length; i++) {
           var n = nodeRenderData[i]
@@ -461,13 +502,40 @@ import { cssColorToRgb } from "./cssColor"
           var onScreen = x >= minX - 50 && x <= maxX + 50 && y >= minY - 20 && y <= maxY + 20
           if (labelAlpha > 0 && onScreen) {
             var label = ensureLabel(n)
-            label.visible = true
             label.alpha = labelAlpha
             label.position.set(x, y)
             label.scale.set(isHovered ? defaultScale * 1.1 : defaultScale)
+            shown.push({ n: n, priority: labelPriority(d) })
           } else if (n.label) {
             n.label.visible = false
           }
+        }
+
+        // site: titles never overlap. In priority order, a title shows only if its box is
+        // clear of the ones already placed (a few pixels apart on screen).
+        shown.sort(function (a, b) {
+          return b.priority - a.priority
+        })
+        var placed = []
+        var gap = 3 / k
+        for (var j = 0; j < shown.length; j++) {
+          var lbl = shown[j].n.label
+          var w = lbl.width
+          var h = lbl.height
+          // anchor (0.5, 1.2): centred on the node, its bottom a fifth of its height above it
+          var box = {
+            l: lbl.x - w / 2 - gap,
+            r: lbl.x + w / 2 + gap,
+            t: lbl.y - h * 1.2 - gap,
+            b: lbl.y - h * 0.2 + gap,
+          }
+          var clear = true
+          for (var m = 0; m < placed.length && clear; m++) {
+            var o = placed[m]
+            if (box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t) clear = false
+          }
+          lbl.visible = clear
+          if (clear) placed.push(box)
         }
         drawLinks()
         app.render()
@@ -475,17 +543,8 @@ import { cssColorToRgb } from "./cssColor"
 
       for (var i = 0; i < nodes.length; i++) {
         var node = nodes[i]
-        var isTagNode = node.id.startsWith("tags/")
-        var color = nodeColor(node)
-
         var gfx = new PIXI.Graphics()
-        gfx.circle(0, 0, nodeRadius(node))
-        if (isTagNode) {
-          gfx.fill({ color: light })
-          gfx.stroke({ width: 2, color: color.color, alpha: color.alpha })
-        } else {
-          gfx.fill({ color: color.color, alpha: color.alpha })
-        }
+        paintNode(gfx, node)
 
         gfx.eventMode = "static"
         gfx.cursor = "pointer"
@@ -676,6 +735,7 @@ import { cssColorToRgb } from "./cssColor"
       })
       simulation.restart()
       requestRender()
+      dispose.recolor = recolor
       return dispose
     }
 
@@ -884,10 +944,11 @@ import { cssColorToRgb } from "./cssColor"
     document.addEventListener("nav", handleNavOnce)
     document.addEventListener("render", handleNav)
 
+    // site: recolour the graphs already drawn instead of drawing them again
     function handleThemeChange() {
-      renderLocal()
-      if (anyGlobalGraphActive()) {
-        showGlobalGraph()
+      var all = localCleanups.concat(globalCleanups)
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].recolor) all[i].recolor()
       }
     }
     document.addEventListener("themechange", handleThemeChange)
