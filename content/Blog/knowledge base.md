@@ -270,7 +270,8 @@ This is a curated collection of insights and information I've gathered in the re
 #### Scripting
 
 - Bash
-- Powershell
+- Batch
+- PowerShell
 - Python
 
 ## 🌍 Web Browsers
@@ -361,9 +362,15 @@ This is a curated collection of insights and information I've gathered in the re
     - Ollama
     - Jan.ai
 
-- **Image Generators:**
+- **Generative AIs:**
     - Stable Diffusion
+    - ComfyUI
     - Flux
+    - HiDream
+    - FramePack
+
+- **Browser Agents:**
+	- browser-use
 
 #### Messaging Applications
 
