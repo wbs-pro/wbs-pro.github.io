@@ -84,6 +84,12 @@
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\site-graph",
       "commit": "local",
       "installedAt": "2026-12-12T20:33:06.709Z"
+    },
+    "skill-map": {
+      "source": "./local-plugins/skill-map",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\skill-map",
+      "commit": "local",
+      "installedAt": "2026-12-12T22:31:16.792Z"
     }
   }
 }

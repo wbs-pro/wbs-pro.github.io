@@ -59,7 +59,7 @@ form service in its `action` option; Formspree), `resume` (buttons and PDF
 viewer on the resume page; the deploy workflow fetches `/resume.pdf` from
 Reactive Resume), `profile` (tagline under the title, schema.org Person on
 the home page), `site-graph` (a copy of `@quartz-community/graph` 1.0.11,
-replacing it; changes marked `site:` in `graph.client.ts`), `image-compare` (a `[!compare]` callout with two images becomes a before/after slider), and two emitters (`default` export, `category: emitter`):
+replacing it; changes marked `site:` in `graph.client.ts`), `image-compare` (a `[!compare]` callout with two images becomes a before/after slider), `skill-map` (a `[!skills]` callout of "Group: tool, tool" lines becomes chip rows plus an area overview; client scripts share one global scope, so give their functions unique names), and two emitters (`default` export, `category: emitter`):
 `site-fonts` (serves the woff2 fonts and draws emojis as Bootstrap Icons
 through a generated "Site Icons" font, `ICONS` map in `update-fonts.mjs`,
 Noto Emoji for the rest; regenerate with `npm run update-fonts`)

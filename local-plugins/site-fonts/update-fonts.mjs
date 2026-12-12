@@ -57,6 +57,8 @@ const ICONS = {
   "🧩": "puzzle",
   "🚀": "rocket-takeoff",
   // knowledge base sections
+  "📦": "box-seam", // virtualization and containers
+  "⌨": "terminal", // scripting and automation
   "💿": "disc",
   "🐧": "tux",
   "🪟": "windows",

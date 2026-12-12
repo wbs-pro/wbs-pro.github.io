@@ -1,0 +1,198 @@
+/* "> [!skills]" callout: no box, no title; its lines become rows of chips
+   (the script builds the rows; without it the list shows as written). */
+.callout[data-callout="skills"] {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 12px 0 32px;
+  overflow: visible;
+}
+
+.callout[data-callout="skills"] > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="skills"] > .callout-content {
+  overflow: visible;
+}
+
+/* one row per group: label on the left, chips on the right */
+.skill-rows {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.skill-rows dt,
+.skill-rows dd {
+  margin: 0;
+}
+
+.skill-label {
+  padding-top: 5px;
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small, 6px);
+  background: var(--light);
+  color: var(--darkgray);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* used regularly */
+.skill-chip.is-core {
+  border-color: var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 14%, var(--light));
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* familiar with */
+.skill-chip.is-familiar {
+  border-style: dashed;
+  background: transparent;
+  color: var(--gray);
+}
+
+.skill-chip a {
+  background: none;
+}
+
+/* number after each area's heading */
+.skill-count {
+  margin-left: 0.5em;
+  padding: 0 0.45em;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small, 6px);
+  font-family: var(--codeFont);
+  font-size: 0.7em;
+  font-weight: 400;
+  color: var(--gray);
+  vertical-align: 0.15em;
+}
+
+/* overview above the first area: total, one card per area, legend */
+.skill-overview {
+  margin: 24px 0 32px;
+}
+
+.skill-total {
+  margin: 0 0 12px;
+  color: var(--darkgray);
+}
+
+.skill-total strong {
+  color: var(--dark);
+  font-size: 1.15em;
+}
+
+.skill-areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-areas li {
+  margin: 0;
+}
+
+.skill-areas a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 8px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px 14px;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius, 10px);
+  background: var(--light);
+  color: var(--dark);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.skill-areas a:hover {
+  border-color: var(--secondary);
+  color: var(--dark);
+}
+
+.skill-areas a:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.skill-area-count {
+  font-family: var(--codeFont);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+/* bar: this area's size against the largest one */
+.skill-area-bar {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--lightgray);
+  overflow: hidden;
+}
+
+.skill-area-bar::after {
+  content: "";
+  display: block;
+  width: calc(var(--share, 1) * 100%);
+  height: 100%;
+  background: var(--secondary);
+}
+
+.skill-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+
+/* phones: label above its chips */
+@media (max-width: 600px) {
+  .skill-rows {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .skill-rows dd {
+    margin-bottom: 8px;
+  }
+
+  .skill-label {
+    padding-top: 0;
+  }
+}

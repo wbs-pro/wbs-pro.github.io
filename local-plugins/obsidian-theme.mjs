@@ -1,7 +1,7 @@
 // Gives the Obsidian vault the website's look, so a note looks in Obsidian
 // much as it will on the site: the theme colours from quartz.config.yaml
 // (light and dark), the site's fonts and emoji icons (embedded, nothing to
-// install), its tags, callouts (`wip`, `actions` as buttons, `facts`, `compare`) and graph colours.
+// install), its tags, callouts (`wip`, `actions` as buttons, `facts`, `skills`, `compare`) and graph colours.
 //
 // Writes one CSS snippet into the vault: <vault>/.obsidian/snippets/field-notes.css
 // Run it again after changing colours or fonts on the site:
@@ -221,6 +221,19 @@ a.tag {
 }
 .markdown-rendered .callout[data-callout="actions"] .callout-content a:hover {
   border-color: var(--interactive-accent);
+}
+/* "skills": "Group: tool, tool" lines (chips on the site), no box */
+.callout[data-callout="skills"] {
+  --callout-color: var(--site-secondary-rgb);
+  --callout-icon: lucide-tags;
+}
+.markdown-rendered .callout[data-callout="skills"] {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.markdown-rendered .callout[data-callout="skills"] > .callout-title {
+  display: none;
 }
 /* "facts": short facts, one per line with its icon, no box */
 .callout[data-callout="facts"] {

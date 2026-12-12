@@ -1,0 +1,38 @@
+{
+  "name": "skill-map",
+  "version": "1.0.0",
+  "description": "A [!skills] callout (one \"Group: tool, tool\" line per item) becomes rows of chips, with an overview of every area on the page.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "skill-map",
+    "displayName": "Skill map",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "SkillMap": {
+        "displayName": "Skill map",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 94
+      }
+    }
+  }
+}

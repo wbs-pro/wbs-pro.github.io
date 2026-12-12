@@ -381,6 +381,13 @@ plugins:
     layout:
       position: afterBody
       priority: 93
+  - source: ./local-plugins/skill-map
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: afterBody
+      priority: 94
 layout:
   groups:
     toolbar:
