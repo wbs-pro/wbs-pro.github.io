@@ -3,67 +3,238 @@
 // put your custom CSS here!
 
 // ============================================================================
-// Site look carried over from the v4 site (wbs-pro.github.io before Quartz 5).
-// Plugins' own CSS comes before this file, so these rules win at equal
-// specificity.
+// "Slate" look: cool blue-gray, thin borders, technical labels; after OINK's
+// Slate style (oink.pgsty.com). Colours and fonts are in quartz.config.yaml
+// (theme); this file sets shapes and details on top of Quartz's own layout.
+// Plugins' CSS comes before this file, so these rules win at equal specificity.
 // ============================================================================
 
-// Below this width the sidebars turn into a top bar (v4's $fullPageWidth:
-// a 750px page between two 380px sidebars).
-$siteFullWidth: 1510px;
-$siteNarrow: "(max-width: #{$siteFullWidth})";
-$siteWide: "(min-width: #{$siteFullWidth + 1})";
-$siteBarHeight: 73px;
+:root {
+  --radius: 10px;
+  --radius-small: 6px;
+  // inline code text
+  --code-ink: #b02a37;
+  // labels above the sidebar sections
+  --label-font: var(--codeFont);
+}
 
-// --- Page title -------------------------------------------------------------
+:root[saved-theme="dark"] {
+  --code-ink: #f0899a;
+}
+
+// Faint technical grid behind the page, fading out below the top.
+body {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--lightgray) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--lightgray) 35%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+
+body::before {
+  // fades the grid out: a page-coloured layer that is transparent at the top
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0, var(--light) 70vh);
+}
+
+// --- Type ------------------------------------------------------------------------
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
+}
+
+.page article > h1,
+h1.article-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.content-meta,
+.last-modified {
+  color: var(--gray);
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+// Links: plain coloured text, underline on hover
+article a.internal:not(.tag-link),
+article a.external {
+  background-color: transparent;
+  padding: 0;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Inline code and code blocks
+:not(pre) > code {
+  color: var(--code-ink);
+  background-color: color-mix(in srgb, var(--darkgray) 5%, transparent);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small);
+  padding: 0.05rem 0.3rem;
+  font-size: 0.875em;
+}
+
+pre {
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius);
+}
+
+// Tables in a frame
+.table-container > table {
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+
+  & th {
+    background-color: var(--highlight);
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  & td,
+  & th {
+    padding: 0.4rem 0.9rem;
+  }
+
+  & tr:not(:last-child) td {
+    border-bottom: 1px solid var(--lightgray);
+  }
+}
+
+// Tags: small monospace pills
+ul.tags a.tag-link,
+.tags a.internal.tag-link {
+  font-family: var(--codeFont);
+  font-size: 0.75rem;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small);
+  background-color: var(--highlight);
+  padding: 0.1rem 0.45rem;
+}
+
+// --- Sidebars -------------------------------------------------------------------
+// Section titles as small uppercase monospace labels
+.explorer button.desktop-explorer h2,
+.graph > h3,
+.toc button.toc-header h3,
+.backlinks > h3 {
+  font-family: var(--label-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+// Site title, in the display font (theme.typography.title)
 .page-title {
   margin: 0;
-  font-size: 1.5rem;
-  color: var(--dark);
+  font-family: var(--titleFont);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+
+  @media all and ($mobile) {
+    font-size: 1.15rem;
+    margin-right: 0.5rem;
+  }
 
   & a,
   & a:hover {
-    color: inherit;
+    color: var(--dark);
     text-decoration: none;
   }
 }
 
-// --- Search: filled bar, text left, icon right --------------------------------
-.search {
-  & > .search-button {
-    background-color: var(--lightgray);
-    border: none;
-    padding: 0;
-    justify-content: space-between;
+// A line between the left sidebar and the page, on screens wide enough for columns
+@media all and not ($mobile) {
+  .page > #quartz-body .sidebar.left {
+    border-right: 1px solid var(--lightgray);
+  }
 
-    & > p {
-      padding: 0 1rem;
-    }
+  .page > #quartz-body .center {
+    box-sizing: border-box;
+    padding-left: 2.5rem;
+  }
+}
 
-    & svg {
-      order: 1;
+// Search: a bordered box with a keyboard hint
+.search > .search-button {
+  height: 2.25rem;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small);
+  background-color: color-mix(in srgb, var(--lightgray) 25%, var(--light));
+  transition: border-color 0.2s ease;
 
-      .search-path {
-        stroke-width: 2px;
-      }
+  &:hover {
+    border-color: var(--secondary);
+  }
+
+  & > p {
+    color: var(--gray);
+    flex-grow: 1;
+  }
+
+  @media all and not ($mobile) {
+    &::after {
+      content: "Ctrl K";
+      font-family: var(--codeFont);
+      font-size: 0.7rem;
+      color: var(--gray);
+      border: 1px solid var(--lightgray);
+      border-radius: 4px;
+      padding: 0 0.3rem;
     }
   }
 }
 
-// --- Theme toggle: outlined sun (shown in dark mode) / moon (in light mode) ---
-.darkmode {
-  width: 20px;
-  height: 20px;
-  opacity: 0.8;
+// Icon buttons (theme, tour): square, bordered
+.darkmode,
+.tour-button {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small);
+  background-color: transparent;
   transition:
-    opacity 0.2s ease,
-    transform 0.3s ease;
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 
   &:hover {
-    opacity: 1;
-    transform: scale(1.1);
+    border-color: var(--secondary);
+    background-color: var(--highlight);
   }
+}
 
+.tour-button {
+  margin: 0;
+  opacity: 1;
+
+  & svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// Theme toggle: outlined moon (light mode) / sun (dark mode)
+.darkmode {
   & > svg {
     display: none !important;
   }
@@ -74,7 +245,7 @@ $siteBarHeight: 73px;
     inset: 0;
     background-color: var(--darkgray);
     mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/></svg>")
-      center / contain no-repeat;
+      center / 18px no-repeat;
   }
 }
 
@@ -82,262 +253,99 @@ $siteBarHeight: 73px;
   mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='5'/><path d='M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42'/></svg>");
 }
 
-// --- Page header ----------------------------------------------------------------
-.content-meta {
-  color: var(--gray);
-  margin-bottom: 0.1rem;
-}
+// Explorer: rows with a highlighted current page
+.explorer .explorer-content {
+  & ul li > a {
+    display: inline-block;
+    padding: 0.05rem 0.4rem;
+    font-weight: 400;
+    border-radius: var(--radius-small);
+    transition: background-color 0.2s ease;
 
-ul.tags {
-  justify-content: flex-end;
-}
+    &:hover {
+      background-color: var(--highlight);
+    }
 
-footer {
-  opacity: 0.7;
-}
-
-// --- Table of contents: sections you haven't scrolled to yet are dimmed -------
-// (the plugin marks read/visible headings `.in-view` but styles both nearly alike)
-.toc ul.toc-content > li > a {
-  opacity: 0.35;
-
-  &.in-view {
-    opacity: 0.75;
+    &.active {
+      background-color: var(--highlight);
+      color: var(--secondary);
+      font-weight: 600;
+    }
   }
+}
 
-  &:hover {
-    opacity: 1;
+// Graph: a framed card
+.graph > .graph-outer {
+  border-radius: var(--radius);
+}
+
+// Table of contents: a rail; sections not reached yet are dimmed and the
+// section being read is marked on the rail.
+.toc ul.toc-content {
+  border-left: 1px solid var(--lightgray);
+
+  & > li {
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    transition: border-color 0.3s ease;
+
+    & > a {
+      display: block;
+      margin-left: 0.6rem;
+      font-weight: 400;
+      opacity: 0.45;
+
+      &.in-view {
+        opacity: 0.85;
+      }
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    // the last section scrolled into view
+    &:has(> a.in-view):not(:has(~ li > a.in-view)) {
+      border-left-color: var(--secondary);
+
+      & > a {
+        color: var(--secondary);
+        font-weight: 600;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// --- Footer ---------------------------------------------------------------------
+footer {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+// The page doesn't scroll behind the open menu on phones
+@media all and ($mobile) {
+  html:has(.sidebar.left .explorer:not(.collapsed)) {
+    overflow: hidden;
   }
 }
 
 // --- Callouts -------------------------------------------------------------------
 .callout {
-  // bold title text in the normal text colour, the icon keeps the callout's
-  // colour (v4 wrapped the title in a <p>, where bold text is --dark)
+  border-radius: var(--radius);
+
+  // bold title text in the normal text colour, the icon keeps the callout's colour
   & .callout-title-inner > strong {
     color: var(--dark);
   }
 
-  // "wip" callout (orange, construction-worker icon)
+  // "wip" callout (amber, construction-worker icon)
   &[data-callout="wip"] {
-    --color: #db8942;
-    --border: #db894244;
-    --bg: #db894210;
+    --color: #d9822b;
+    --border: #d9822b44;
+    --bg: #d9822b12;
     --callout-icon: url('data:image/svg+xml;utf8,<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M16.063 19.528l-6.416-5.37 1.08 1.961c.134.241.214.515.232.791l.38 5.793c.041.674-.466 1.297-1.253 1.297-.59 0-1.093-.4-1.225-.974l-1.157-4.961c-.385-.437-1.475-1.593-2.135-2.291-.719 1.711-2.536 6.043-3.114 7.459-.192.473-.645.767-1.179.767-.703 0-1.276-.569-1.276-1.27 0-.092 0-.112.761-3.863.518-2.555 1.167-5.755 1.473-7.382.084-.445.287-.86.587-1.198l.938-1.057-3.37-2.82c-.507-.425.137-1.192.642-.767l.949.795c.325-.626.855-1.651 1.165-2.278.199-.397.589-.658 1.045-.699 1.178.012 2.314.018 5.252.039.57.005 1.121.049 1.596.528.294.294 2.051 2.176 2.416 2.542.333.334.522.794.521 1.263l-.005 8.639 2.766 2.316 2.72-2.996c.235-.259.546-.381.854-.381.465 0 .919.277 1.088.779.937 2.817 2.602 7.81 2.602 7.81h-12l4.063-4.472zm-11.537-9.656l-.957 1.079c-.179.202-.302.451-.352.72-.306 1.63-.956 4.835-1.476 7.394-.371 1.829-.721 3.556-.744 3.72.01.211.431.32.533.071.726-1.782 3.414-8.175 3.414-8.175.186-.439.621-.362.823-.151 0 0 2.101 2.208 2.629 2.776.139.15.235.334.282.531l1.157 4.963c.064.287.524.261.506-.033l-.38-5.79c-.008-.131-.047-.261-.109-.375l-1.943-3.527c-.07-.125-.081-.271-.037-.402l-3.346-2.801zm18.087 13.128c-.559-1.676-1.793-5.397-2.164-6.494-.036-.106-.171-.129-.253-.042-1.031 1.082-4.259 4.691-5.936 6.536h8.353zm-9.642-7.364l.004-7.805c.001-.206-.083-.408-.229-.555-.709-.711-1.804-1.928-2.417-2.543-.177-.179-.37-.229-.895-.233-2.865-.021-4.154-.027-5.206-.041-.063.008-.143.058-.187.146-.338.684-.938 1.842-1.252 2.444l.07.049 1.694-1.887c.103-.114.259-.169.405-.165l2.617.175c.414.028.616.521.34.831l-2.725 3.072 3.308 2.768 2.434-2.826c.273-.316.796-.177.871.239l1.165 6.329.003.002zm-3.706-3.102l.94.787 1.527 1.278-.729-4.083-1.738 2.018zm-5.677-4.751l.835.699 2.068-2.331-1.356-.091-1.547 1.723zm10.845-2.096c-1.568 0-2.845-1.275-2.845-2.843s1.277-2.844 2.845-2.844c1.568 0 2.844 1.276 2.844 2.844 0 1.568-1.276 2.843-2.844 2.843zm0-4.687c-1.018 0-1.845.827-1.845 1.844 0 1.016.827 1.843 1.845 1.843 1.017 0 1.844-.827 1.844-1.843 0-1.017-.827-1.844-1.844-1.844z"/></svg>');
-  }
-}
-
-// ============================================================================
-// Wide screens: 380px sidebars around a 750px page
-// ============================================================================
-@media all and #{$siteWide} {
-  .page {
-    max-width: $siteFullWidth;
-
-    & > #quartz-body {
-      grid-template-columns: 380px 750px 380px;
-      column-gap: 0;
-
-      & .sidebar {
-        padding: $topSpacing 4rem 2rem 4rem;
-        gap: 2rem;
-      }
-    }
-  }
-}
-
-// ============================================================================
-// Narrower screens: top bar (menu, title, search, buttons), one column,
-// explorer slides down from under the bar
-// ============================================================================
-@media all and #{$siteNarrow} {
-  html {
-    scroll-padding-top: calc(#{$siteBarHeight} + 1rem);
-  }
-
-  // the page doesn't scroll behind the open menu
-  html:has(.sidebar.left .explorer:not(.collapsed)) {
-    overflow: hidden;
-  }
-
-  .page {
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 5rem 1rem 0;
-
-    & > #quartz-body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto;
-      grid-template-areas:
-        "grid-header"
-        "grid-center"
-        "grid-sidebar-right"
-        "grid-footer";
-      column-gap: 0;
-      row-gap: 5px;
-      padding: 0;
-      margin: 0;
-
-      & > :not(.sidebar.left) {
-        transform: none !important;
-      }
-
-      // the top bar
-      & .sidebar.left {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 1000;
-        width: 100%;
-        height: auto;
-        margin: 0;
-        padding: 1rem;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 0;
-        overflow: visible;
-        background: var(--light);
-        border-bottom: 1px solid var(--lightgray);
-        backdrop-filter: blur(8px);
-
-        & > .mobile-only {
-          display: none;
-        }
-
-        & > .page-title {
-          flex-shrink: 1;
-          min-width: 0;
-        }
-
-        & > .search {
-          flex-grow: 0.3;
-          margin-left: auto;
-        }
-
-        & > .flex-component {
-          flex-shrink: 0;
-        }
-      }
-
-      // graph and table of contents are hidden; backlinks go under the page
-      & .sidebar.right {
-        position: static;
-        height: auto;
-        width: 100%;
-        box-sizing: border-box;
-        flex-direction: row;
-        flex-wrap: wrap;
-        padding: 1rem;
-        margin-top: 1rem;
-
-        & > .graph,
-        & > .toc {
-          display: none;
-        }
-
-        & > * {
-          flex: 1;
-          min-width: 140px;
-        }
-      }
-
-      & .page-header {
-        margin-top: 2rem;
-      }
-
-      & .center,
-      & footer {
-        margin-left: 0;
-        margin-right: 0;
-      }
-    }
-  }
-
-  // The explorer shows only its menu button in the bar. Its script starts the
-  // menu closed whenever that button is visible.
-  .page > #quartz-body .sidebar.left .explorer {
-    order: -1;
-    flex: 0 0 auto;
-    align-self: center;
-    margin: 0 0.5rem 0 0;
-    min-height: 0;
-    overflow: visible;
-
-    & button.mobile-explorer {
-      display: flex;
-      margin: 0;
-      padding: 0.5rem;
-
-      &.hide-until-loaded {
-        display: none;
-      }
-
-      & svg {
-        stroke: var(--dark);
-        transition: transform 0.3s ease;
-      }
-    }
-
-    &:not(.collapsed) button.mobile-explorer svg {
-      transform: rotate(90deg);
-    }
-
-    & button.desktop-explorer {
-      display: none;
-    }
-
-    & .hide-until-loaded ~ .explorer-content {
-      display: none;
-    }
-
-    // the slide-down panel
-    & .explorer-content {
-      position: fixed;
-      top: $siteBarHeight;
-      left: 0;
-      z-index: 1;
-      box-sizing: border-box;
-      width: 100%;
-      max-width: none;
-      height: auto;
-      max-height: calc(100vh - #{$siteBarHeight} - 2rem);
-      margin: 0;
-      padding: 1rem;
-      overflow-y: auto;
-      background: var(--light);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      transform: none;
-      clip-path: inset(0 0 0 0);
-      visibility: visible;
-      transition:
-        clip-path 0.3s ease,
-        visibility 0.3s ease;
-
-      // "Explorer" heading at the top of the panel
-      &::before {
-        content: "Explorer";
-        display: inline-block;
-        margin-bottom: 0.5rem;
-        padding-right: 22px;
-        font-family: var(--headerFont);
-        font-size: 1rem;
-        font-weight: $boldWeight;
-        color: var(--dark);
-        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='5 8 14 8' fill='none' stroke='%232b2b2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>")
-          right center / 14px no-repeat;
-      }
-    }
-
-    &.collapsed .explorer-content {
-      clip-path: inset(0 0 100% 0);
-      visibility: hidden;
-    }
-  }
-
-  :root[saved-theme="dark"] .page > #quartz-body .sidebar.left .explorer .explorer-content::before {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='5 8 14 8' fill='none' stroke='%23ebebec' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
   }
 }

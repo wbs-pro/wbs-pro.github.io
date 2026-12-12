@@ -9,12 +9,21 @@ function isShown(element: Element | null): element is HTMLElement {
   return element instanceof HTMLElement && element.getClientRects().length > 0
 }
 
+function isInStickyBar(element: Element): boolean {
+  for (let e: Element | null = element; e && e !== document.body; e = e.parentElement) {
+    const position = getComputedStyle(e).position
+    if (position === "sticky" || position === "fixed") return true
+  }
+  return false
+}
+
 // The steps and their wording are the v4 site's. A step whose element is
 // missing or hidden (e.g. the graph on small screens) is left out.
-function buildSteps(narrow: boolean, mobile: boolean): Step[] {
-  const explorer = narrow
-    ? document.querySelector(".explorer .mobile-explorer")
-    : document.querySelector(".explorer .desktop-explorer")
+function buildSteps(mobile: boolean): Step[] {
+  // On phones the explorer is behind the menu button in the header.
+  const menuButton = document.querySelector(".explorer .mobile-explorer")
+  const narrow = isShown(menuButton)
+  const explorer = narrow ? menuButton : document.querySelector(".explorer .desktop-explorer")
   const steps: (Step | null)[] = [
     {
       title: "👋 Welcome",
@@ -66,12 +75,10 @@ function buildSteps(narrow: boolean, mobile: boolean): Step[] {
 }
 
 function startTour() {
-  // Below 1510px the site uses the top bar with the menu button (see custom.scss).
-  const narrow = window.matchMedia("(max-width: 1510px)").matches
   // Phone wording ("Tap …"), at the same width as on the v4 site.
   const mobile = window.innerWidth <= 768
   const tour = introJs().setOptions({
-    steps: buildSteps(narrow, mobile),
+    steps: buildSteps(mobile),
     showProgress: false,
     showBullets: true,
     exitOnOverlayClick: false,
@@ -90,6 +97,16 @@ function startTour() {
     overlayOpacity: 0.5,
     tooltipOffset: 10,
   } as Parameters<ReturnType<typeof introJs>["setOptions"]>[0])
+
+  tour.onbeforechange((element) => {
+    // intro.js places its highlight by page position and doesn't follow a
+    // sticky bar (the phone header): go back to the top, where the bar is in
+    // its normal place, before such a step is shown.
+    if (element && isInStickyBar(element) && window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: "instant" })
+    }
+    return true
+  })
 
   tour.onafterchange(function (element) {
     // Bring the highlighted element into view if it is off screen.

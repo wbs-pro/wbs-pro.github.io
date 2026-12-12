@@ -61,12 +61,13 @@ so new features get their own folder.
 
 ## The site's look
 
-The site keeps its Quartz 4 layout (wide: 380px sidebars around a 750px page;
-below 1510px: a top bar with a slide-down explorer) in
-`quartz/styles/custom.scss`, with Quartz 5's default colours. Explorer
-behaviour from v4 is in `local-plugins/explorer-helpers`. MAINTAINING.md →
-"The site's look" lists each piece. To check a change, screenshot the site at
-1920, 1400 and 390px wide.
+Quartz 5's own layout with a "Slate" look (after OINK's Slate style):
+colours and fonts in `quartz.config.yaml` → `configuration.theme` (keep text
+colours at 4.5:1 contrast or more; fonts are self-hosted), shapes and details
+in `quartz/styles/custom.scss`. Explorer folder memory is in
+`local-plugins/explorer-helpers`. MAINTAINING.md → "The site's look" lists
+each piece. To check a change, screenshot the site at 1920, 1100 and 390px
+wide, in light and dark.
 
 ## Deployment
 

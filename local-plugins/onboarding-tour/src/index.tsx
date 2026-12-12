@@ -26,10 +26,8 @@ export const OnboardingTour = (() => {
     </button>
   )
 
-  // Theme first, then intro.js's own stylesheet: on the v4 site intro.js's CSS
-  // loaded last, and its rules (fonts, button layout) win where the theme's
-  // aren't !important. Keeping that order keeps the tour looking the same.
-  OnboardingTour.css = [css, introCss]
+  // intro.js's own stylesheet first, then the site's theme for it.
+  OnboardingTour.css = [introCss, css]
   OnboardingTour.afterDOMLoaded = script
   return OnboardingTour
 }) satisfies QuartzComponentConstructor

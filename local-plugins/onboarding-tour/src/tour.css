@@ -1,21 +1,14 @@
-/* The ⓘ button next to the theme toggle (as on the v4 site). */
+/* The ⓘ button. Its size and border are set with the other toolbar buttons
+   in quartz/styles/custom.scss. */
 .tour-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  margin: 0 0 0 0.5rem;
   padding: 0;
   background: none;
   border: none;
   cursor: pointer;
   color: var(--darkgray);
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
-}
-
-.tour-button:hover {
-  opacity: 1;
 }
 
 .tour-button svg {
@@ -23,103 +16,132 @@
   height: 20px;
 }
 
-/* intro.js theme, copied from the v4 site's Tutorial component. */
+/* intro.js in the site's colours and fonts. Loaded after intro.js's own
+   stylesheet (see index.tsx), so these rules win. */
 .introjs-tooltip {
-  background-color: #ffffff !important;
-  color: #1a1a1a !important;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  background-color: var(--light);
+  color: var(--darkgray);
+  border: 1px solid var(--lightgray);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
   font-family: var(--bodyFont);
-  max-width: 300px;
-  padding: 15px;
-  opacity: 1 !important;
-  visibility: visible !important;
-  position: absolute !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  max-width: 320px;
+  min-width: 260px;
 }
 
-[saved-theme="dark"] .introjs-tooltip {
-  background-color: #2d333b !important;
-  color: #e6edf3 !important;
-  border-color: #444c56;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+.introjs-tooltip-header {
+  padding: 16px 18px 0;
+}
+
+.introjs-tooltip-title {
+  font-family: var(--headerFont);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+}
+
+.introjs-skipbutton {
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.introjs-skipbutton:hover {
+  color: var(--dark);
+}
+
+.introjs-tooltiptext {
+  padding: 12px 18px;
+  line-height: 1.55;
+}
+
+.introjs-arrow.top,
+.introjs-arrow.top-middle,
+.introjs-arrow.top-right {
+  border-bottom-color: var(--light);
+}
+
+.introjs-arrow.bottom,
+.introjs-arrow.bottom-middle,
+.introjs-arrow.bottom-right {
+  border-top-color: var(--light);
+}
+
+.introjs-arrow.left,
+.introjs-arrow.left-bottom {
+  border-right-color: var(--light);
+}
+
+.introjs-arrow.right,
+.introjs-arrow.right-bottom {
+  border-left-color: var(--light);
 }
 
 .introjs-helperLayer {
-  background: transparent !important;
-  border: 2px solid var(--secondary) !important;
-  box-shadow: 0 0 0 5000px rgba(0, 0, 0, 0.5) !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  margin: -5px -3px -3px -5px !important;
-  padding: 5px 3px 3px 5px !important;
-  box-sizing: content-box !important;
-}
-
-[saved-theme="dark"] .introjs-helperLayer {
-  box-shadow: 0 0 0 5000px rgba(0, 0, 0, 0.7) !important;
+  border: 2px solid var(--secondary);
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 5000px rgba(5, 10, 16, 0.6),
+    0 0 0 6px color-mix(in srgb, var(--secondary) 25%, transparent) !important;
 }
 
 .introjs-bullets {
-  margin: 15px 0;
-}
-
-.introjs-bullets ul {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0;
-  margin: 0;
-}
-
-.introjs-bullets ul li {
-  margin: 0 6px !important;
-  padding: 0 !important;
+  padding: 4px 0 10px;
 }
 
 .introjs-bullets ul li a {
-  width: 8px !important;
-  height: 8px !important;
-  background: var(--lightgray) !important;
-  border-radius: 50%;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  padding: 0 !important;
-  border: none !important;
-  margin: 0 !important;
-  display: block !important;
+  width: 7px;
+  height: 7px;
+  background: var(--lightgray);
+  transition: width 0.25s ease;
 }
 
-.introjs-bullets ul li a.active {
-  background: var(--secondary) !important;
-  width: 24px !important;
-  border-radius: 4px !important;
+.introjs-bullets ul li a.active,
+.introjs-bullets ul li a:hover {
+  background: var(--secondary);
+  width: 20px;
+}
+
+.introjs-tooltipbuttons {
+  border-top: 1px solid var(--lightgray);
+  padding: 12px 18px;
 }
 
 .introjs-button {
   font-family: var(--bodyFont);
-  font-size: 0.9em;
-  background-color: var(--lightgray) !important;
-  color: var(--dark) !important;
-  border: 1px solid var(--lightgray) !important;
-  border-radius: 4px;
-  padding: 6px 12px;
-  margin: 4px;
-  text-shadow: none !important;
-  transition: all 0.2s ease !important;
-  cursor: pointer !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-shadow: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
+  background: transparent;
+  color: var(--darkgray);
+  border: 1px solid var(--lightgray);
 }
 
-.introjs-button:hover {
-  background-color: var(--secondary) !important;
-  color: var(--light) !important;
-  border-color: var(--secondary) !important;
+.introjs-button:hover,
+.introjs-button:focus {
+  background: var(--highlight);
+  color: var(--dark);
+  border-color: var(--secondary);
+  box-shadow: none;
 }
 
-.introjs-tooltipbuttons {
-  margin-top: 15px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  text-align: right;
+.introjs-nextbutton {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--light);
+}
+
+.introjs-nextbutton:hover,
+.introjs-nextbutton:focus {
+  background: color-mix(in srgb, var(--secondary) 85%, var(--dark));
+  color: var(--light);
+}
+
+.introjs-disabled,
+.introjs-disabled:hover {
+  opacity: 0.5;
 }
 
 body.introjs-open {

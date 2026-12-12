@@ -108,19 +108,28 @@ shows each option's description on hover.
 
 ### The site's look
 
-The site keeps the layout it had on Quartz 4, with Quartz 5's colours and
-newer details (plain "Blog" folder titles, dimmed links to notes not written
-yet). Two places hold it:
+The site uses Quartz 5's own layout with a "Slate" look: cool blue-gray
+colours, thin borders and small monospace labels, after the Slate style of
+OINK (oink.pgsty.com). Quartz 5's layout has three columns on wide screens,
+two from 800 to 1200px wide (graph and table of contents under the page), and
+a top bar with a full-screen menu on phones. Two places hold the look:
 
-- `quartz/styles/custom.scss`: the layout and the details Quartz 5 draws
-  differently. The 1510px breakpoint is `$siteFullWidth` at the top of the file.
-  - Wide screens: 380px sidebars around a 750px page.
-  - Below 1510px: a top bar with the menu button and a slide-down explorer. The graph and table of contents are hidden there.
-  - Details: the filled search bar, the outlined sun/moon icons, right-aligned tags, the `wip` callout, table-of-contents entries dimmed until you scroll to them.
-- `quartz.config.yaml`: "No backlinks found" (`backlinks` → `hideWhenEmpty: false`).
+- `quartz.config.yaml` → `configuration.theme`: the colours (light and dark)
+  and fonts: Chakra Petch for the site title, Inter for text, IBM Plex Mono
+  for code and labels. Every text colour has at least 4.5:1 contrast with the
+  background; keep it that way when changing one (any "contrast checker"
+  website tells you). `configuration.fonts.fontOrigin: selfHosted` downloads
+  the fonts at build time, so readers' browsers never contact Google.
+- `quartz/styles/custom.scss`: shapes and details, in sections: the faint grid
+  behind the page, headings, links, code and tables, tags, sidebar labels,
+  search box with its "Ctrl K" hint, square icon buttons, explorer rows, the
+  table of contents (sections not reached yet are dimmed and the one being
+  read is marked on its left rail), footer and callouts (including `wip`).
+- Also in `quartz.config.yaml`: "No backlinks found" (`backlinks` →
+  `hideWhenEmpty: false`).
 
-To go back to Quartz 5's own look, empty `custom.scss` below its first lines and
-remove that option.
+To go back to Quartz 5's own look, empty `custom.scss` below its first lines,
+and remove `typography`, `colors` and that option from the config.
 
 What each built-in plugin does and its options: `docs/plugins/`, or run
 `npx quartz plugin list` and `npx quartz plugin config <name>`.
@@ -152,8 +161,7 @@ The tour (intro.js) steps and wording are in `buildSteps` in
 next to it. The "Last updated" line under the date (`last-updated`) shows
 when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
 `modified`). `explorer-helpers` makes a folder opened by clicking its name
-stay open on later pages, and closes the small-screen menu on Esc or a click
-outside it. The gallery's markup is described at the top of
+stay open on later pages, and closes the phone menu on Esc. The gallery's markup is described at the top of
 `local-plugins/gallery/src/index.tsx`.
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,

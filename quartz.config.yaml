@@ -17,34 +17,41 @@ configuration:
     - .obsidian
     # private notes about the site itself
     - Issues.canvas
+  # "Slate" look: cool blue-gray, after OINK's Slate style (oink.pgsty.com).
+  # Every text colour has at least 4.5:1 contrast with its background.
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      title: { name: Chakra Petch, weights: [600, 700] }
+      header: { name: Inter, weights: [600, 700] }
+      body: { name: Inter, weights: [400, 600], includeItalic: true }
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#f1f4f8" # page background
+        lightgray: "#d6dce4" # borders, search box, code background
+        gray: "#5a6a7d" # dates, secondary text
+        darkgray: "#16222e" # body text
+        dark: "#0d161f" # headings
+        secondary: "#245f94" # links
+        tertiary: "#1f7a8c" # hover, current page
+        highlight: rgba(36, 95, 148, 0.08)
+        textHighlight: "#ffe58a99"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
+        light: "#0b1119"
+        lightgray: "#212a37"
+        gray: "#8494a8"
+        darkgray: "#d5deea"
+        dark: "#f4f8fc"
+        secondary: "#5da2dd"
+        tertiary: "#5ec4c4"
+        highlight: rgba(93, 162, 221, 0.12)
         textHighlight: "#b3aa0288"
+  # Fonts are downloaded at build time and served from the site itself:
+  # readers' browsers never contact Google.
+  fonts:
+    fontOrigin: selfHosted
   links:
     markdownLinkResolution: shortest
   contentIndex:
