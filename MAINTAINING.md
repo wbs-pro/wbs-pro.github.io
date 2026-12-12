@@ -5,18 +5,19 @@ Commands are for PowerShell or Git Bash, run from the repository folder.
 
 ## What lives where
 
-| Path                                                                  | What it is                                                                    | Yours or upstream's? |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------- |
-| `content/`                                                            | The published notes, written by Quartz Syncer from the Obsidian vault.        | yours (generated)    |
-| `quartz.config.yaml`                                                  | All site settings: title, colors, analytics, which plugins run and where.     | yours                |
-| `quartz.ts`                                                           | The few settings YAML can't hold (pages hidden from the explorer).            | yours (small edit)   |
-| `quartz.lock.json`                                                    | Which plugin versions are installed. Updated by Quartz commands; commit it.   | yours (generated)    |
-| `local-plugins/`                                                      | This site's own features: scroll-to-top, tour, gallery, page stats, and more. | yours                |
-| `.github/workflows/deploy-site.yaml`                                  | Builds and publishes the site when `v5` is pushed.                            | yours                |
-| `.github/dependabot.yml`                                              | Which dependency update PRs GitHub opens.                                     | yours (edited)       |
-| `.vscode/extensions.json`                                             | Recommended VS Code extensions.                                               | yours                |
-| `MAINTAINING.md`, `AGENTS.md`, `CLAUDE.md`                            | This guide and the instructions for AI assistants.                            | yours                |
-| everything else (`quartz/`, `docs/`, `package.json`, other workflows) | Quartz itself.                                                                | upstream: don't edit |
+| Path                                                                  | What it is                                                                                                                        | Yours or upstream's? |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `content/`                                                            | The published notes, written by Quartz Syncer from the Obsidian vault.                                                            | yours (generated)    |
+| `quartz.config.yaml`                                                  | All site settings: title, colors, analytics, which plugins run and where.                                                         | yours                |
+| `quartz.ts`                                                           | The few settings YAML can't hold (pages hidden from the explorer).                                                                | yours (small edit)   |
+| `quartz.lock.json`                                                    | Which plugin versions are installed. Updated by Quartz commands; commit it.                                                       | yours (generated)    |
+| `local-plugins/`                                                      | This site's own features: scroll-to-top, tour, gallery, page stats, and more.                                                     | yours                |
+| `.github/workflows/deploy-site.yaml`                                  | Builds and publishes the site when `v5` is pushed.                                                                                | yours                |
+| `.github/dependabot.yml`                                              | Which dependency update PRs GitHub opens.                                                                                         | yours (edited)       |
+| `.github/README.md`, `.github/assets/`                                | The page visitors see on GitHub (it replaces upstream's `README.md` there), with screenshots. Retake them after a visible change. | yours                |
+| `.vscode/extensions.json`                                             | Recommended VS Code extensions.                                                                                                   | yours                |
+| `MAINTAINING.md`, `AGENTS.md`, `CLAUDE.md`                            | This guide and the instructions for AI assistants.                                                                                | yours                |
+| everything else (`quartz/`, `docs/`, `package.json`, other workflows) | Quartz itself.                                                                                                                    | upstream: don't edit |
 
 Rule of thumb: **don't edit files under `quartz/`**. In Quartz 5, changes there
 are overwritten or conflict on upgrade. Change the site through
