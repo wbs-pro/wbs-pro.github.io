@@ -5,18 +5,18 @@ Commands are for PowerShell or Git Bash, run from the repository folder.
 
 ## What lives where
 
-| Path                                                                  | What it is                                                                        | Yours or upstream's? |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------- |
-| `content/`                                                            | The notes (an Obsidian vault). Everything public on the site comes from here.     | yours                |
-| `quartz.config.yaml`                                                  | All site settings: title, colors, analytics, which plugins run and where.         | yours                |
-| `quartz.ts`                                                           | The few settings YAML can't hold (the explorer's hidden pages and names).         | yours (small edit)   |
-| `quartz.lock.json`                                                    | Which plugin versions are installed. Updated by Quartz commands; commit it.       | yours (generated)    |
-| `local-plugins/`                                                      | This site's own features: scroll-to-top, tour, gallery, page stats, last updated. | yours                |
-| `.github/workflows/deploy-site.yaml`                                  | Builds and publishes the site when `v5` is pushed.                                | yours                |
-| `.github/dependabot.yml`                                              | Which dependency update PRs GitHub opens.                                         | yours (edited)       |
-| `.vscode/extensions.json`                                             | Recommended VS Code extensions.                                                   | yours                |
-| `MAINTAINING.md`, `AGENTS.md`, `CLAUDE.md`                            | This guide and the instructions for AI assistants.                                | yours                |
-| everything else (`quartz/`, `docs/`, `package.json`, other workflows) | Quartz itself.                                                                    | upstream: don't edit |
+| Path                                                                  | What it is                                                                    | Yours or upstream's? |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------- |
+| `content/`                                                            | The notes (an Obsidian vault). Everything public on the site comes from here. | yours                |
+| `quartz.config.yaml`                                                  | All site settings: title, colors, analytics, which plugins run and where.     | yours                |
+| `quartz.ts`                                                           | The few settings YAML can't hold (pages hidden from the explorer).            | yours (small edit)   |
+| `quartz.lock.json`                                                    | Which plugin versions are installed. Updated by Quartz commands; commit it.   | yours (generated)    |
+| `local-plugins/`                                                      | This site's own features: scroll-to-top, tour, gallery, page stats, and more. | yours                |
+| `.github/workflows/deploy-site.yaml`                                  | Builds and publishes the site when `v5` is pushed.                            | yours                |
+| `.github/dependabot.yml`                                              | Which dependency update PRs GitHub opens.                                     | yours (edited)       |
+| `.vscode/extensions.json`                                             | Recommended VS Code extensions.                                               | yours                |
+| `MAINTAINING.md`, `AGENTS.md`, `CLAUDE.md`                            | This guide and the instructions for AI assistants.                            | yours                |
+| everything else (`quartz/`, `docs/`, `package.json`, other workflows) | Quartz itself.                                                                | upstream: don't edit |
 
 Rule of thumb: **don't edit files under `quartz/`**. In Quartz 5, changes there
 are overwritten or conflict on upgrade. Change the site through
@@ -108,22 +108,19 @@ shows each option's description on hover.
 
 ### The site's look
 
-The site keeps the look it had on Quartz 4. Three places hold it:
+The site keeps the layout it had on Quartz 4, with Quartz 5's colours and
+newer details (plain "Blog" folder titles, dimmed links to notes not written
+yet). Two places hold it:
 
 - `quartz/styles/custom.scss`: the layout and the details Quartz 5 draws
   differently. The 1510px breakpoint is `$siteFullWidth` at the top of the file.
   - Wide screens: 380px sidebars around a 750px page.
   - Below 1510px: a top bar with the menu button and a slide-down explorer. The graph and table of contents are hidden there.
-  - Details: the filled search bar, the outlined sun/moon icons, right-aligned tags, the `wip` callout.
-- `quartz.config.yaml`:
-  - the old colours (`configuration.theme.colors`; a comment there gives Quartz 5's defaults),
-  - "No backlinks found" (`backlinks` → `hideWhenEmpty: false`),
-  - "Folder: …" titles (`folder-page` → `prefixFolders`),
-  - links to notes not written yet look normal (`links.disableBrokenWikilinks: false`).
-- `quartz.ts`: the explorer drops the "Folder: " prefix from folder names.
+  - Details: the filled search bar, the outlined sun/moon icons, right-aligned tags, the `wip` callout, table-of-contents entries dimmed until you scroll to them.
+- `quartz.config.yaml`: "No backlinks found" (`backlinks` → `hideWhenEmpty: false`).
 
 To go back to Quartz 5's own look, empty `custom.scss` below its first lines and
-remove those options.
+remove that option.
 
 What each built-in plugin does and its options: `docs/plugins/`, or run
 `npx quartz plugin list` and `npx quartz plugin config <name>`.
@@ -154,8 +151,10 @@ The tour (intro.js) steps and wording are in `buildSteps` in
 `local-plugins/onboarding-tour/src/tour.client.ts`; its look is in `tour.css`
 next to it. The "Last updated" line under the date (`last-updated`) shows
 when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
-`modified`). The gallery's markup is
-described at the top of `local-plugins/gallery/src/index.tsx`.
+`modified`). `explorer-helpers` makes a folder opened by clicking its name
+stay open on later pages, and closes the small-screen menu on Esc or a click
+outside it. The gallery's markup is described at the top of
+`local-plugins/gallery/src/index.tsx`.
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,
 the `name` fields and the export in its `package.json` and `src/index.tsx`,

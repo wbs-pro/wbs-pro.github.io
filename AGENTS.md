@@ -45,7 +45,8 @@ this site.
 
 One folder per component plugin: `scroll-to-top`, `onboarding-tour`
 (intro.js 7.2.0, bundled), `gallery`, `page-stats` (writes into the footer's
-first line), `last-updated`. Quartz places one component per plugin,
+first line), `last-updated`, `explorer-helpers` (script only: saves folders
+opened by name, closes the small-screen menu). Quartz places one component per plugin,
 so new features get their own folder.
 
 - `src/index.tsx` exports the component constructor by the name in
@@ -60,11 +61,12 @@ so new features get their own folder.
 
 ## The site's look
 
-The site deliberately keeps its Quartz 4 look. That look lives in
-`quartz/styles/custom.scss` (the layout and its 1510px breakpoint), the
-theme colours and a few plugin options in `quartz.config.yaml`, and
-`quartz.ts`. MAINTAINING.md → "The site's look" lists each one. To check a
-change against the live site, screenshot both at 1920, 1400 and 390px wide.
+The site keeps its Quartz 4 layout (wide: 380px sidebars around a 750px page;
+below 1510px: a top bar with a slide-down explorer) in
+`quartz/styles/custom.scss`, with Quartz 5's default colours. Explorer
+behaviour from v4 is in `local-plugins/explorer-helpers`. MAINTAINING.md →
+"The site's look" lists each piece. To check a change, screenshot the site at
+1920, 1400 and 390px wide.
 
 ## Deployment
 

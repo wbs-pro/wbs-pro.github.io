@@ -24,23 +24,21 @@ configuration:
       header: Schibsted Grotesk
       body: Source Sans Pro
       code: IBM Plex Mono
-    # The site's own colours (v4). Quartz 5's defaults use a darker gray
-    # (#727272 / #7f7f7f) and tertiary (#587971) for more readable contrast.
     colors:
       lightMode:
         light: "#faf8f8"
         lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
+        gray: "#727272"
         darkgray: "#4e4e4e"
         dark: "#2b2b2b"
         secondary: "#284b63"
-        tertiary: "#84a59d"
+        tertiary: "#587971"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#fff23688"
       darkMode:
         light: "#161618"
         lightgray: "#393639"
-        gray: "#646464"
+        gray: "#7f7f7f"
         darkgray: "#d4d4d4"
         dark: "#ebebec"
         secondary: "#7b97aa"
@@ -49,8 +47,6 @@ configuration:
         textHighlight: "#b3aa0288"
   links:
     markdownLinkResolution: shortest
-    # links to pages that don't exist yet look like normal links (as on the v4 site)
-    disableBrokenWikilinks: false
   contentIndex:
     enableSiteMap: true
     enableRSS: true
@@ -135,8 +131,6 @@ plugins:
     enabled: true
   - source: "@quartz-community/folder-page"
     enabled: true
-    options:
-      prefixFolders: true # "Folder: blog", as on the v4 site
   - source: "@quartz-community/tag-page"
     enabled: true
   # Pages hidden from the explorer are listed in quartz.ts (filterFn).
@@ -302,6 +296,13 @@ plugins:
     layout:
       position: beforeBody
       priority: 21
+  - source: ./local-plugins/explorer-helpers
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: afterBody
+      priority: 92
 layout:
   groups:
     toolbar:

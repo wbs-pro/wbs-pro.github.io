@@ -96,6 +96,20 @@ footer {
   opacity: 0.7;
 }
 
+// --- Table of contents: sections you haven't scrolled to yet are dimmed -------
+// (the plugin marks read/visible headings `.in-view` but styles both nearly alike)
+.toc ul.toc-content > li > a {
+  opacity: 0.35;
+
+  &.in-view {
+    opacity: 0.75;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
 // --- Callouts -------------------------------------------------------------------
 .callout {
   // bold title text in the normal text colour, the icon keeps the callout's
@@ -139,6 +153,11 @@ footer {
 @media all and #{$siteNarrow} {
   html {
     scroll-padding-top: calc(#{$siteBarHeight} + 1rem);
+  }
+
+  // the page doesn't scroll behind the open menu
+  html:has(.sidebar.left .explorer:not(.collapsed)) {
+    overflow: hidden;
   }
 
   .page {

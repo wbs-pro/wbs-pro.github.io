@@ -1,0 +1,38 @@
+{
+  "name": "explorer-helpers",
+  "version": "1.0.0",
+  "description": "Explorer extras: a folder opened by clicking its name stays open; Esc or a click outside closes the menu on small screens.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "explorer-helpers",
+    "displayName": "Explorer helpers",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "ExplorerHelpers": {
+        "displayName": "Explorer helpers",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 92
+      }
+    }
+  }
+}

@@ -14,13 +14,6 @@ ExternalPlugin.Explorer({
       .replace(/^-+/, "")
     return !hidden.includes(name)
   },
-  // Folder pages are titled "Folder: …" (folder-page `prefixFolders`); the
-  // explorer shows just the folder's name.
-  mapFn: (node) => {
-    if (node.isFolder && node.displayName.startsWith("Folder: ")) {
-      node.displayName = node.displayName.slice("Folder: ".length)
-    }
-  },
 })
 
 const config = await loadQuartzConfig()
