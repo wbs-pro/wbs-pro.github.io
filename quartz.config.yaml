@@ -24,21 +24,23 @@ configuration:
       header: Schibsted Grotesk
       body: Source Sans Pro
       code: IBM Plex Mono
+    # The site's own colours (v4). Quartz 5's defaults use a darker gray
+    # (#727272 / #7f7f7f) and tertiary (#587971) for more readable contrast.
     colors:
       lightMode:
         light: "#faf8f8"
         lightgray: "#e5e5e5"
-        gray: "#727272"
+        gray: "#b8b8b8"
         darkgray: "#4e4e4e"
         dark: "#2b2b2b"
         secondary: "#284b63"
-        tertiary: "#587971"
+        tertiary: "#84a59d"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#fff23688"
       darkMode:
         light: "#161618"
         lightgray: "#393639"
-        gray: "#7f7f7f"
+        gray: "#646464"
         darkgray: "#d4d4d4"
         dark: "#ebebec"
         secondary: "#7b97aa"
@@ -47,6 +49,8 @@ configuration:
         textHighlight: "#b3aa0288"
   links:
     markdownLinkResolution: shortest
+    # links to pages that don't exist yet look like normal links (as on the v4 site)
+    disableBrokenWikilinks: false
   contentIndex:
     enableSiteMap: true
     enableRSS: true
@@ -131,6 +135,8 @@ plugins:
     enabled: true
   - source: "@quartz-community/folder-page"
     enabled: true
+    options:
+      prefixFolders: true # "Folder: blog", as on the v4 site
   - source: "@quartz-community/tag-page"
     enabled: true
   # Pages hidden from the explorer are listed in quartz.ts (filterFn).
@@ -152,11 +158,10 @@ plugins:
     layout:
       position: left
       priority: 20
-      group: toolbar
-      groupOptions:
-        grow: true
   - source: "@quartz-community/backlinks"
     enabled: true
+    options:
+      hideWhenEmpty: false # show "No backlinks found"
     layout:
       position: right
       priority: 50
@@ -187,7 +192,7 @@ plugins:
       priority: 30
       group: toolbar
   - source: "@quartz-community/reader-mode"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 35
@@ -290,6 +295,13 @@ plugins:
     enabled: true
     options: {}
     order: 50
+  - source: ./local-plugins/last-updated
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: beforeBody
+      priority: 21
 layout:
   groups:
     toolbar:
@@ -304,13 +316,9 @@ layout:
         right: []
     content: {}
     folder:
-      exclude:
-        - reader-mode
       positions:
         right: []
     tag:
-      exclude:
-        - reader-mode
       positions:
         right: []
     canvas: {}

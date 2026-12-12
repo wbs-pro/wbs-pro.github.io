@@ -1,21 +1,35 @@
 import type { QuartzComponent, QuartzComponentConstructor } from "@quartz-community/types"
-import driverCss from "driver.js/dist/driver.css"
+import introCss from "intro.js/minified/introjs.min.css"
 import css from "./tour.css"
 import script from "inline:./tour.client.ts"
 
-// "?" button in the sidebar toolbar. It starts a guided tour of the site,
-// which also opens by itself on a reader's first visit. The tour's steps are
-// in tour.client.ts.
+// ⓘ button next to the theme toggle. It starts a guided tour of the site
+// (intro.js, bundled: no CDN), which also opens by itself on a reader's first
+// visit. The tour's steps are in tour.client.ts.
 export const OnboardingTour = (() => {
   const OnboardingTour: QuartzComponent = () => (
-    <button type="button" class="tour-button" aria-label="Show site tour" title="Site tour">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm-1-5h2v2h-2v-2Zm1-10a4 4 0 0 0-4 4h2a2 2 0 1 1 2 2 1 1 0 0 0-1 1v2h2v-1.13A4 4 0 0 0 12 5Z" />
+    <button type="button" class="tour-button" aria-label="Start site tutorial">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="16" x2="12" y2="12" />
+        <line x1="12" y1="8" x2="12.01" y2="8" />
       </svg>
     </button>
   )
 
-  OnboardingTour.css = [driverCss, css]
+  // Theme first, then intro.js's own stylesheet: on the v4 site intro.js's CSS
+  // loaded last, and its rules (fonts, button layout) win where the theme's
+  // aren't !important. Keeping that order keeps the tour looking the same.
+  OnboardingTour.css = [css, introCss]
   OnboardingTour.afterDOMLoaded = script
   return OnboardingTour
 }) satisfies QuartzComponentConstructor

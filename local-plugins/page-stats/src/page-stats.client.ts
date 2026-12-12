@@ -25,8 +25,17 @@ document.addEventListener("prenav", () => {
 })
 
 document.addEventListener("nav", () => {
-  const stats = document.querySelector(".page-stats")
-  if (!stats) return
+  const line = document.querySelector("footer > p")
+  if (!line) return
+  let stats = line.querySelector(".page-stats")
+  if (!stats) {
+    // Wrap the footer's own text so the line has two parts: text left, stats right.
+    const text = document.createElement("span")
+    text.append(...line.childNodes)
+    stats = document.createElement("span")
+    stats.className = "page-stats"
+    line.append(text, stats)
+  }
   const time = loadTime()
   // Size of the page as rendered (HTML only, not images).
   const size = new Blob([document.documentElement.outerHTML]).size

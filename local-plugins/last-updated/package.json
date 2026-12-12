@@ -1,0 +1,38 @@
+{
+  "name": "last-updated",
+  "version": "1.0.0",
+  "description": "\"Last updated\" line under the page date, for pages whose frontmatter sets a modified date.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "last-updated",
+    "displayName": "Last updated",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "LastUpdated": {
+        "displayName": "Last updated",
+        "defaultPosition": "beforeBody",
+        "defaultPriority": 21
+      }
+    }
+  }
+}

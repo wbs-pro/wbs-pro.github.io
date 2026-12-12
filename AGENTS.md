@@ -44,7 +44,8 @@ this site.
 ## Local plugins (`local-plugins/`)
 
 One folder per component plugin: `scroll-to-top`, `onboarding-tour`
-(driver.js), `gallery`, `page-stats`. Quartz places one component per plugin,
+(intro.js 7.2.0, bundled), `gallery`, `page-stats` (writes into the footer's
+first line), `last-updated`. Quartz places one component per plugin,
 so new features get their own folder.
 
 - `src/index.tsx` exports the component constructor by the name in
@@ -56,6 +57,14 @@ so new features get their own folder.
   with `window.addCleanup` (SPA navigation replaces the page without reload).
 - `dist/` is committed and used as-is by CI. Rebuild after any `src/` change.
 - Register a new plugin with `npx quartz plugin add ./local-plugins/<name>`.
+
+## The site's look
+
+The site deliberately keeps its Quartz 4 look. That look lives in
+`quartz/styles/custom.scss` (the layout and its 1510px breakpoint), the
+theme colours and a few plugin options in `quartz.config.yaml`, and
+`quartz.ts`. MAINTAINING.md → "The site's look" lists each one. To check a
+change against the live site, screenshot both at 1920, 1400 and 390px wide.
 
 ## Deployment
 
