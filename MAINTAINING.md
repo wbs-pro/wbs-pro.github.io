@@ -246,8 +246,11 @@ and remove `typography`, `colors` and that option from the config.
   step with LinkedIn when your headline changes.
 - The home page is `index.md`. Its `description:` is the text search engines
   and link previews show. Its own "Hi, I'm William" heading replaces the page
-  title and dates (hidden on that page in `custom.scss`). A
-  `> [!actions]` callout shows its links as buttons, the first one filled.
+  title and dates (hidden on that page in `custom.scss`), and is followed by
+  a small pulsing green light (`--status-ok` in `custom.scss`). A
+  `> [!facts]` callout shows short facts one per line (location, languages,
+  work wanted), and a `> [!actions]` callout shows links as buttons, the
+  first one filled.
 - Lab and project write-ups go in a `Projects` folder in the vault, written
   from `Blog/Templates/Template - Lab write-up`. When the first one is
   ready, add `publish: true` to it and to `Projects/index.md`, and remove the
@@ -314,6 +317,11 @@ when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
 `modified`). `explorer-helpers` makes a folder opened by clicking its name
 stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
+Its strips move on their own (`PIXELS_PER_SECOND` in `gallery.client.ts`)
+and stop while pointed at, while a thumbnail has keyboard focus and while
+an image is open. The full-size viewer grows out of the thumbnail, changes
+image with the arrows, arrow keys or a swipe, and on closing brings the
+last image seen to the middle of its strip.
 `contact-form` and `resume` are described above (Contact form, Resume),
 `site-fonts` and `profile` in "The site's look" and "Site title, tagline
 and home page", `emoji-text` and `site-graph` there too. `image-compare` turns a `> [!compare]` callout holding two images (before, then after; the text after `|` labels each side, and must not end with a number, which Obsidian and Quartz read as a width) into a before/after slider. `security-txt` writes `/.well-known/security.txt` (see
@@ -404,6 +412,27 @@ Incoming"). Then `git add` the files and `git commit`. To abandon a merge:
   `Expires` date is renewed by every build (180 days ahead); the weekly
   rebuild keeps it current. The deploy workflow uploads hidden folders
   (`include-hidden-files`) so GitHub Pages serves it.
+- Repository settings that protect the site (GitHub → Settings):
+  - **Rules → Rulesets:** `v5` and `v4` can't be deleted or force-pushed,
+    and the `backup/*` tags can't be moved or deleted. Normal pushes and
+    Quartz Syncer still work.
+  - **Environments → github-pages:** only `v5` may deploy.
+  - **Actions → General:** only actions made by GitHub may run, which is all
+    the deploy workflow uses. If you add an action from someone else, allow
+    it there. Quartz's own workflows (previews, Docker, releases, its tests)
+    only run in Quartz's repository; they are turned off here
+    (Actions → the workflow → "…" → Disable).
+  - **Advanced Security:** Dependabot alerts and security updates, secret
+    scanning with push protection (blocks a push that contains a key),
+    CodeQL code scanning (results under Security → Code scanning; alerts
+    in Quartz's own code are fixed by upgrading Quartz), and private
+    vulnerability reporting (people can report a problem privately under
+    Security → Report a vulnerability; security.txt points there too).
+- Your GitHub account is the key to the site: use a passkey or an
+  authenticator app for two-factor sign-in, keep the recovery codes
+  somewhere safe, and look over Settings → Applications, SSH keys and
+  tokens now and then. The Quartz Syncer token should only reach this
+  repository and expire within a year.
 - The site loads nothing from other servers except the graph's two libraries
   (jsDelivr, pinned versions with integrity checks, only once the graph is on
   screen) and Umami analytics (cookieless). GitHub Pages can't send security

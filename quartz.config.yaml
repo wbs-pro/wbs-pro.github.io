@@ -362,7 +362,10 @@ plugins:
   - source: ./local-plugins/security-txt
     enabled: true
     options:
-      contact: [https://wbs-pro.github.io/contact]
+      contact:
+        - https://wbs-pro.github.io/contact
+        # GitHub's private vulnerability reporting (on in the repository settings)
+        - https://github.com/wbs-pro/wbs-pro.github.io/security/advisories/new
       preferredLanguages: en, fr
       policy: ""
       validDays: 180
