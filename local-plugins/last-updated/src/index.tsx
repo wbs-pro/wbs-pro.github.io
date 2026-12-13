@@ -5,17 +5,20 @@ import type {
 } from "@quartz-community/types"
 
 // An italic "Last updated: <date>" line under the page's date and reading
-// time, as on the v4 site. Shown only when the note's frontmatter sets a
-// modified date, so git or file dates don't put it on every page.
+// time, as on the v4 site. Shown only when the note itself sets
+// `last-modified`. Not `modified`: Quartz Syncer (with "Include all
+// frontmatter" on) writes `modified` into every note it publishes, using the
+// vault file's date when the note has none, which would date old posts to
+// the day they were published.
 export const LastUpdated = (() => {
   const LastUpdated: QuartzComponent = ({ fileData, cfg }: QuartzComponentProps) => {
     const frontmatter = (fileData.frontmatter ?? {}) as Record<string, unknown>
-    const modified = (fileData.dates as { modified?: Date } | undefined)?.modified
-    // Quartz copies lastmod / updated / last-modified into `modified`, and
-    // falls back to the created date when the note sets none of them.
-    const set = frontmatter.modified
-    if (!modified || !set || String(set) === String(frontmatter.created)) return null
-    const date = new Date(modified).toLocaleDateString(cfg.locale ?? "en-US", {
+    const set = frontmatter["last-modified"]
+    if (!set) return null
+    const modified = new Date(set as string | number | Date)
+    if (Number.isNaN(modified.getTime())) return null
+    const date = modified.toLocaleDateString(cfg.locale ?? "en-US", {
+      timeZone: "UTC", // a bare date ("2026-12-13") is midnight UTC
       year: "numeric",
       month: "short",
       day: "2-digit",

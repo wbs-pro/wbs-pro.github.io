@@ -3,10 +3,13 @@ import { jsxs } from "preact/jsx-runtime";
 var LastUpdated = (() => {
   const LastUpdated2 = ({ fileData, cfg }) => {
     const frontmatter = fileData.frontmatter ?? {};
-    const modified = fileData.dates?.modified;
-    const set = frontmatter.modified;
-    if (!modified || !set || String(set) === String(frontmatter.created)) return null;
-    const date = new Date(modified).toLocaleDateString(cfg.locale ?? "en-US", {
+    const set = frontmatter["last-modified"];
+    if (!set) return null;
+    const modified = new Date(set);
+    if (Number.isNaN(modified.getTime())) return null;
+    const date = modified.toLocaleDateString(cfg.locale ?? "en-US", {
+      timeZone: "UTC",
+      // a bare date ("2026-12-13") is midnight UTC
       year: "numeric",
       month: "short",
       day: "2-digit"
