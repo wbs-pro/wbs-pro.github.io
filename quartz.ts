@@ -9,7 +9,11 @@ registerCondition("dated", (props) => props.fileData.frontmatter?.["show-date"] 
 
 // Site customisation that YAML can't express. Keep it short: everything else
 // lives in quartz.config.yaml.
-ExternalPlugin.Explorer({
+//
+// Explorer order and filter. The explorer is disabled (the site-nav bar
+// replaced it), and a disabled plugin isn't in .quartz/plugins, hence "?.":
+// these options apply again as soon as it is enabled.
+ExternalPlugin.Explorer?.({
   // Both functions run in the browser after being turned into text, so they
   // must not use anything defined outside themselves.
 
