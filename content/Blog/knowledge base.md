@@ -25,11 +25,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Encryption: VeraCrypt
 > - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
 > - Hardening audit: *Lynis*
-> - Endpoint protection: Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus
+> - Endpoint protection: Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
 > - Offensive testing: *Metasploit*, *Burp Suite*, *ARTEX*
 > - Practice targets: **OWASP Juice Shop**, *Metasploitable*
 > - Password attacks: rockyou wordlist, rainbow tables
-> - Reverse engineering: x64dbg, ImHex, Cheat Engine, *Ghidra*, *REA (Reverse Engineer Anything)*
+> - Reverse engineering: x64dbg, ImHex, HxD, Cheat Engine, *Ghidra*, *REA (Reverse Engineer Anything)*
 > - Privacy: file metadata cleanup, *Paperweight*
 > - Concepts: Cyber Kill Chain, log analysis, EDR, network detection, OSINT, cryptography, access control, patch management, security ticketing
 > - Frameworks: *NIST CSF*, *ISO 27001*
@@ -38,7 +38,8 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🌐 Networking
 
 > [!skills]
-> - Analysis & simulation: Wireshark, Nmap, GNS3, PCAPdroid
+> - Analysis & simulation: Wireshark, Nmap, Angry IP Scanner, Advanced IP Scanner, GNS3, PCAPdroid
+> - Traffic control: NetLimiter
 > - Firewalls & routers: pfSense, OpenWrt
 > - VPN & mesh networks: OpenVPN, WireGuard, **Tailscale**, headscale
 > - DNS & edge: **Cloudflare**, Cloudflare Tunnel, Quad9, *Pi-hole*
@@ -57,8 +58,8 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Apple: iOS
 > - Compatibility & graphics: Wine, Vulkan
 > - Windows administration: Active Directory, Group Policy, Windows services, command line, registry edits
-> - Windows tools: Sysinternals Suite (Process Monitor), NirSoft utilities (NirLauncher), Windows Sandbox, DevToys, WinDirStat, Beyond Compare 5, Bulk Crap Uninstaller
-> - Windows tuning: **PowerToys**, Windhawk, Rectify11, Rebound11, MicaForEveryone, Wintoys, Windows To Go, Windows Subsystem for Android
+> - Windows tools: Sysinternals Suite (Process Monitor), NirSoft utilities (NirLauncher), Windows Sandbox, Everything, DevToys, WinDirStat, TreeSize, CompactGUI, Beyond Compare 5, Bulk Crap Uninstaller, Display Driver Uninstaller (DDU)
+> - Windows tuning: **PowerToys**, O&O ShutUp10++, ViVeTool, Windhawk, Rectify11, Rebound11, MicaForEveryone, Wintoys, Windows To Go, Windows Subsystem for Android
 > - Android, root & mods: bootloader unlocking, **Magisk (Alpha, Canary, Kitsune)**, Zygisk, Sui, **LSPosed**, Vector, HMA-OSS, EX Kernel Manager, Advanced Charging Controller
 > - Android, integrity & attestation: Play Integrity, TEE, keyboxes, VBMeta, Duck Detector, Native Detector
 > - Android, apps & backup: microG, F-Droid, Neo Store, Termux, Neo Backup, Titanium Backup
@@ -98,26 +99,29 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🗃️ Backup, recovery & diagnostics
 
 > [!skills]
-> - Backup & sync: **Macrium Reflect**, Duplicati, Syncthing, Ghost, EaseUS, MiniTool
+> - Backup & sync: **Macrium Reflect**, Duplicati, Syncthing, Volume Shadow Copy, Ghost, EaseUS, MiniTool
 > - Recovery: TestDisk, EaseUS Data Recovery Wizard, Rescuezilla, WinPE
-> - Diagnostics: Ultimate Boot CD, MemTest86
+> - Bootable media: Rufus, Medicat USB
+> - Diagnostics: Ultimate Boot CD, MemTest86, CrystalDiskInfo
 
 ## 🖥️ Remote access & support
 
 > [!skills]
 > - Remote desktop: **RustDesk**, TeamViewer, VNC, Microsoft Remote Desktop
+> - File transfer: WinSCP
 
 ## ⚙️ Hardware
 
 > [!skills]
 > - Motherboards & firmware: CPU sockets (PGA, LGA), power delivery, PCIe Gen 3 and 4, BIOS/UEFI tuning, Secure Boot, Fast Boot, Resizable BAR
-> - Storage: SATA SSD, NVMe SSD, SATA HDD, RAID, NAS
+> - Storage: SATA SSD, NVMe SSD, SATA HDD, SD, microSD, RAID, NAS
 > - Legacy storage: 3.5″ and 5.25″ floppy disks, DAT tape drives
-> - Connectors: USB 2.0, USB 3.0, USB 3.1, USB Type-C, micro-USB, Lightning, Thunderbolt, HDMI, DisplayPort
+> - Connectors: USB 2.0, USB 3.0, USB 3.1, USB Type-C, micro-USB, Lightning, Thunderbolt, VGA, HDMI, DisplayPort
 > - CPU tuning: overclocking, base and boost clocks
 > - GPU tuning: overclocking, underclocking, core and memory clocks, VRAM, voltage and power limits, fan curves
 > - Memory: DDR3, DDR4, DDR5, XMP, overclocking, timings and latency
 > - Cooling & power: air cooling, water cooling, PSU sizing and specifications
+> - Tuning & monitoring tools: AMD Ryzen Master, MSI Afterburner, RivaTuner Statistics Server, HWiNFO, AIDA64, CPU-Z, GPU-Z
 > - Systems: workstations, servers
 
 ## 📊 Productivity & development
@@ -127,6 +131,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Code editors: **VS Code**, VSCodium, Cursor, Windsurf, Zed, Antigravity
 > - Web development: HTML, CSS, JavaScript, XML, Astro
 > - Business software (ERP): Odoo
+> - E-signature: Yousign (formerly YouTrust)
 > - Messaging: Slack, Microsoft Teams, Signal, Matrix
 > - Password managers: KeePass, Bitwarden, Proton Pass
 
@@ -135,6 +140,8 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Language models: Claude Opus 5.5, Claude Fable 5.2, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes
 > - Local language models: LM Studio, Ollama, Jan
+> - Speech & text recognition: Whisper, OCR
+> - GPU computing: CUDA
 > - Coding agents & orchestration: Codex, Herdr
 > - AI search: Perplexity
 > - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack, AI upscaling
@@ -153,7 +160,8 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Adobe: Photoshop, Camera Raw, Lightroom, Illustrator, Premiere Pro, After Effects, InDesign
 > - Affinity: Photo, Designer, Publisher
-> - Photo & video: NX Studio, DaVinci Resolve, Kodi, codecs, upscaling
+> - Photo & video: NX Studio, DaVinci Resolve, OBS Studio, EncodeGUI, Kodi, codecs, upscaling
+> - Colour management: ICC/ICM colour profiles
 > - Design systems: Material Design, Fluent Design, Liquid Glass
 > - 3D modelling & animation: Blender, Twinmotion, SketchUp, 3ds Max, Maya, Fusion 360, Modo, SolidWorks, Mudbox, Cinema 4D
 > - Game engines: UDK, Unreal Engine 4, Unreal Engine 5, *Godot*
