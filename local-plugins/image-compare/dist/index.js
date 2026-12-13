@@ -29,6 +29,10 @@ var image_compare_default = `/* Before/after slider (see image-compare.client.ts
   height: auto;
   margin: 0;
   border-radius: 0;
+  /* Quartz gives every img content-visibility: auto, which shrinks an
+     off-screen picture to 0px tall; in this clipped frame it then never comes
+     back, leaving a 2px slider (seen on the phone pair below the fold) */
+  content-visibility: visible;
 }
 
 /* the "before" picture lies on top, cut off right of the handle */

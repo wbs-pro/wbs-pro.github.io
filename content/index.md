@@ -2,13 +2,13 @@
 title: Field Notes
 date: 2024-08-31
 last-modified: 2026-12-13
-description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering. Notes, lab write-ups and resume."
+description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering and AI security. Notes, lab write-ups and resume."
 publish: true
 show-date: false
 ---
-# Hi, I'm William
+# William Bornet‑Sédiey
 
-**IT & Cybersecurity** · Security operations · Systems & networks · AI-assisted engineering
+**IT & Cybersecurity** · Security operations · Systems & networks · AI-assisted engineering · AI security
 
 I'm a DevOps system administrator apprentice at KN Consulting, where I run the IT support of an acquired company on my own, and I'm looking for a **cybersecurity apprenticeship** for my next step: ISCOD's Master's in Cybersecurity Management. This site documents what I learn and build: how I approach problems, the tools I use, and write-ups of my labs and projects.
 
@@ -17,6 +17,7 @@ I'm a DevOps system administrator apprentice at KN Consulting, where I run the I
 > - 💬 French (native) · English (fluent)
 > - 💼 **Looking for a cybersecurity apprenticeship** (SOC, or systems and networks with a security focus): Master's at ISCOD, 24 months, fully online, flexible start
 > - 🎓 Now: DevOps System Administrator apprentice at KN Consulting (ISCOD Bachelor)
+> - ✨ AI: LLMs and AI coding agents (Claude Code, Codex, Copilot) for scripting, automation and documentation · local LLMs (Ollama, LM Studio) · AI security (prompt injection, jailbreak testing)
 
 > [!actions] Links
 > [📄 Resume](./resume) [📧 Contact](./contact) [LinkedIn](https://www.linkedin.com/in/williambornetsediey) [GitHub](https://github.com/wbs-pro)

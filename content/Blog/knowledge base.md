@@ -25,10 +25,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Breach & exposure monitoring: Have I Been Pwned, Flare
 > - Deception: Canary tokens
 > - Digital forensics: Autopsy
-> - Encryption & keys: VeraCrypt, BitLocker, GPG, Kleopatra
+> - Encryption & keys: VeraCrypt, BitLocker, GnuPG (GPG), Kleopatra
 > - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
 > - Hardening audit: *Lynis*
-> - Endpoint protection: Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
+> - Secret scanning: Gitleaks
+> - Endpoint protection: Microsoft Defender (Microsoft 365), Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
 > - Offensive testing: *Metasploit*, *Burp Suite*, *ARTEX*
 > - Practice targets: **OWASP Juice Shop**, *Metasploitable*
 > - Password attacks: rockyou wordlist
@@ -50,18 +51,23 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 💿 Operating systems
 
 > [!skills]
-> - Linux, Debian-based: Debian, Devuan, Ubuntu, Linux Mint, MX Linux, Parrot OS, Kali Linux, Kali Purple, REMnux, Tails, Zorin OS
-> - Linux, Arch-based: Arch Linux, EndeavourOS, BlackArch, SteamOS
-> - Linux, other: QubesOS, **NixOS**
-> - Linux desktops: KDE Plasma, GNOME
+> - Linux, Debian-based: Debian, Devuan, Ubuntu, Lubuntu, Linux Mint, MX Linux, Knoppix, Parrot OS, Kali Linux, Kali Purple, REMnux, Tails, Zorin OS, *Pop!_OS*
+> - Linux, Arch-based: Arch Linux, EndeavourOS, BlackArch, SteamOS, *Manjaro*
+> - Linux, Red Hat-based: *Fedora*, *CentOS*, *Rocky Linux*
+> - Linux, other: QubesOS, **NixOS**, *openSUSE*, *Gentoo*, *Slackware*, *Void Linux*
+> - Linux desktops: KDE Plasma, GNOME, **Hyprland**, *i3*, Xfce, LXQt, *LXDE*, MATE, Cinnamon, *Budgie*, *Sway*
+> - Display servers: Wayland, X11
+> - Init systems: *OpenRC*, *runit*
+> - Boot managers: rEFInd, RefindPlus
 > - BSD: FreeBSD, GhostBSD, NomadBSD, TrueNAS, TrueOS
 > - Windows: 95, 98, 2000, XP, 7, 8.1, 10, 11
 > - Apple: iOS
 > - Compatibility & graphics: Wine, Vulkan
 > - Windows administration: Active Directory, Group Policy, Windows services, command line, registry edits
-> - Windows tools: Sysinternals Suite (Process Monitor), NirSoft utilities (NirLauncher), Windows Sandbox, Everything, DevToys, WinDirStat, TreeSize, CompactGUI, Beyond Compare 5, Bulk Crap Uninstaller, Display Driver Uninstaller (DDU)
+> - Windows tools: Sysinternals Suite (Process Monitor), NirSoft utilities (NirLauncher), Windows Sandbox, Everything, DevToys, WinDirStat, TreeSize, CompactGUI, Beyond Compare 5, WinMerge, TeraCopy, Bulk Crap Uninstaller, Display Driver Uninstaller (DDU)
+> - Archivers: 7-Zip, NanaZip, WinRAR
 > - Windows tuning: **PowerToys**, O&O ShutUp10++, ViVeTool, Windhawk, Rectify11, Rebound11, MicaForEveryone, Wintoys, Windows To Go, Windows Subsystem for Android
-> - Android, root & mods: ADB, bootloader unlocking, **Magisk (Alpha, Canary, Kitsune)**, Zygisk, Sui, **LSPosed**, Vector, HMA-OSS, EX Kernel Manager, Advanced Charging Controller
+> - Android, root & mods: ADB, bootloader unlocking, **Magisk (Alpha, Canary, Kitsune)**, KernelSU, Zygisk, BusyBox, Sui, **LSPosed**, Vector, HMA-OSS, EX Kernel Manager, Advanced Charging Controller
 > - Android, integrity & attestation: Play Integrity, TEE, keyboxes, VBMeta, Duck Detector, Native Detector
 > - Android, apps & backup: microG, F-Droid, Neo Store, Termux, Neo Backup, Titanium Backup
 > - Android, custom ROMs: LineageOS, Kali NetHunter, **CalyxOS**, CopperheadOS, GrapheneOS
@@ -69,8 +75,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 📦 Virtualization & containers
 
 > [!skills]
-> - Hypervisors: Hyper-V, VMware Workstation Pro, Oracle VirtualBox, QEMU, KVM
+> - Hypervisors: Hyper-V, VMware Workstation Pro, Oracle VirtualBox, QEMU, KVM, _Proxmox_
 > - Containers: **Docker**, *Kubernetes*
+> - Linux on Windows: Windows Subsystem for Linux (WSL)
 
 ## ☁️ Cloud & Microsoft 365
 
@@ -87,7 +94,8 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - IT service management: GLPI
 > - Uptime monitoring: Uptime Kuma, OneUptime
 > - Logs & observability: OpenObserve
-> - Databases: PostgreSQL
+> - Databases: PostgreSQL, SQLite, *MySQL*, *MariaDB*, *MongoDB*, *Firebase*
+> - Web server & reverse proxy: nginx
 > - Private search: SearXNG
 > - E-signature, self-hosted and modified: Documenso, DocuSeal
 > - PDF tools: Stirling PDF
@@ -96,10 +104,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 
 > [!skills]
 > - Scripting: Bash, Batch, **PowerShell**, Python, regular expressions
-> - Programming: Rust
+> - Programming: Rust, Java
 > - Version control: **Git**, GitHub, GitLab
 > - Package managers: winget, Scoop, Chocolatey, UniGetUI, Nix, pacman, npm, Cargo, Bun
 > - Workflow automation: n8n (self-hosted), Power Automate, MacroDroid, macros
+> - Shell prompt: Oh My Posh
 
 ## 💡 Concepts
 
@@ -134,14 +143,14 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Backup & sync: **Macrium Reflect**, Duplicati, Syncthing, Volume Shadow Copy, Ghost, EaseUS, MiniTool
 > - Recovery: TestDisk, EaseUS Data Recovery Wizard, Rescuezilla, WinPE
-> - Bootable media: Rufus, Medicat USB
+> - Bootable media: Rufus, balenaEtcher, Medicat USB
 > - Diagnostics: Ultimate Boot CD, MemTest86, CrystalDiskInfo
 
 ## 🖥️ Remote access & support
 
 > [!skills]
 > - Remote desktop: **RustDesk**, TeamViewer, VNC, Microsoft Remote Desktop
-> - File transfer: WinSCP
+> - File transfer: WinSCP, LocalSend
 
 ## ⚙️ Hardware
 
@@ -162,22 +171,23 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Notes & documentation: **[[Obsidian]]**, Logseq, Joplin, Foam, Notion, Capacities, BookStack
 > - Code editors: **VS Code**, VSCodium, Cursor, Windsurf, Zed, Antigravity
-> - Web development: HTML, CSS, JavaScript, TypeScript, Markdown, XML, Astro
+> - Web development: HTML, CSS, JavaScript, TypeScript, Node.js, Markdown, XML, Astro
+> - Website audit: Screaming Frog SEO Spider
 > - Business software (ERP): Odoo
 > - E-signature: Yousign (formerly YouTrust)
 > - Messaging: Slack, Microsoft Teams, Signal, Matrix
-> - Password managers: KeePass, Bitwarden, Proton Pass
+> - Password managers: KeePass, KeePassXC, Bitwarden, Proton Pass, Keeper
 
 ## ✨ AI tools
 
 > [!skills]
 > - Language models: Claude Opus 5.5, Claude Fable 5.2, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes
-> - Local language models: LM Studio, Ollama, Jan
+> - Local language models: LM Studio, Ollama, Jan, GPT4All
 > - Speech & text recognition: Whisper, OCR
 > - GPU computing: CUDA
-> - Coding agents & orchestration: Codex, Herdr
+> - Coding agents & orchestration: Claude Code, Codex, GitHub Copilot, Herdr
 > - AI search: Perplexity
-> - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack, AI upscaling
+> - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack, AI upscaling (Upscayl)
 > - Browser agents: browser-use
 
 ## 🌍 Web browsers
@@ -193,7 +203,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Adobe: Photoshop, Camera Raw, Lightroom, Illustrator, Premiere Pro, After Effects, InDesign
 > - Affinity: Photo, Designer, Publisher
-> - Photo & video: NX Studio, DaVinci Resolve, OBS Studio, EncodeGUI, Kodi, codecs, upscaling
+> - Photo & video: NX Studio, DaVinci Resolve, OBS Studio, HandBrake, EncodeGUI, Kodi, codecs, upscaling
 > - Colour management: ICC/ICM colour profiles
 > - Design systems: Material Design, Fluent Design, Liquid Glass
 > - 3D modelling & animation: Blender, Twinmotion, SketchUp, 3ds Max, Maya, Fusion 360, Modo, SolidWorks, Mudbox, Cinema 4D

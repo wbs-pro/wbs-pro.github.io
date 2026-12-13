@@ -5,8 +5,9 @@
 // 1. on the reader's own device, with the browser's built-in Translator API
 //    (Chrome 138+, Edge 148+ on desktop): nothing is sent anywhere, and the
 //    page keeps working (links, popovers, search) because only text changes;
-// 2. where that API is missing (Firefox, Safari, most phones), through Google
-//    Translate, which serves the page from translate.goog.
+// 2. where that API is missing (Firefox, Safari, most phones), with the
+//    browser's own translator: no script can open it, so the button says where
+//    to find it in this browser (and the browser may offer it by itself).
 // After a reader chooses on-device translation, every page they open is
 // translated until they click "Show original".
 // Text marked translate="no" (the tool chips, the bar itself) and code stay as
@@ -16,7 +17,10 @@ type Strings = {
   notice: string
   action: string
   device: string
-  google: string
+  browser: string
+  hintDesktop: string
+  hintMenu: string
+  hintSafari: string
   progress: string
   download: string
   done: string
@@ -29,55 +33,74 @@ const STRINGS: Record<string, Strings> = {
   fr: {
     notice: "Ce site est en anglais.",
     action: "Lire en français",
-    device: "traduction automatique sur votre appareil",
-    google: "traduction automatique (Google)",
+    device: "traduction par IA, sur votre appareil",
+    browser: "traduction par votre navigateur",
+    hintDesktop: "Faites un clic droit sur la page, puis choisissez « Traduire ».",
+    hintMenu: "Ouvrez le menu de votre navigateur, puis choisissez « Traduire ».",
+    hintSafari:
+      "Touchez « aA » dans la barre d’adresse (sur Mac : menu Présentation), puis choisissez « Traduire ».",
     progress: "Traduction…",
     download: "Téléchargement du modèle de traduction…",
-    done: "Page traduite automatiquement sur votre appareil.",
+    done: "Page traduite par IA sur votre appareil.",
     original: "Voir l’original",
     close: "Fermer",
   },
   es: {
     notice: "Este sitio está en inglés.",
     action: "Leer en español",
-    device: "traducción automática en tu dispositivo",
-    google: "traducción automática (Google)",
+    device: "traducción con IA, en tu dispositivo",
+    browser: "traducción con tu navegador",
+    hintDesktop: "Haz clic derecho en la página y elige «Traducir».",
+    hintMenu: "Abre el menú de tu navegador y elige «Traducir».",
+    hintSafari:
+      "Toca «aA» en la barra de direcciones (en Mac: menú Visualización) y elige «Traducir».",
     progress: "Traduciendo…",
     download: "Descargando el modelo de traducción…",
-    done: "Página traducida automáticamente en tu dispositivo.",
+    done: "Página traducida con IA en tu dispositivo.",
     original: "Ver el original",
     close: "Cerrar",
   },
   de: {
     notice: "Diese Website ist auf Englisch.",
     action: "Auf Deutsch lesen",
-    device: "maschinelle Übersetzung auf Ihrem Gerät",
-    google: "maschinelle Übersetzung (Google)",
+    device: "KI-Übersetzung auf Ihrem Gerät",
+    browser: "Übersetzung durch Ihren Browser",
+    hintDesktop: "Klicken Sie mit der rechten Maustaste auf die Seite und wählen Sie „Übersetzen“.",
+    hintMenu: "Öffnen Sie das Menü Ihres Browsers und wählen Sie „Übersetzen“.",
+    hintSafari:
+      "Tippen Sie in der Adressleiste auf „aA“ (auf dem Mac: Menü „Darstellung“) und wählen Sie „Übersetzen“.",
     progress: "Wird übersetzt…",
     download: "Übersetzungsmodell wird heruntergeladen…",
-    done: "Seite maschinell auf Ihrem Gerät übersetzt.",
+    done: "Seite per KI auf Ihrem Gerät übersetzt.",
     original: "Original anzeigen",
     close: "Schließen",
   },
   it: {
     notice: "Questo sito è in inglese.",
     action: "Leggi in italiano",
-    device: "traduzione automatica sul tuo dispositivo",
-    google: "traduzione automatica (Google)",
+    device: "traduzione con IA, sul tuo dispositivo",
+    browser: "traduzione del tuo browser",
+    hintDesktop: "Fai clic con il tasto destro sulla pagina e scegli «Traduci».",
+    hintMenu: "Apri il menu del browser e scegli «Traduci».",
+    hintSafari: "Tocca «aA» nella barra degli indirizzi (su Mac: menu Vista) e scegli «Traduci».",
     progress: "Traduzione in corso…",
     download: "Download del modello di traduzione…",
-    done: "Pagina tradotta automaticamente sul tuo dispositivo.",
+    done: "Pagina tradotta con IA sul tuo dispositivo.",
     original: "Mostra l’originale",
     close: "Chiudi",
   },
   pt: {
     notice: "Este site está em inglês.",
     action: "Ler em português",
-    device: "tradução automática no seu dispositivo",
-    google: "tradução automática (Google)",
+    device: "tradução com IA, no seu dispositivo",
+    browser: "tradução pelo seu navegador",
+    hintDesktop: "Clique com o botão direito na página e escolha «Traduzir».",
+    hintMenu: "Abra o menu do seu navegador e escolha «Traduzir».",
+    hintSafari:
+      "Toque em «aA» na barra de endereço (no Mac: menu Visualizar) e escolha «Traduzir».",
     progress: "Tradução em curso…",
     download: "Carregando o modelo de tradução…",
-    done: "Página traduzida automaticamente no seu dispositivo.",
+    done: "Página traduzida com IA no seu dispositivo.",
     original: "Ver o original",
     close: "Fechar",
   },
@@ -87,11 +110,14 @@ const STRINGS: Record<string, Strings> = {
 const englishStrings = (name: string): Strings => ({
   notice: "This site is in English.",
   action: `Translate into ${name}`,
-  device: "machine translation on your device",
-  google: "machine translation (Google)",
+  device: "AI translation, on your device",
+  browser: "translation by your browser",
+  hintDesktop: 'Right-click the page and choose "Translate".',
+  hintMenu: 'Open your browser\'s menu and choose "Translate".',
+  hintSafari: 'Tap "aA" in the address bar (on a Mac: the View menu) and choose "Translate".',
   progress: "Translating…",
   download: "Downloading the translation model…",
-  done: `Page machine-translated into ${name} on your device.`,
+  done: `Page translated into ${name} by AI on your device.`,
   original: "Show original",
   close: "Close",
 })
@@ -113,17 +139,17 @@ const api = (): TranslatorApi | undefined =>
 const CLOSED = "translate-bar:closed"
 const AUTO = "translate-bar:auto"
 
-// The reader's language: Translator API code and Google Translate code.
-function readerLanguage(): { target: string; google: string } | null {
+// The reader's language, as a Translator API code.
+function readerLanguage(): { target: string } | null {
   const pref = (navigator.languages?.[0] ?? navigator.language ?? "en").toLowerCase()
   const base = pref.split("-")[0]
   if (!base || base === "en") return null
   if (base === "zh") {
     const traditional = /hant|tw|hk|mo/.test(pref)
-    return { target: traditional ? "zh-Hant" : "zh", google: traditional ? "zh-TW" : "zh-CN" }
+    return { target: traditional ? "zh-Hant" : "zh" }
   }
-  if (base === "nb" || base === "nn") return { target: "no", google: "no" }
-  return { target: base, google: base }
+  if (base === "nb" || base === "nn") return { target: "no" }
+  return { target: base }
 }
 
 function stringsFor(target: string): Strings {
@@ -138,10 +164,16 @@ function stringsFor(target: string): Strings {
   return englishStrings(name)
 }
 
-// Google Translate's proxy: hyphens double, dots become hyphens.
-function googleUrl(lang: string): string {
-  const host = location.hostname.replace(/-/g, "--").replace(/\./g, "-")
-  return `https://${host}.translate.goog${location.pathname}?_x_tr_sl=en&_x_tr_tl=${lang}&_x_tr_hl=${lang}${location.hash}`
+// Where this browser keeps its own translator.
+function browserHint(s: Strings): string {
+  const ua = navigator.userAgent
+  const mobile =
+    (navigator as Navigator & { userAgentData?: { mobile: boolean } }).userAgentData?.mobile ??
+    /Android|iPhone|iPad|Mobile/.test(ua)
+  if (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg|OPR|SamsungBrowser/.test(ua))
+    return s.hintSafari
+  if (mobile || /Firefox/.test(ua)) return s.hintMenu
+  return s.hintDesktop
 }
 
 // What is never translated, and what each translated block may contain.
@@ -311,7 +343,7 @@ let run = 0
 // The browser's own "Translate this page?" offer: translate-bar.before.client.ts
 // turns it off in the page's head while the bar can translate on the device;
 // this turns it back on when the reader closes the bar or the browser turns
-// out not to translate on the device (the bar then offers Google's copy).
+// out not to translate on the device (the bar then points to that offer).
 function browserOffer(on: boolean) {
   const meta = document.head.querySelector('meta[name="google"][content="notranslate"]')
   if (on) meta?.remove()
@@ -326,6 +358,7 @@ function browserOffer(on: boolean) {
 document.addEventListener("nav", () => {
   const bar = document.querySelector<HTMLElement>(".translate-bar")
   const lang = readerLanguage()
+  // (not in a copy a reader opened through Google's web translator: already translated)
   if (!bar || !lang || location.hostname.endsWith(".translate.goog")) return
   const s = stringsFor(lang.target)
   // keep the browser's offer off after a page change replaced the head
@@ -369,8 +402,10 @@ document.addEventListener("nav", () => {
         },
       })
     } catch {
-      if (byClick) location.assign(googleUrl(lang.google))
-      else {
+      if (byClick) {
+        browserOffer(true)
+        showHint()
+      } else {
         // e.g. the model must be downloaded again, which needs a click
         localStorage.removeItem(AUTO)
         offer(true)
@@ -395,13 +430,29 @@ document.addEventListener("nav", () => {
     showDone()
   }
 
+  // no translation on the device: say where the browser's own translator is
+  const showHint = () => {
+    const close = make("button", "translate-bar-close", "×")
+    close.type = "button"
+    close.setAttribute("aria-label", s.close)
+    close.addEventListener("click", () => {
+      localStorage.setItem(CLOSED, "1")
+      bar.hidden = true
+    })
+    bar.replaceChildren(
+      make("span", "translate-bar-notice", s.notice),
+      make("span", "translate-bar-status", browserHint(s)),
+      close,
+    )
+    bar.removeAttribute("aria-busy")
+    bar.hidden = false
+  }
+
   const offer = (onDevice: boolean) => {
     if (localStorage.getItem(CLOSED)) return
     const go = make("button", "translate-bar-go", s.action)
     go.type = "button"
-    go.addEventListener("click", () =>
-      onDevice ? translatePage(true) : location.assign(googleUrl(lang.google)),
-    )
+    go.addEventListener("click", () => (onDevice ? translatePage(true) : showHint()))
     const close = make("button", "translate-bar-close", "×")
     close.type = "button"
     close.setAttribute("aria-label", s.close)
@@ -413,7 +464,7 @@ document.addEventListener("nav", () => {
     bar.replaceChildren(
       make("span", "translate-bar-notice", s.notice),
       go,
-      make("span", "translate-bar-note", onDevice ? s.device : s.google),
+      make("span", "translate-bar-note", onDevice ? s.device : s.browser),
       close,
     )
     bar.removeAttribute("aria-busy")
