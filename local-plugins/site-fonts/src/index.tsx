@@ -33,6 +33,8 @@ const fontUrl = (file: string) =>
 // Emojis listed in update-fonts.mjs (ICONS) as Bootstrap Icons, then the rest
 const ICONS = "Site Icons"
 const EMOJI = "Noto Emoji"
+// the same files, for symbols that are text by default (see update-fonts.mjs)
+const EMOJI_TEXT = "Noto Emoji Text"
 const SANS = `system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`
 const MONO = `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
 
@@ -48,13 +50,18 @@ function fontVariables(typography: Record<string, Font>): string {
     const name = fontName(typography[key])
     if (!name) return []
     const fallback = key === "code" || /mono/i.test(name) ? MONO : SANS
-    return [`--${variable}:"${name}","${ICONS}","${EMOJI}",${fallback}`]
+    // the emoji fonts first (they only cover emojis): Safari skips an emoji
+    // web font that comes after a text font, and shows its colour emojis
+    return [`--${variable}:"${ICONS}","${EMOJI}","${name}","${EMOJI_TEXT}",${fallback}`]
   })
   // doubled :root: wins over Quartz's own definition, wherever it comes in the page.
   // Quartz also gives headings the bare header font name (no emoji font after
   // it); "html h1" outranks that rule.
+  // font-variant-emoji: text asks for one-colour emojis where a font has both
   return (
-    `:root:root{${lines.join(";")}}` + `html :is(h1,h2,h3,h4,h5,h6){font-family:var(--headerFont)}`
+    `:root:root{${lines.join(";")}}` +
+    `html{font-variant-emoji:text}` +
+    `html :is(h1,h2,h3,h4,h5,h6){font-family:var(--headerFont)}`
   )
 }
 

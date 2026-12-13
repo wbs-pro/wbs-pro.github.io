@@ -38,6 +38,9 @@ const FONTS = [
 const SUBSETS = ["latin", "latin-ext"]
 // One emoji weight for all text: the files' weight is 400, used from 100 to 900
 const EMOJI_WEIGHT = "100 900"
+// font names, as in src/index.tsx
+const EMOJI = "Noto Emoji"
+const EMOJI_TEXT = "Noto Emoji Text"
 // emoji -> Bootstrap Icons name (outline). Emojis not listed use Noto Emoji.
 const ICONS = {
   // pages and navigation
@@ -190,13 +193,28 @@ for (const block of emojiCss.split(/(?=\/\* )/)) {
     .filter((cp) => !iconCps.has(cp)) // drawn by Site Icons
   const inPiece = all.filter((cp) => used.has(cp))
   const rest = all.filter((cp) => !used.has(cp))
-  const face = (name, range) =>
-    `@font-face {\n  font-family: 'Noto Emoji';\n  font-style: normal;\n  font-display: block;\n  font-weight: ${EMOJI_WEIGHT};\n  src: ${url(name)};\n  unicode-range: ${range};\n}`
+  // Two names for the same file: emojis shown as pictures by default go
+  // first in the font list (Safari otherwise skips an emoji web font that
+  // comes after the text font, and uses Apple's colour emojis); symbols that
+  // are text by default (digits, #, ©, ™, arrows) come after the text font,
+  // so it keeps drawing the ones it has. See fontVariables in src/index.tsx.
+  const picture = (cp) => /\p{Emoji_Presentation}/u.test(String.fromCodePoint(cp))
+  const face = (name, cps) =>
+    [
+      [EMOJI, cps.filter(picture)],
+      [EMOJI_TEXT, cps.filter((cp) => !picture(cp))],
+    ]
+      .filter(([, part]) => part.length > 0)
+      .map(
+        ([family, part]) =>
+          `@font-face {\n  font-family: '${family}';\n  font-style: normal;\n  font-display: block;\n  font-weight: ${EMOJI_WEIGHT};\n  src: ${url(name)};\n  unicode-range: ${toRange(part)};\n}`,
+      )
+      .join("\n")
 
   // the piece itself, for the emojis the site doesn't use yet
   if (rest.length > 0) {
     fs.copyFileSync(path.join(emojiDir, "files", file), path.join(outDir, file))
-    fallback.push(`/* ${file}: other emojis */\n${face(file, toRange(rest))}`)
+    fallback.push(`/* ${file}: other emojis */\n${face(file, rest)}`)
   }
   // a small file with only the emojis in use
   if (inPiece.length > 0) {
@@ -205,7 +223,7 @@ for (const block of emojiCss.split(/(?=\/\* )/)) {
     const source = fs.readFileSync(path.join(emojiDir, "files", file))
     const font = await subsetFont(source, text, { targetFormat: "woff2" })
     fs.writeFileSync(path.join(outDir, name), font)
-    small.push(`/* ${name}: the emojis the site uses */\n${face(name, toRange(inPiece))}`)
+    small.push(`/* ${name}: the emojis the site uses */\n${face(name, inPiece)}`)
   }
 }
 fs.copyFileSync(path.join(emojiDir, "LICENSE"), path.join(outDir, "noto-emoji-LICENSE.txt"))

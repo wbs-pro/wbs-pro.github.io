@@ -728,7 +728,9 @@ body[data-slug="index"] {
 }
 
 // "> [!cards]" callout: each list item is a card, the whole card one link.
-// In the note: "- [Title](link)" with the description as a sub-item.
+// In the note: "- [Title](link)" with the description as a sub-item; an
+// image before the title ("- ![[logo.webp]] [Title](link)") tops the card
+// (the What I Support page's logos: 2:1 images with their own background).
 .callout[data-callout="cards"] {
   border: 0;
   background: none;
@@ -768,6 +770,28 @@ body[data-slug="index"] {
 
     & > .list-bullet {
       display: none;
+    }
+
+    // (Obsidian-style embeds come wrapped in span.image-embed)
+    & > .image-embed {
+      display: block;
+      margin: 0 0 var(--space-1);
+      line-height: 0;
+    }
+
+    & > .image-embed > img,
+    & > img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      margin: 0;
+      object-fit: contain;
+      border: 1px solid var(--lightgray);
+      border-radius: var(--radius-small);
+      // (Quartz's content-visibility: auto left them blank until scrolled to)
+      content-visibility: visible;
     }
 
     // the title link covers the whole card

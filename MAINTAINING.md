@@ -211,7 +211,11 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   regenerated font at once instead of showing an old copy, where a new icon
   is missing and its emoji shows in colour. The fonts on screen at once
   (text, bold, headings, site title, icons) are preloaded with the page, and
-  emojis stay blank, not in colour, for the moment their font loads. The `emoji-text`
+  emojis stay blank, not in colour, for the moment their font loads. The emoji
+  fonts come first in every font list and the page asks for one-colour
+  emojis (`font-variant-emoji: text`): Safari on Mac otherwise used Apple's
+  colour emojis. Symbols that are text by default (digits, ©, arrows) stay
+  with the text font ("Noto Emoji Text", after it). The `emoji-text`
   plugin removes the invisible "show in colour" character (U+FE0F) that
   some emojis carry, at build time only; the notes don't change.
 - Logos: GitHub and LinkedIn links in the footer and the home page buttons
@@ -279,7 +283,12 @@ and remove `typography`, `colors` and that option from the config.
   callout shows links as buttons, the first one filled (on the home page only
   on phones, where the profile card isn't shown), and a `> [!cards]`
   callout under "Start here" shows each link as a card (the link, then its
-  description as a sub-item).
+  description as a sub-item; an image embedded before the link tops the
+  card, as on the What I Support page).
+- `❤️ What I Support` (address `/support`, linked from the footer) lists the
+  organisations and people you support, as `> [!cards]` callouts. Logos are
+  2:1 images with their own background in the vault's
+  `Blog/Media/Support/` (`support-<name>.webp`).
 - Lab and project write-ups go in a `Projects` folder in the vault, written
   from `Blog/Templates/Template - Lab write-up`. When the first one is
   ready, add `publish: true` to it and to `Projects/index.md`, and remove the

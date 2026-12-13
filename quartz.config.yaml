@@ -225,6 +225,7 @@ plugins:
     options:
       links:
         Contact: /contact
+        What I support: /support
         GitHub: https://github.com/wbs-pro
         LinkedIn: https://linkedin.com/in/williambornetsediey
     layout:
