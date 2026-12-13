@@ -22,18 +22,15 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Intrusion detection & prevention: Snort, CrowdSec, *Suricata*, *Fail2Ban*
 > - Threat intelligence: **VirusTotal**, CVE, CVSS scoring
 > - Digital forensics: Autopsy
-> - Encryption & keys: VeraCrypt, GPG, Kleopatra, SSH keys, public and private keys, secrets management
-> - Cryptography: RSA, SHA-256, SHA-512, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
+> - Encryption & keys: VeraCrypt, GPG, Kleopatra
 > - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
 > - Hardening audit: *Lynis*
 > - Endpoint protection: Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
 > - Offensive testing: *Metasploit*, *Burp Suite*, *ARTEX*
 > - Practice targets: **OWASP Juice Shop**, *Metasploitable*
-> - Password attacks: rockyou wordlist, rainbow tables
+> - Password attacks: rockyou wordlist
 > - Reverse engineering: x64dbg, ImHex, HxD, Cheat Engine, *Ghidra*, *REA (Reverse Engineer Anything)*
-> - Privacy: file metadata cleanup, *Paperweight*
-> - Concepts: Cyber Kill Chain, log analysis, EDR, network detection, OSINT, cryptography, access control, patch management, security ticketing
-> - Frameworks: OWASP, *NIST CSF*, *ISO 27001*
+> - Privacy & cleanup: BleachBit, *Paperweight*
 > - AI safety evaluation: HarmBench
 
 ## 🌐 Networking
@@ -45,7 +42,6 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - VPN & mesh networks: OpenVPN, WireGuard, **Tailscale**, headscale
 > - DNS & edge: **Cloudflare**, Cloudflare Tunnel, Technitium DNS Server, Quad9, *Pi-hole*
 > - Bluetooth & radio: nRF Connect, Bluetooth LE Spam, Meshtastic
-> - Concepts: OSI model, TCP/IP, IP addressing, reverse proxy, network troubleshooting
 > - Hardware: switches, RJ45 cabling, Wi-Fi 6, Wi-Fi 7
 
 ## 💿 Operating systems
@@ -77,6 +73,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Microsoft 365 administration: Microsoft 365 admin center, Exchange admin center, Teams admin center, Entra ID
 > - Cloud platforms: Azure, Oracle Cloud, *AWS*, *Google Cloud*
+> - Infrastructure as code: Terraform
 > - Cost management: *OpenCost*
 
 ## 📈 Monitoring & self-hosting
@@ -95,9 +92,24 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 
 > [!skills]
 > - Scripting: Bash, Batch, **PowerShell**, Python, regular expressions
+> - Programming: Rust
 > - Version control: **Git**, GitHub, GitLab
 > - Package managers: winget, Scoop, Chocolatey, UniGetUI, npm, Cargo, Bun
 > - Workflow automation: n8n (self-hosted), Power Automate, MacroDroid, macros
+
+## 💡 Concepts
+
+> [!skills]
+> - Security: Cyber Kill Chain, log analysis, EDR, network detection, OSINT, access control, patch management, file metadata cleanup, security ticketing
+> - Attacks: SQL injection, DDoS, rainbow tables
+> - Frameworks & standards: OWASP, *NIST CSF*, *ISO 27001*
+> - Cryptography: RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
+> - Keys & secrets: public and private keys, SSH keys, secrets management
+> - Encoding & integrity: Base64, checksums
+> - Networking: OSI model, TCP/IP, IP addressing, reverse proxy, HTTP status codes (404, 451…), network troubleshooting
+> - Isolation: virtual machines, containers, microVMs
+> - AI & machine learning: large language models (LLMs), neural networks, quantization
+> - AI security: prompt injection, jailbreaking (adversarial prompting)
 
 ## 📋 Project management
 
