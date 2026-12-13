@@ -1,6 +1,7 @@
 ---
 title: 📜 Certifications & Training
 draft: false
+show-date: false
 permalink: certifications
 date: 2025-03-18
 last-modified: 2026-12-12

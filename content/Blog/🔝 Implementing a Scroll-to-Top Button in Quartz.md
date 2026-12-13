@@ -4,9 +4,11 @@ draft: false
 permalink: blog/implementing-a-scroll-to-top-button-in-quartz
 created: 2024-09-23
 tags:
-  - WebDevelopment
-  - AI
-  - LLM
+  - web-development
+  - quartz
+  - javascript
+  - ai-assisted
+publish: true
 ---
 ### Implementing a Scroll-to-Top Button in Quartz
 

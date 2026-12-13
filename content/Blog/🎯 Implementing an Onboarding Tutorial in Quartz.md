@@ -4,11 +4,11 @@ draft: false
 permalink: blog/implementing-an-onboarding-tutorial-in-quartz
 created: 2024-09-08
 tags:
-  - WebDevelopment
-  - AI
-  - LLM
-  - JavaScript
-  - Library
+  - web-development
+  - quartz
+  - javascript
+  - ai-assisted
+publish: true
 ---
 # Implementing an Onboarding Tutorial in Quartz
 

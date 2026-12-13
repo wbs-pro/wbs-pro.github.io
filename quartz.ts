@@ -1,5 +1,11 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import * as ExternalPlugin from "./.quartz/plugins"
+import { registerCondition } from "./quartz/plugins/loader/conditions"
+
+// "dated": pages show their date and reading time unless the note's
+// properties say `show-date: false` (reference pages: home, contact, resume…).
+// Used by content-meta in quartz.config.yaml.
+registerCondition("dated", (props) => props.fileData.frontmatter?.["show-date"] !== false)
 
 // Site customisation that YAML can't express. Keep it short: everything else
 // lives in quartz.config.yaml.

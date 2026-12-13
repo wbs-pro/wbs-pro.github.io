@@ -4,9 +4,11 @@ draft: false
 permalink: blog/building-this-website
 created: 2024-09-08
 tags:
-  - WebDevelopment
-  - AI
-  - LLM
+  - web-development
+  - quartz
+  - obsidian
+  - ai-assisted
+publish: true
 ---
 ### Lessons Learned While Creating This Website
 

@@ -148,6 +148,27 @@ ul.tags a.tag-link,
   padding: 0.1rem 0.45rem;
 }
 
+// Folder and tag lists: give the tags a wider column and let them wrap in
+// rows (upstream gives them a narrow 1fr column, one tag per line)
+li.section-li > .section {
+  grid-template-columns: fit-content(8em) minmax(0, 1fr) minmax(0, 15rem);
+  column-gap: 1rem;
+  align-items: baseline;
+
+  // upstream hides the tags below 600px: drop their column too
+  @media all and (max-width: 600px) {
+    grid-template-columns: fit-content(8em) minmax(0, 1fr);
+  }
+}
+li.section-li > .section > .tags {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+li.section-li > .section > .tags > li {
+  margin: 0;
+}
+
 // --- Sidebars -------------------------------------------------------------------
 // Section titles as small uppercase monospace labels
 .explorer button.desktop-explorer h2,

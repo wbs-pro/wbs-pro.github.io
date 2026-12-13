@@ -4,6 +4,7 @@ date: 2024-08-31
 last-modified: 2026-12-13
 description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering. Notes, lab write-ups and resume."
 publish: true
+show-date: false
 ---
 # Hi, I'm William
 

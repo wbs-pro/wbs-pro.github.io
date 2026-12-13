@@ -5,9 +5,10 @@ permalink: blog/rebuilding-this-website
 created: 2026-12-12
 description: "How I rebuilt this site on Quartz 5: a publishing pipeline from Obsidian to GitHub Pages, a design system, self-served fonts and icons, a graph you can navigate, and four bugs worth writing down."
 tags:
-  - WebDevelopment
-  - AI
-  - Security
+  - web-development
+  - quartz
+  - security
+  - ai-assisted
 publish: true
 ---
 ### Why rebuild it

@@ -181,6 +181,8 @@ plugins:
     layout:
       position: beforeBody
       priority: 20
+      # hidden on notes with `show-date: false` (condition defined in quartz.ts)
+      condition: dated
   - source: "@quartz-community/tag-list"
     enabled: true
     layout:

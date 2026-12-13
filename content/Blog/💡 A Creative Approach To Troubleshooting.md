@@ -4,8 +4,11 @@ draft: false
 permalink: blog/a-creative-approach-to-troubleshooting
 created: 2024-09-21
 tags:
-  - Troubleshooting
-  - SysInternals
+  - troubleshooting
+  - windows
+  - sysinternals
+  - registry
+publish: true
 ---
 ### Insights Gained From Solving An Unusual Bug Creatively
 

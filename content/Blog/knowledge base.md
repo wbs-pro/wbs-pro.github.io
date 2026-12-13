@@ -1,12 +1,14 @@
 ---
 title: 🧰 Knowledge Base
 draft: false
+show-date: false
 created: 2024-09-23
 last-modified: 2026-12-13
 description: "The tools, systems and topics I have worked with in IT and cybersecurity, grouped by area: security operations, networking, systems, virtualization, cloud, monitoring, scripting and more."
 tags:
-  - HardSkills
-  - Keywords
+  - skills
+  - tools
+  - cybersecurity
 aliases:
 publish: true
 ---
