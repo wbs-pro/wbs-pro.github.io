@@ -280,7 +280,9 @@ and remove `typography`, `colors` and that option from the config.
   step with LinkedIn when your headline changes, and the card in step with
   the home page.
 - The home page is `index.md`. Its `description:` is the text search engines
-  and link previews show. Its own heading (your name) replaces the page
+  and link previews show. Give every note a `description:` (one or two
+  sentences): without one, Quartz uses the start of the text, heading
+  included. Its own heading (your name) replaces the page
   title and dates (hidden on that page in `custom.scss`), and is followed by
   a small pulsing green light (`--status-ok` in `custom.scss`). A
   `> [!facts]` callout shows short facts as tiles, two per row (the one in
@@ -292,7 +294,9 @@ and remove `typography`, `colors` and that option from the config.
   card, as on the What I Support page).
 - `❤️ What I Support` (address `/support`, linked in the footer on the right,
   under the page size: the footer plugin's `message`) lists the
-  organisations and people you support, as `> [!cards]` callouts. Logos are
+  organisations you support and the people who inspire you, as
+  `> [!cards]` callouts (three cards to a row on computers, so the order of
+  the list sets the rows). Logos are
   2:1 images with their own background in the vault's
   `Blog/Media/Support/` (`support-<name>.webp`).
 - Lab and project write-ups go in a `Projects` folder in the vault, written
@@ -300,6 +304,42 @@ and remove `typography`, `colors` and that option from the config.
   ready, add `publish: true` to it and to `Projects/index.md`, and remove the
   `%%` around the Projects line on the home page. Industry certifications
   go in the table hidden in `%%` at the top of the Certifications note.
+
+### Search engines and AI tools
+
+Quartz writes `/sitemap.xml` (every listed page, for search engines) and the
+RSS feed `/index.xml`; each page has its description, a link preview image
+and its canonical address. The `seo` plugin adds:
+
+- `/robots.txt`: every crawler is welcome, search engines and AI tools alike,
+  and where the sitemap is.
+- `/llms.txt`: a plain list of the pages and posts with their descriptions,
+  plus the resume PDFs (`files` in its options), which AI tools read to
+  understand the site; `/llms-full.txt` holds the full text of every page.
+  `summary` in its options is the paragraph at the top.
+- In every page: a link to the RSS feed, your name as author, and schema.org
+  data: the site on the home page (with the profile plugin's), a blog post
+  (title, description, dates, tags, preview image) for each note under
+  `Blog/` that shows its date, a web page for the others, and the
+  breadcrumb trail. Tag pages are marked "noindex, follow" (lists with no
+  description: search engines follow their links but don't list them), and
+  so are unlisted pages and the 404 page.
+
+To get the site listed faster and see how it does in searches:
+
+1. **Google Search Console** (https://search.google.com/search-console): add
+   the property `https://wbs-pro.github.io/` ("URL prefix"), choose "HTML
+   tag", copy the `content="…"` value into the `seo` plugin's
+   `verification: { google: "…" }` in `quartz.config.yaml`, push, then click
+   Verify. Then, under Sitemaps, submit `sitemap.xml`.
+2. **Bing Webmaster Tools** (https://www.bing.com/webmasters): sign in and
+   import the site from Search Console, or use its "HTML meta tag" the same
+   way (`bing: "…"`). Several other search tools, DuckDuckGo among them,
+   use Bing's results too.
+3. To check the schema.org data of a page:
+   https://search.google.com/test/rich-results.
+
+These codes only prove the site is yours; they are not secrets.
 
 ### Contact form
 
@@ -382,7 +422,7 @@ last image seen to the middle of its strip.
 `contact-form` and `resume` are described above (Contact form, Resume),
 `site-fonts` and `profile` in "The site's look" and "Site title, tagline
 and home page", `emoji-text` and `site-graph` there too. `image-compare` turns a `> [!compare]` callout holding two images (before, then after; the text after `|` labels each side, and must not end with a number, which Obsidian and Quartz read as a width) into a before/after slider. `skill-map` turns each `> [!skills]` callout (one "Group: tool, tool" line per item; commas inside brackets don't split; **bold** = use regularly, _italic_ = familiar with) into rows of chips, counts each area (the heading above it) and adds an overview with every area's count above the first one; the Knowledge Base uses it. `translate-bar` shows a "Lire en français" bar (or the reader's language) above every page when the browser isn't set to English. Its button translates the page on the reader's own device with the browser's built-in translator (Chrome and Edge on computers; nothing is sent anywhere) and keeps translating the next pages until "Show original". Where that isn't available (Firefox, Safari, phones), the button says where the browser's own translator is: right-click → Translate on a computer, the browser menu on phones and in Firefox, "aA" in Safari. No page can open that translator itself, and the browser may offer it by itself; the bar hides that offer only while it can translate on the device. Machine translation makes mistakes; tool chips and code stay in English. × hides the bar for good on that browser. `security-txt` writes `/.well-known/security.txt` (see
-Security). The tour opens only from the ⓘ button.
+Security). `seo` helps search engines and AI tools: see "Search engines and AI tools". The tour opens only from the ⓘ button.
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,
 the `name` fields and the export in its `package.json` and `src/index.tsx`,

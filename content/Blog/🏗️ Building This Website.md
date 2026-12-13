@@ -3,6 +3,7 @@ title: 🏗️ Building This Website
 draft: false
 permalink: blog/building-this-website
 created: 2024-09-08
+description: "How I first built this site: why I chose Obsidian and a free, open-source site generator on GitHub, how I learned by taking existing sites apart, and the tools I used along the way."
 tags:
   - web-development
   - quartz

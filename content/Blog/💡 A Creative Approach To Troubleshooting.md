@@ -3,6 +3,7 @@ title: 💡 A Creative Approach To Troubleshooting
 draft: false
 permalink: blog/a-creative-approach-to-troubleshooting
 created: 2024-09-21
+description: "Nikon Transfer 2 would not let me choose a backup folder and support had no fix, so I used Process Monitor to find where the app stores its folders and set the path in the registry myself."
 tags:
   - troubleshooting
   - windows

@@ -460,6 +460,20 @@ plugins:
     layout:
       position: afterBody
       priority: 96
+  # For search engines and AI tools: /robots.txt, /llms.txt and /llms-full.txt,
+  # the RSS feed link and schema.org data (WebSite, BlogPosting, breadcrumbs)
+  - source: ./local-plugins/seo
+    enabled: true
+    options:
+      author: William Bornet-Sédiey
+      summary: "Personal site of William Bornet-Sédiey, an IT and cybersecurity apprentice in Île-de-France, France, looking for a cybersecurity apprenticeship. It holds a resume, certifications, a knowledge base of tools, and blog posts and lab write-ups on systems, networks, security and building this site. Written in English; resume also in French."
+      files:
+        - { title: "Resume (PDF, English)", href: /resume.pdf }
+        - { title: "CV (PDF, French)", href: /cv.pdf }
+      # codes from Google Search Console and Bing Webmaster Tools ("HTML tag"
+      # method: the content="…" value), e.g. google: abc123
+      verification: {}
+    order: 50
 layout:
   groups:
     toolbar:

@@ -245,6 +245,8 @@ var Profile = (userOpts) => {
       url,
       mainEntity: {
         "@type": "Person",
+        // the same person as the author in the seo plugin's data
+        "@id": `${url}#person`,
         name: opts.name,
         url,
         ...opts.jobTitle && { jobTitle: opts.jobTitle },

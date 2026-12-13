@@ -1,0 +1,32 @@
+{
+  "name": "seo",
+  "version": "1.0.0",
+  "description": "Helps search engines and AI tools find and understand the site: robots.txt, llms.txt, the RSS feed link and schema.org data on every page.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "seo",
+    "displayName": "SEO",
+    "category": "emitter",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "author": "",
+      "summary": "",
+      "files": [],
+      "verification": {}
+    }
+  }
+}

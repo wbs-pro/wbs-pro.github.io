@@ -2,7 +2,7 @@
 title: ❤️ What I Support
 description: "Organisations and people working for digital rights, privacy, the right to repair and free knowledge, whose work William Bornet-Sédiey supports and follows."
 created: 2026-12-13
-last-modified: 2026-12-13
+last-modified: 2026-12-14
 permalink: support
 draft: false
 show-date: false
@@ -27,15 +27,17 @@ Organisations and people working for digital rights, privacy, the right to repai
 > - ![[support-big-brother-watch.webp|Big Brother Watch logo]] [Big Brother Watch](https://bigbrotherwatch.org.uk)
 >   - A UK civil liberties group that campaigns against state and corporate surveillance, for privacy and free expression.
 
-## People I admire
+## People who inspire me
 
-> [!cards] People I admire
-> - [Naomi Brockwell](https://www.youtube.com/@NaomiBrockwellTV)
->   - Privacy advocate and journalist; her channel, NBTV, teaches practical privacy and digital self-defence.
+> [!cards] People who inspire me
 > - [Louis Rossmann](https://www.youtube.com/@rossmanngroup)
 >   - Repair technician and right-to-repair advocate, founder of the FULU Foundation, with a long-running channel on repair and consumer rights.
 > - [Lex Fridman](https://lexfridman.com)
 >   - AI researcher and host of the Lex Fridman Podcast: long conversations about science, technology and the people behind them.
+> - [Jean-Baptiste Kempf](https://jbkempf.com/)
+>   - President of VideoLAN and one of VLC's lead developers, co-creator of the dav1d AV1 decoder and founder of Kyber: open source software with no ads and no tracking.
+> - [Naomi Brockwell](https://www.youtube.com/@NaomiBrockwellTV)
+>   - Privacy advocate and journalist; her channel, NBTV, teaches practical privacy and digital self-defence.
 > - [Edward Snowden](https://edwardsnowden.substack.com)
 >   - Whistleblower whose 2013 disclosures revealed mass surveillance programmes; president of the Freedom of the Press Foundation.
 

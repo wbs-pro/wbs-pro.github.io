@@ -3,6 +3,7 @@ title: 🔝 Implementing a Scroll-to-Top Button in Quartz
 draft: false
 permalink: blog/implementing-a-scroll-to-top-button-in-quartz
 created: 2024-09-23
+description: "How I added a scroll-to-top button to this Quartz site with the Cursor editor and Claude 3.5 as a copilot: the component, its styling, the scroll logic and what I learned on the way."
 tags:
   - web-development
   - quartz

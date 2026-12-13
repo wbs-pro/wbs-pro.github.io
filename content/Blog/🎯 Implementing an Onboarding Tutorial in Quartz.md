@@ -3,6 +3,7 @@ title: 🎯 Implementing an Onboarding Tutorial in Quartz
 draft: false
 permalink: blog/implementing-an-onboarding-tutorial-in-quartz
 created: 2024-09-08
+description: "How I added an interactive guided tour to this Quartz site with Intro.js after feedback on its navigation: why I chose the library, how the steps are set up, and how the tour adapts to phones."
 tags:
   - web-development
   - quartz
