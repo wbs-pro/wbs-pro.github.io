@@ -1,0 +1,56 @@
+/* The translation bar above the page (shown by the script, see translate-bar.client.ts). */
+.translate-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-6);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius);
+  background: var(--highlight);
+  color: var(--darkgray);
+  font-size: 0.88rem;
+}
+
+.translate-bar[hidden] {
+  display: none;
+}
+
+.translate-bar button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.translate-bar .translate-bar-go {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--secondary);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.translate-bar .translate-bar-go:hover {
+  background: var(--secondary);
+  color: var(--light);
+}
+
+.translate-bar .translate-bar-note {
+  color: var(--gray);
+  font-size: 0.8rem;
+}
+
+.translate-bar .translate-bar-close {
+  margin-left: auto;
+  padding: 0 var(--space-1);
+  border: none;
+  background: none;
+  color: var(--gray);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.translate-bar .translate-bar-close:hover {
+  color: var(--secondary);
+}

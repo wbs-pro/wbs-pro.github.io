@@ -21,8 +21,10 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Incident response (SIRP): TheHive
 > - Intrusion detection & prevention: Snort, CrowdSec, *Suricata*, *Fail2Ban*
 > - Threat intelligence: **VirusTotal**, CVE, CVSS scoring
+> - Malware sandboxes: ANY.RUN
+> - Breach & exposure monitoring: Have I Been Pwned, Flare
 > - Digital forensics: Autopsy
-> - Encryption & keys: VeraCrypt, GPG, Kleopatra
+> - Encryption & keys: VeraCrypt, BitLocker, GPG, Kleopatra
 > - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
 > - Hardening audit: *Lynis*
 > - Endpoint protection: Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
@@ -50,6 +52,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Linux, Debian-based: Debian, Devuan, Ubuntu, Linux Mint, MX Linux, Parrot OS, Kali Linux, Kali Purple, REMnux, Tails, Zorin OS
 > - Linux, Arch-based: Arch Linux, EndeavourOS, BlackArch, SteamOS
 > - Linux, other: QubesOS, **NixOS**
+> - Linux desktops: KDE Plasma, GNOME
 > - BSD: FreeBSD, GhostBSD, NomadBSD, TrueNAS, TrueOS
 > - Windows: 95, 98, 2000, XP, 7, 8.1, 10, 11
 > - Apple: iOS
@@ -94,7 +97,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Scripting: Bash, Batch, **PowerShell**, Python, regular expressions
 > - Programming: Rust
 > - Version control: **Git**, GitHub, GitLab
-> - Package managers: winget, Scoop, Chocolatey, UniGetUI, npm, Cargo, Bun
+> - Package managers: winget, Scoop, Chocolatey, UniGetUI, Nix, pacman, npm, Cargo, Bun
 > - Workflow automation: n8n (self-hosted), Power Automate, MacroDroid, macros
 
 ## 💡 Concepts
@@ -105,8 +108,12 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Frameworks & standards: OWASP, *NIST CSF*, *ISO 27001*
 > - Cryptography: RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Keys & secrets: public and private keys, SSH keys, secrets management
+> - Authentication: MFA (2FA), one-time passwords (OTP), passkeys, single sign-on (SSO)
 > - Encoding & integrity: Base64, checksums
-> - Networking: OSI model, TCP/IP, IP addressing, reverse proxy, HTTP status codes (404, 451…), network troubleshooting
+> - Networking: OSI model, TCP/IP, IP addressing, reverse proxy, deep packet inspection (DPI), network troubleshooting
+> - Web: APIs, HTTP status codes (404, 451…)
+> - Email: POP3, IMAP, Exchange, email header analysis
+> - Tracking & bot detection: tracking pixels, mouse jitter
 > - Isolation: virtual machines, containers, microVMs
 > - AI & machine learning: large language models (LLMs), neural networks, quantization
 > - AI security: prompt injection, jailbreaking (adversarial prompting)
@@ -136,11 +143,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 
 > [!skills]
 > - Motherboards & firmware: CPU sockets (PGA, LGA), power delivery, PCIe Gen 3 and 4, BIOS/UEFI tuning, Secure Boot, Fast Boot, Resizable BAR
-> - Storage: SATA SSD, NVMe SSD, SATA HDD, SD, microSD, RAID, NAS
+> - Storage: SATA SSD, NVMe SSD, SATA HDD, SD, microSD, RAID, NAS, S.M.A.R.T. monitoring
 > - Legacy storage: 3.5″ and 5.25″ floppy disks, DAT tape drives
 > - Connectors: USB 2.0, USB 3.0, USB 3.1, USB Type-C, micro-USB, Lightning, Thunderbolt, VGA, HDMI, DisplayPort
-> - CPU tuning: overclocking, base and boost clocks
-> - GPU tuning: overclocking, underclocking, core and memory clocks, VRAM, voltage and power limits, fan curves
+> - CPU tuning: overclocking, underclocking, undervolting, base and boost clocks
+> - GPU tuning: overclocking, underclocking, undervolting, core and memory clocks, VRAM, voltage and power limits, fan curves
 > - Memory: DDR3, DDR4, DDR5, XMP, overclocking, timings and latency
 > - Cooling & power: air cooling, water cooling, PSU sizing and specifications
 > - Tuning & monitoring tools: AMD Ryzen Master, MSI Afterburner, RivaTuner Statistics Server, HWiNFO, AIDA64, CPU-Z, GPU-Z
@@ -151,7 +158,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Notes & documentation: **[[Obsidian]]**, Logseq, Joplin, Foam, Notion, Capacities, BookStack
 > - Code editors: **VS Code**, VSCodium, Cursor, Windsurf, Zed, Antigravity
-> - Web development: HTML, CSS, JavaScript, XML, Astro
+> - Web development: HTML, CSS, JavaScript, TypeScript, Markdown, XML, Astro
 > - Business software (ERP): Odoo
 > - E-signature: Yousign (formerly YouTrust)
 > - Messaging: Slack, Microsoft Teams, Signal, Matrix

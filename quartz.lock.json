@@ -90,6 +90,12 @@
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\skill-map",
       "commit": "local",
       "installedAt": "2026-12-12T22:31:16.792Z"
+    },
+    "translate-bar": {
+      "source": "./local-plugins/translate-bar",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\translate-bar",
+      "commit": "local",
+      "installedAt": "2026-12-13T04:59:07.962Z"
     }
   }
 }

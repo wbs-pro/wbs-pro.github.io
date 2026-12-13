@@ -390,6 +390,14 @@ plugins:
     layout:
       position: afterBody
       priority: 94
+  # "Read in French" bar for non-English browsers: on-device translation, Google as fallback
+  - source: ./local-plugins/translate-bar
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: beforeBody
+      priority: 1
 layout:
   groups:
     toolbar:

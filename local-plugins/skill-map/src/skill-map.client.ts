@@ -101,6 +101,8 @@ function buildSkillRows(callout: HTMLElement): { count: number; levels: Set<Leve
     const dd = document.createElement("dd")
     const ul = document.createElement("ul")
     ul.className = "skill-chips"
+    // tool names stay as they are in any translation (browser, Google, translate-bar)
+    ul.translate = false
     for (const chip of row.chips) {
       const li = document.createElement("li")
       li.className = "skill-chip" + (chip.level ? ` is-${chip.level}` : "")
