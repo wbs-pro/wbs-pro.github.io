@@ -49,6 +49,7 @@ const ICONS = {
   "📍": "geo-alt",
   "💬": "translate", // languages (home page)
   "💼": "briefcase", // work wanted (home page)
+  "🎓": "mortarboard", // studies (home page)
   // blog posts
   "🏗": "cone-striped",
   "💡": "lightbulb",

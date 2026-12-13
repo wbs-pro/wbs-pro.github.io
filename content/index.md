@@ -9,12 +9,13 @@ publish: true
 
 **IT & Cybersecurity** · Security operations · Systems & networks · AI-assisted engineering
 
-I'm a DevOps system administrator apprentice at KN Consulting, where I run the IT support of an acquired company on my own, and I'm building towards a career in cybersecurity. This site documents what I learn and build: how I approach problems, the tools I use, and write-ups of my labs and projects.
+I'm a DevOps system administrator apprentice at KN Consulting, where I run the IT support of an acquired company on my own, and I'm looking for a **cybersecurity apprenticeship** for my next step: ISCOD's Master's in Cybersecurity Management. This site documents what I learn and build: how I approach problems, the tools I use, and write-ups of my labs and projects.
 
 > [!facts] At a glance
 > - 📍 France
 > - 💬 French (native) · English (fluent)
-> - 💼 **DevOps System Administrator Apprentice** at KN Consulting (work-study with ISCOD)
+> - 💼 **Looking for a cybersecurity apprenticeship** (SOC, or systems and networks with a security focus): Master's at ISCOD, 24 months, fully online, flexible start
+> - 🎓 Now: DevOps System Administrator apprentice at KN Consulting (ISCOD Bachelor)
 
 > [!actions] Links
 > [📄 Resume](./resume) [📧 Contact](./contact) [LinkedIn](https://www.linkedin.com/in/williambornetsediey) [GitHub](https://github.com/wbs-pro)
