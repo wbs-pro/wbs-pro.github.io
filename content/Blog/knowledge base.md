@@ -22,7 +22,8 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Intrusion detection & prevention: Snort, CrowdSec, *Suricata*, *Fail2Ban*
 > - Threat intelligence: **VirusTotal**, CVE, CVSS scoring
 > - Digital forensics: Autopsy
-> - Encryption: VeraCrypt
+> - Encryption & keys: VeraCrypt, GPG, Kleopatra, SSH keys, public and private keys, secrets management
+> - Cryptography: RSA, SHA-256, SHA-512, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
 > - Hardening audit: *Lynis*
 > - Endpoint protection: Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
@@ -32,7 +33,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Reverse engineering: x64dbg, ImHex, HxD, Cheat Engine, *Ghidra*, *REA (Reverse Engineer Anything)*
 > - Privacy: file metadata cleanup, *Paperweight*
 > - Concepts: Cyber Kill Chain, log analysis, EDR, network detection, OSINT, cryptography, access control, patch management, security ticketing
-> - Frameworks: *NIST CSF*, *ISO 27001*
+> - Frameworks: OWASP, *NIST CSF*, *ISO 27001*
 > - AI safety evaluation: HarmBench
 
 ## 🌐 Networking
@@ -42,9 +43,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Traffic control: NetLimiter
 > - Firewalls & routers: pfSense, OpenWrt
 > - VPN & mesh networks: OpenVPN, WireGuard, **Tailscale**, headscale
-> - DNS & edge: **Cloudflare**, Cloudflare Tunnel, Quad9, *Pi-hole*
+> - DNS & edge: **Cloudflare**, Cloudflare Tunnel, Technitium DNS Server, Quad9, *Pi-hole*
 > - Bluetooth & radio: nRF Connect, Bluetooth LE Spam, Meshtastic
-> - Concepts: OSI model, TCP/IP, IP addressing, network troubleshooting
+> - Concepts: OSI model, TCP/IP, IP addressing, reverse proxy, network troubleshooting
 > - Hardware: switches, RJ45 cabling, Wi-Fi 6, Wi-Fi 7
 
 ## 💿 Operating systems
@@ -60,7 +61,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Windows administration: Active Directory, Group Policy, Windows services, command line, registry edits
 > - Windows tools: Sysinternals Suite (Process Monitor), NirSoft utilities (NirLauncher), Windows Sandbox, Everything, DevToys, WinDirStat, TreeSize, CompactGUI, Beyond Compare 5, Bulk Crap Uninstaller, Display Driver Uninstaller (DDU)
 > - Windows tuning: **PowerToys**, O&O ShutUp10++, ViVeTool, Windhawk, Rectify11, Rebound11, MicaForEveryone, Wintoys, Windows To Go, Windows Subsystem for Android
-> - Android, root & mods: bootloader unlocking, **Magisk (Alpha, Canary, Kitsune)**, Zygisk, Sui, **LSPosed**, Vector, HMA-OSS, EX Kernel Manager, Advanced Charging Controller
+> - Android, root & mods: ADB, bootloader unlocking, **Magisk (Alpha, Canary, Kitsune)**, Zygisk, Sui, **LSPosed**, Vector, HMA-OSS, EX Kernel Manager, Advanced Charging Controller
 > - Android, integrity & attestation: Play Integrity, TEE, keyboxes, VBMeta, Duck Detector, Native Detector
 > - Android, apps & backup: microG, F-Droid, Neo Store, Termux, Neo Backup, Titanium Backup
 > - Android, custom ROMs: LineageOS, Kali NetHunter, **CalyxOS**, CopperheadOS, GrapheneOS
@@ -81,12 +82,14 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 📈 Monitoring & self-hosting
 
 > [!skills]
-> - Metrics & dashboards: Grafana, Prometheus
+> - Metrics & dashboards: Grafana, Prometheus, Zabbix
+> - IT service management: GLPI
 > - Uptime monitoring: Uptime Kuma, OneUptime
 > - Logs & observability: OpenObserve
 > - Databases: PostgreSQL
 > - Private search: SearXNG
 > - E-signature, self-hosted and modified: Documenso, DocuSeal
+> - PDF tools: Stirling PDF
 
 ## ⌨️ Scripting & automation
 
@@ -95,6 +98,13 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Version control: **Git**, GitHub, GitLab
 > - Package managers: winget, Scoop, Chocolatey, UniGetUI, npm, Cargo, Bun
 > - Workflow automation: n8n (self-hosted), Power Automate, MacroDroid, macros
+
+## 📋 Project management
+
+> [!skills]
+> - Methods: Agile, Scrum, V-model, Waterfall
+> - Practices: sprints, user stories, stand-ups, post-mortems
+> - Prioritisation & tracking: MoSCoW, value/effort matrix, KPIs
 
 ## 🗃️ Backup, recovery & diagnostics
 

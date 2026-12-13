@@ -74,6 +74,7 @@ const ICONS = {
   "📊": "bar-chart",
   "☁": "cloud", // cloud and Microsoft 365
   "📈": "graph-up", // monitoring and self-hosting
+  "📋": "clipboard-check", // project management
   // the help tour and post details
   "🧭": "compass", // tour welcome
   "🔍": "search",
