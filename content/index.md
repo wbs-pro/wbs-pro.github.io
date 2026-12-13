@@ -1,7 +1,7 @@
 ---
 title: Field Notes
 date: 2024-08-31
-last-modified: 2026-12-12
+last-modified: 2026-12-13
 description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering. Notes, lab write-ups and resume."
 publish: true
 ---
@@ -9,12 +9,12 @@ publish: true
 
 **IT & Cybersecurity** · Security operations · Systems & networks · AI-assisted engineering
 
-I'm a self-taught IT enthusiast working towards a career in cybersecurity. This site documents what I learn and build: how I approach problems, the tools I use, and write-ups of my labs and projects.
+I'm a DevOps system administrator apprentice at KN Consulting, where I run the IT support of an acquired company on my own, and I'm building towards a career in cybersecurity. This site documents what I learn and build: how I approach problems, the tools I use, and write-ups of my labs and projects.
 
 > [!facts] At a glance
 > - 📍 France
 > - 💬 French (native) · English (fluent)
-> - 💼 **Open to entry-level IT and cybersecurity roles** (SOC analyst, IT support / systems)
+> - 💼 **DevOps System Administrator Apprentice** at KN Consulting (work-study with ISCOD)
 
 > [!actions] Links
 > [📄 Resume](./resume) [📧 Contact](./contact) [LinkedIn](https://www.linkedin.com/in/williambornetsediey) [GitHub](https://github.com/wbs-pro)
