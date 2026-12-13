@@ -1,0 +1,115 @@
+/* The navigation bar above every page (see index.tsx). Sizes, corners and
+   focus rings follow the design rules at the top of quartz/styles/custom.scss. */
+.site-nav {
+  flex: 1;
+  min-width: 0;
+  /* the layout below follows the bar's own width, not the window's */
+  container-type: inline-size;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1, 4px);
+  margin: 0;
+  padding: var(--space-1, 4px);
+  list-style: none;
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius, 10px);
+  background: var(--light);
+}
+
+.site-nav li {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.site-nav a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  height: calc(var(--control-size, 2.25rem) - 2px);
+  padding: 0 var(--space-3, 12px);
+  border-radius: var(--radius-small, 6px);
+  background: none;
+  color: var(--darkgray);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav a:hover {
+  background: var(--highlight);
+  color: var(--secondary);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--highlight);
+  color: var(--secondary);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--secondary) 45%, transparent);
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.site-nav-icon {
+  font-weight: 400;
+}
+
+.site-nav-short {
+  display: none;
+}
+
+/* A narrower bar: the short labels (the full one stays for screen readers) */
+@container (max-width: 860px) {
+  .site-nav a:has(.site-nav-short) .site-nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-nav-short {
+    display: inline;
+  }
+}
+
+/* Narrower still: one row of buttons, icon above the label; on phones two
+   rows of three, so every link stays in sight */
+@container (max-width: 780px) {
+  .site-nav ul {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .site-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    height: auto;
+    min-height: 3.25rem;
+    padding: var(--space-1, 4px);
+    font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .site-nav-icon {
+    font-size: 1.1rem;
+  }
+}
+
+@container (max-width: 600px) {
+  .site-nav ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

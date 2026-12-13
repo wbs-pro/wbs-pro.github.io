@@ -40,6 +40,7 @@ const EMOJI_WEIGHT = "100 900"
 // emoji -> Bootstrap Icons name (outline). Emojis not listed use Noto Emoji.
 const ICONS = {
   // pages and navigation
+  "🏠": "house", // Home (navigation bar)
   "📄": "file-earmark-person", // Resume
   "📜": "award", // Certifications & Training
   "📧": "envelope", // Contact

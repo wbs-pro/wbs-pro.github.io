@@ -156,7 +156,12 @@ shows each option's description on hover.
 - Turn a feature off: set its plugin's `enabled: false`.
 - Move a sidebar item: change its plugin's `layout.position` (`left`, `right`,
   `beforeBody`, `afterBody`, `footer`) and `priority` (lower comes first).
-- Explorer order and hidden pages: `quartz.ts`. `pinned` lists the pages
+- Navigation bar (top of every page): `quartz.config.yaml` → `site-nav` →
+  `links` (label, icon, the page's address without the leading `/`, and an
+  optional shorter label for narrow screens). It replaced the explorer
+  (`@quartz-community/explorer`, now `enabled: false`); to bring the explorer
+  back, set it and `explorer-helpers` to `enabled: true`.
+- Explorer order and hidden pages (when the explorer is on): `quartz.ts`. `pinned` lists the pages
   shown first, in order (Resume, Certifications, Contact); then come other
   pages, then folders, each group newest first. `hidden` lists pages left
   out of the explorer. Both use file names in lowercase without emoji. To
@@ -205,10 +210,11 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   spacing scale, control size, corners, highlight rings, which font for
   what), then shapes and details in sections: layout, the faint grid
   behind the page, headings, links, code and tables, tags, sidebar labels,
-  search box with its "Ctrl K" hint, square icon buttons, the explorer (a
+  search box with its "Ctrl K" hint, square icon buttons, the explorer when it is on (a
   folder's row opens its page; its arrow, a button of its own, opens or closes
   it; names line up in one column), the table of contents (sections not
-  reached yet are dimmed and the one being read is marked on its left rail),
+  reached yet are dimmed and the one being read is marked on its left rail;
+  `toc-follow` scrolls a long TOC so that section stays in sight),
   footer, callouts (including `wip`), logos and scrollbars (thin, in the
   theme's grays).
 - Also in `quartz.config.yaml`: "No backlinks found" (`backlinks` →
@@ -247,12 +253,14 @@ and remove `typography`, `colors` and that option from the config.
   LinkedIn and GitHub as `sameAs`), which search engines read. Keep it in
   step with LinkedIn when your headline changes.
 - The home page is `index.md`. Its `description:` is the text search engines
-  and link previews show. Its own "Hi, I'm William" heading replaces the page
+  and link previews show. Its own heading (your name) replaces the page
   title and dates (hidden on that page in `custom.scss`), and is followed by
   a small pulsing green light (`--status-ok` in `custom.scss`). A
-  `> [!facts]` callout shows short facts one per line (location, languages,
-  work wanted), and a `> [!actions]` callout shows links as buttons, the
-  first one filled.
+  `> [!facts]` callout shows short facts as tiles, two per row (the one in
+  bold, the work wanted, spans the row in the link colour), a `> [!actions]`
+  callout shows links as buttons, the first one filled, and a `> [!cards]`
+  callout under "Start here" shows each link as a card (the link, then its
+  description as a sub-item).
 - Lab and project write-ups go in a `Projects` folder in the vault, written
   from `Blog/Templates/Template - Lab write-up`. When the first one is
   ready, add `publish: true` to it and to `Projects/index.md`, and remove the
@@ -324,7 +332,7 @@ The tour (intro.js) steps and wording are in `buildSteps` in
 `local-plugins/onboarding-tour/src/tour.client.ts`; its look is in `tour.css`
 next to it. The "Last updated" line under the date (`last-updated`) shows
 when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
-`modified`). `explorer-helpers` makes a folder opened by clicking its name
+`modified`). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two rows of three on phones. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
 stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
 Its strips move on their own (`PIXELS_PER_SECOND` in `gallery.client.ts`)

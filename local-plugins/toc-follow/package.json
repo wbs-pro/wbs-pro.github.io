@@ -1,0 +1,38 @@
+{
+  "name": "toc-follow",
+  "version": "1.0.0",
+  "description": "Keeps the table of contents scrolled to the section being read.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "toc-follow",
+    "displayName": "TOC follow",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "TocFollow": {
+        "displayName": "TOC follow",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 95
+      }
+    }
+  }
+}

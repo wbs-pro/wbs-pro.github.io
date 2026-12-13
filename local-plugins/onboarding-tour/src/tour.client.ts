@@ -19,10 +19,6 @@ function isInStickyBar(element: Element): boolean {
 // The steps and their wording are the v4 site's. A step whose element is
 // missing or hidden (e.g. the graph on small screens) is left out.
 function buildSteps(mobile: boolean): Step[] {
-  // On phones the explorer is behind the menu button in the header.
-  const menuButton = document.querySelector(".explorer .mobile-explorer")
-  const narrow = isShown(menuButton)
-  const explorer = narrow ? menuButton : document.querySelector(".explorer .desktop-explorer")
   const steps: (Step | null)[] = [
     {
       title: "🧭 Welcome",
@@ -36,12 +32,11 @@ function buildSteps(mobile: boolean): Step[] {
       position: "bottom",
     },
     {
-      element: explorer as HTMLElement,
-      title: "📂 Explorer",
-      intro: mobile
-        ? "Tap this menu button to browse through all pages and folders"
-        : "Browse through all pages and folders here",
-      position: narrow ? "right" : "bottom",
+      element: document.querySelector(".site-nav") as HTMLElement,
+      title: "📂 Menu",
+      intro:
+        "The main pages: resume, certifications and training, knowledge base, blog and contact",
+      position: "bottom",
     },
     {
       element: document.querySelector(".graph") as HTMLElement,

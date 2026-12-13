@@ -1,0 +1,40 @@
+{
+  "name": "site-nav",
+  "version": "1.0.0",
+  "description": "A navigation bar above every page with the site's main pages; the current one is highlighted.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "site-nav",
+    "displayName": "Site navigation",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "links": []
+    },
+    "components": {
+      "SiteNav": {
+        "displayName": "Site navigation",
+        "defaultPosition": "header",
+        "defaultPriority": 10
+      }
+    }
+  }
+}

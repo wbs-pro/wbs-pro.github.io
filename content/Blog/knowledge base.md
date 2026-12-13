@@ -51,13 +51,13 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 💿 Operating systems
 
 > [!skills]
-> - Linux, Debian-based: Debian, Devuan, Ubuntu, Lubuntu, Linux Mint, MX Linux, Knoppix, Parrot OS, Kali Linux, Kali Purple, REMnux, Tails, Zorin OS, *Pop!_OS*
+> - Linux, Debian-based: Debian, Devuan, Ubuntu, Lubuntu, Linux Mint, *MX Linux*, Knoppix, Parrot OS, Kali Linux, Kali Purple, REMnux, Tails, *Zorin OS*, *Pop!_OS*
 > - Linux, Arch-based: Arch Linux, EndeavourOS, BlackArch, SteamOS, *Manjaro*
 > - Linux, Red Hat-based: *Fedora*, *CentOS*, *Rocky Linux*
 > - Linux, other: QubesOS, **NixOS**, *openSUSE*, *Gentoo*, *Slackware*, *Void Linux*
 > - Linux desktops: KDE Plasma, GNOME, **Hyprland**, *i3*, Xfce, LXQt, *LXDE*, MATE, Cinnamon, *Budgie*, *Sway*
 > - Display servers: Wayland, X11
-> - Init systems: *OpenRC*, *runit*
+> - Init systems: systemd, *OpenRC*, *runit*
 > - Boot managers: rEFInd, RefindPlus
 > - BSD: FreeBSD, GhostBSD, NomadBSD, TrueNAS, TrueOS
 > - Windows: 95, 98, 2000, XP, 7, 8.1, 10, 11
@@ -149,7 +149,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🖥️ Remote access & support
 
 > [!skills]
-> - Remote desktop: **RustDesk**, TeamViewer, VNC, Microsoft Remote Desktop
+> - Remote desktop: **RustDesk**, TeamViewer, AnyDesk, VNC, Microsoft Remote Desktop
 > - File transfer: WinSCP, LocalSend
 
 ## ⚙️ Hardware
@@ -186,6 +186,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Speech & text recognition: Whisper, OCR
 > - GPU computing: CUDA
 > - Coding agents & orchestration: Claude Code, Codex, GitHub Copilot, Herdr
+> - AI assistants: Microsoft Copilot (Windows)
 > - AI search: Perplexity
 > - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack, AI upscaling (Upscayl)
 > - Browser agents: browser-use

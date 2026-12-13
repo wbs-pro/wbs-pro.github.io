@@ -1,4 +1,4 @@
-// client-script:C:\Users\$ROOT\Documents\GitHub\quartz\local-plugins\resume\src\resume.client.ts
+// client-script:c:\Users\$ROOT\Documents\GitHub\quartz\local-plugins\resume\src\resume.client.ts
 var resume_client_default = '"use strict";(()=>{async function c(){let e=document.querySelector(".resume-file"),n=e?.dataset.pdf;if(!e||!n)return;let t=!1;try{let s=await fetch(n,{method:"HEAD",cache:"no-store"});t=s.ok&&(s.headers.get("content-type")??"").includes("pdf")}catch{t=!1}e.classList.toggle("resume-missing",!t)}document.addEventListener("nav",()=>{c()});})();\n';
 
 // resume/src/index.tsx

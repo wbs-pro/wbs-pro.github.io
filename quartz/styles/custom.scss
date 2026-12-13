@@ -540,7 +540,7 @@ footer > hr {
 }
 
 // --- Home page ------------------------------------------------------------------
-// The note's own "Hi, I'm William" heading replaces the page title and dates.
+// The note's own heading (the name) replaces the page title and dates.
 body[data-slug="index"] {
   & .article-title,
   & .content-meta,
@@ -598,7 +598,9 @@ body[data-slug="index"] {
   }
 }
 
-// "> [!facts]" callout: short facts, one per line with its icon, no box
+// "> [!facts]" callout: short facts as small tiles, two per row (one on
+// phones); a fact with bold text (what I'm looking for) spans the row, marked
+// in the link colour
 .callout[data-callout="facts"] {
   border: 0;
   background: none;
@@ -610,7 +612,12 @@ body[data-slug="index"] {
 
   & ul {
     display: grid;
-    gap: var(--space-1);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
     margin: 0;
     padding: 0;
     list-style: none;
@@ -618,7 +625,121 @@ body[data-slug="index"] {
 
   & li {
     margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--lightgray);
+    border-radius: var(--radius-small);
+    background: var(--light);
+  }
+
+  & li:has(strong) {
+    grid-column: 1 / -1;
+    border-color: color-mix(in srgb, var(--secondary) 45%, var(--lightgray));
+    border-left: 3px solid var(--secondary);
+    background: var(--highlight);
+  }
+}
+
+// "> [!cards]" callout: each list item is a card, the whole card one link.
+// In the note: "- [Title](link)" with the description as a sub-item.
+.callout[data-callout="cards"] {
+  border: 0;
+  background: none;
+  padding: 0;
+  overflow: visible;
+
+  & > .callout-title {
+    display: none;
+  }
+
+  & > .callout-content {
+    overflow: visible;
+  }
+
+  & > .callout-content > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--space-3);
+    margin: 0;
     padding: 0;
+    list-style: none;
+  }
+
+  & > .callout-content > ul > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--lightgray);
+    border-radius: var(--radius);
+    background: var(--light);
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+
+    & > .list-bullet {
+      display: none;
+    }
+
+    // the title link covers the whole card
+    & > a {
+      align-self: flex-start;
+      padding: 0;
+      background: none;
+      color: var(--dark);
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    // the description
+    & > ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--darkgray);
+      font-size: 0.92rem;
+
+      & li {
+        margin: 0;
+      }
+
+      & .list-bullet {
+        display: none;
+      }
+    }
+
+    &:hover {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+
+      & > a {
+        color: var(--secondary);
+      }
+    }
+
+    &:has(> a:focus-visible) {
+      outline: 2px solid var(--secondary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .callout[data-callout="cards"] > .callout-content > ul > li:hover {
+    transform: none;
   }
 }
 

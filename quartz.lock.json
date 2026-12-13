@@ -85,11 +85,23 @@
       "commit": "local",
       "installedAt": "2026-12-12T20:33:06.709Z"
     },
+    "site-nav": {
+      "source": "./local-plugins/site-nav",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\site-nav",
+      "commit": "local",
+      "installedAt": "2026-12-13T13:44:23.809Z"
+    },
     "skill-map": {
       "source": "./local-plugins/skill-map",
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\skill-map",
       "commit": "local",
       "installedAt": "2026-12-12T22:31:16.792Z"
+    },
+    "toc-follow": {
+      "source": "./local-plugins/toc-follow",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\toc-follow",
+      "commit": "local",
+      "installedAt": "2026-12-13T13:44:26.967Z"
     },
     "translate-bar": {
       "source": "./local-plugins/translate-bar",

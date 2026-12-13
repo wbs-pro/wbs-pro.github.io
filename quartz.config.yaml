@@ -141,7 +141,7 @@ plugins:
     enabled: true
   # Pages hidden from the explorer are listed in quartz.ts (filterFn).
   - source: "@quartz-community/explorer"
-    enabled: true
+    enabled: false
     options:
       folderClickBehavior: link
       useSavedState: true
@@ -311,7 +311,7 @@ plugins:
       position: beforeBody
       priority: 21
   - source: ./local-plugins/explorer-helpers
-    enabled: true
+    enabled: false
     options: {}
     order: 50
     layout:
@@ -400,6 +400,35 @@ plugins:
     layout:
       position: beforeBody
       priority: 1
+  # Navigation bar above every page (replaces the explorer); slug = the page's
+  # address without the leading "/", short = label on phones
+  - source: ./local-plugins/site-nav
+    enabled: true
+    options:
+      links:
+        - { label: Home, icon: "🏠", slug: index }
+        - { label: Resume, icon: "📄", slug: resume }
+        - {
+            label: Certifications & Training,
+            short: Certifications,
+            icon: "📜",
+            slug: certifications,
+          }
+        - { label: Knowledge Base, icon: "🧰", slug: blog/knowledge-base }
+        - { label: Blog, icon: "📝", slug: blog/index }
+        - { label: Contact, icon: "📧", slug: contact }
+    order: 50
+    layout:
+      position: header
+      priority: 10
+  # Keeps the table of contents scrolled to the section being read
+  - source: ./local-plugins/toc-follow
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: afterBody
+      priority: 95
 layout:
   groups:
     toolbar:
