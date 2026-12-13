@@ -335,7 +335,9 @@ plugins:
       pages:
         - resume
       pdf: /resume.pdf
-      profileUrl: https://rxresu.me/william.bs.pro/soc-analyst-public
+      # Temporary (2026-12-13): no "Online version" button while rxresu.me still
+      # has the old resume; it was https://rxresu.me/william.bs.pro/soc-analyst-public
+      profileUrl: ""
     order: 50
     layout:
       position: afterBody

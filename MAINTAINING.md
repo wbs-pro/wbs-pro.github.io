@@ -288,6 +288,13 @@ for Monday's rebuild. The PDF's address is `RESUME_PDF_URL` in
 `.github/workflows/deploy-site.yaml`; the "Online version" link is
 `profileUrl` in the `resume` plugin's options.
 
+**Temporary (since 2026-12-13):** the new resume isn't on rxresu.me yet, so
+the site serves `resume/resume.pdf` from the repository instead (the
+workflow uses that file when it exists), and the "Online version" button is
+off (`profileUrl: ""`). To update it, replace `resume/resume.pdf` with the
+new export. Once the new resume is on rxresu.me, delete the `resume/` folder
+and set `profileUrl` back.
+
 What each built-in plugin does and its options: `docs/plugins/`, or run
 `npx quartz plugin list` and `npx quartz plugin config <name>`.
 

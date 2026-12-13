@@ -146,7 +146,7 @@ function googleUrl(lang: string): string {
 
 // What is never translated, and what each translated block may contain.
 const SKIP =
-  "[translate=no], .notranslate, code, pre, kbd, samp, script, style, svg, math, .katex, textarea, input, select, a.tag-link"
+  ":not(html)[translate=no], .notranslate, code, pre, kbd, samp, script, style, svg, math, .katex, textarea, input, select, a.tag-link"
 const LETTER = /\p{L}/u
 
 const isInline = (el: Element) => {
@@ -313,6 +313,16 @@ document.addEventListener("nav", () => {
   const lang = readerLanguage()
   if (!bar || !lang || location.hostname.endsWith(".translate.goog")) return
   const s = stringsFor(lang.target)
+
+  // While the bar can translate on the device, the browser's own "Translate
+  // this page?" offer would only compete with it: translate="no" on the page
+  // turns that off. It comes back if the reader closes the bar or the browser
+  // can't translate on the device (Google's copy then needs it).
+  const browserOffer = (on: boolean) =>
+    on
+      ? document.documentElement.removeAttribute("translate")
+      : document.documentElement.setAttribute("translate", "no")
+  browserOffer(api() === undefined || localStorage.getItem(CLOSED) !== null)
   const current = ++run
 
   const make = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text: string) => {
@@ -391,6 +401,7 @@ document.addEventListener("nav", () => {
     close.addEventListener("click", () => {
       localStorage.setItem(CLOSED, "1")
       bar.hidden = true
+      browserOffer(true)
     })
     bar.replaceChildren(
       make("span", "translate-bar-notice", s.notice),
@@ -414,6 +425,7 @@ document.addEventListener("nav", () => {
       // no on-device translation
     }
     if (current !== run) return
+    if (!onDevice) browserOffer(true)
     if (onDevice && localStorage.getItem(AUTO) === lang.target) translatePage(false)
     else offer(onDevice)
   }

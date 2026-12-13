@@ -23,6 +23,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Threat intelligence: **VirusTotal**, CVE, CVSS scoring
 > - Malware sandboxes: ANY.RUN
 > - Breach & exposure monitoring: Have I Been Pwned, Flare
+> - Deception: Canary tokens
 > - Digital forensics: Autopsy
 > - Encryption & keys: VeraCrypt, BitLocker, GPG, Kleopatra
 > - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
@@ -103,14 +104,17 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 💡 Concepts
 
 > [!skills]
-> - Security: Cyber Kill Chain, log analysis, EDR, network detection, OSINT, access control, patch management, file metadata cleanup, security ticketing
+> - Security: log analysis, EDR, network detection, OSINT, access control, patch management, file metadata cleanup, security ticketing
+> - Defence: vulnerability assessment, threat detection, incident response, firewalls, intrusion detection and prevention (IDS/IPS), antivirus, backup and recovery strategies
+> - Threat models: Cyber Kill Chain, Unified Kill Chain, MITRE ATT&CK
 > - Attacks: SQL injection, DDoS, rainbow tables
-> - Frameworks & standards: OWASP, *NIST CSF*, *ISO 27001*
+> - Frameworks & standards: OWASP, *NIST CSF*, *ISO 27001*, *ITIL*, *SANS*
 > - Cryptography: RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Keys & secrets: public and private keys, SSH keys, secrets management
 > - Authentication: MFA (2FA), one-time passwords (OTP), passkeys, single sign-on (SSO)
-> - Encoding & integrity: Base64, checksums
-> - Networking: OSI model, TCP/IP, IP addressing, reverse proxy, deep packet inspection (DPI), network troubleshooting
+> - Encoding & integrity: Base64, checksums, QR codes
+> - Systems: file systems, command-line interfaces
+> - Networking: OSI model, TCP/IP, IP addressing, network devices, reverse proxy, deep packet inspection (DPI), network troubleshooting
 > - Web: APIs, HTTP status codes (404, 451…)
 > - Email: POP3, IMAP, Exchange, email header analysis
 > - Tracking & bot detection: tracking pixels, mouse jitter

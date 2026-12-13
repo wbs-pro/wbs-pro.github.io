@@ -55,11 +55,16 @@ jobs:
       # The resume is edited on Reactive Resume (rxresu.me). Its public PDF is
       # copied into the site at each build and served as /resume.pdf. If
       # rxresu.me can't be reached the site is still published, without it.
+      # Temporary (2026-12-13): while the new resume isn't on rxresu.me yet,
+      # resume/resume.pdf in the repository is used instead when it exists.
       - name: Add the resume PDF
         env:
           RESUME_PDF_URL: https://rxresu.me/api/resumes/william.bs.pro/soc-analyst-public/pdf
         run: |
-          if curl -fsSL --retry 3 --max-time 60 -o public/resume.pdf "$RESUME_PDF_URL" &&
+          if [ -f resume/resume.pdf ]; then
+            cp resume/resume.pdf public/resume.pdf
+            echo "resume.pdf from the repository: $(stat -c %s public/resume.pdf) bytes"
+          elif curl -fsSL --retry 3 --max-time 60 -o public/resume.pdf "$RESUME_PDF_URL" &&
             head -c 5 public/resume.pdf | grep -q '%PDF-'; then
             echo "resume.pdf: $(stat -c %s public/resume.pdf) bytes"
           else
