@@ -2,8 +2,8 @@
 title: 🧰 Knowledge Base
 draft: false
 created: 2024-09-23
-last-modified: 2026-12-12
-description: "The tools, systems and topics I have worked with in IT and cybersecurity, grouped by area: security operations, networking, systems, virtualization, scripting and more."
+last-modified: 2026-12-13
+description: "The tools, systems and topics I have worked with in IT and cybersecurity, grouped by area: security operations, networking, systems, virtualization, cloud, monitoring, scripting and more."
 tags:
   - HardSkills
   - Keywords
@@ -17,10 +17,15 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Security monitoring (SIEM): Wazuh, Splunk
 > - Incident response (SIRP): TheHive
-> - Intrusion detection & prevention: Snort
+> - Intrusion detection & prevention: Snort, CrowdSec, *Suricata*, *Fail2Ban*
+> - Threat intelligence: **VirusTotal**
 > - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
+> - Hardening audit: *Lynis*
 > - Endpoint protection: Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus
-> - Offensive testing: *Metasploit*, *Burp Suite*
+> - Offensive testing: *Metasploit*, *Burp Suite*, *ARTEX*
+> - Practice targets: **OWASP Juice Shop**, *Metasploitable*
+> - Reverse engineering: *Ghidra*, *REA (Reverse Engineer Anything)*
+> - Privacy: *Paperweight*
 > - Concepts: Cyber Kill Chain, log analysis, EDR, network detection, OSINT, cryptography, access control, patch management, security ticketing
 > - Frameworks: *NIST CSF*, *ISO 27001*
 > - AI safety evaluation: HarmBench
@@ -30,7 +35,8 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Analysis & simulation: Wireshark, Nmap, GNS3
 > - Firewalls & routers: pfSense, OpenWrt
-> - VPN: OpenVPN, WireGuard
+> - VPN & mesh networks: OpenVPN, WireGuard, **Tailscale**, headscale
+> - DNS & edge: **Cloudflare**, *Pi-hole*
 > - Concepts: OSI model, TCP/IP, IP addressing, network troubleshooting
 > - Hardware: switches, RJ45 cabling, Wi-Fi 6, Wi-Fi 7
 
@@ -39,39 +45,55 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Linux, Debian-based: Debian, Devuan, Ubuntu, Linux Mint, MX Linux, Parrot OS, Kali Linux, Kali Purple, REMnux, Tails, Zorin OS
 > - Linux, Arch-based: Arch Linux, EndeavourOS, BlackArch, SteamOS
-> - Linux, other: QubesOS, NixOS
+> - Linux, other: QubesOS, **NixOS**
 > - BSD: FreeBSD, GhostBSD, NomadBSD, TrueNAS, TrueOS
 > - Windows: 95, 98, 2000, XP, 7, 8.1, 10, 11
 > - Windows administration: Active Directory, Group Policy, Windows services, command line, registry edits
-> - Windows tuning: PowerToys, Windhawk, Rectify11, Rebound11, MicaForEveryone, Windows To Go, Windows Subsystem for Android
-> - Android, root & mods: Magisk (Alpha, Canary, Kitsune), Sui, LSPosed, EX Kernel Manager, Advanced Charging Controller
+> - Windows tuning: **PowerToys**, Windhawk, Rectify11, Rebound11, MicaForEveryone, Windows To Go, Windows Subsystem for Android
+> - Android, root & mods: **Magisk (Alpha, Canary, Kitsune)**, Sui, **LSPosed**, EX Kernel Manager, Advanced Charging Controller
 > - Android, apps & backup: microG, F-Droid, Neo Store, Neo Backup, Titanium Backup
-> - Android, custom ROMs: LineageOS, Kali NetHunter, CalyxOS, CopperheadOS, GrapheneOS
+> - Android, custom ROMs: LineageOS, Kali NetHunter, **CalyxOS**, CopperheadOS, GrapheneOS
 
 ## 📦 Virtualization & containers
 
 > [!skills]
 > - Hypervisors: Hyper-V, VMware, VirtualBox, QEMU, KVM
-> - Containers: Docker, *Kubernetes*
+> - Containers: **Docker**, *Kubernetes*
+
+## ☁️ Cloud & Microsoft 365
+
+> [!skills]
+> - Microsoft 365 administration: Microsoft 365 admin center, Exchange admin center, Teams admin center, Entra ID
+> - Cloud platforms: Azure, *AWS*, *Google Cloud*
+> - Cost management: *OpenCost*
+
+## 📈 Monitoring & self-hosting
+
+> [!skills]
+> - Metrics & dashboards: Grafana, Prometheus
+> - Uptime monitoring: Uptime Kuma, OneUptime
+> - Logs & observability: OpenObserve
+> - Databases: PostgreSQL
+> - Private search: SearXNG
 
 ## ⌨️ Scripting & automation
 
 > [!skills]
-> - Scripting: Bash, Batch, PowerShell, Python
-> - Version control: Git, GitHub, GitLab
+> - Scripting: Bash, Batch, **PowerShell**, Python
+> - Version control: **Git**, GitHub, GitLab
 > - Workflow automation: n8n (self-hosted)
 
 ## 🗃️ Backup, recovery & diagnostics
 
 > [!skills]
-> - Backup & sync: Macrium Reflect, Duplicati, Syncthing, Ghost, EaseUS, MiniTool
+> - Backup & sync: **Macrium Reflect**, Duplicati, Syncthing, Ghost, EaseUS, MiniTool
 > - Recovery: TestDisk, Rescuezilla, WinPE
 > - Diagnostics: Ultimate Boot CD, MemTest86
 
 ## 🖥️ Remote access & support
 
 > [!skills]
-> - Remote desktop: RustDesk, TeamViewer, VNC, Microsoft Remote Desktop
+> - Remote desktop: **RustDesk**, TeamViewer, VNC, Microsoft Remote Desktop
 
 ## ⚙️ Hardware
 
@@ -89,23 +111,28 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 📊 Productivity & development
 
 > [!skills]
-> - Notes & documentation: [[Obsidian]], Logseq, Joplin, Foam, Notion, Capacities, BookStack
-> - Code editors: VS Code, VSCodium, Cursor, Windsurf, Zed
+> - Notes & documentation: **[[Obsidian]]**, Logseq, Joplin, Foam, Notion, Capacities, BookStack
+> - Code editors: **VS Code**, VSCodium, Cursor, Windsurf, Zed, Antigravity
+> - Web development: Astro
+> - Business software (ERP): Odoo
 > - Messaging: Slack, Microsoft Teams, Signal, Matrix
-> - Password managers: KeePass, Bitwarden
+> - Password managers: KeePass, Bitwarden, Proton Pass
 
 ## ✨ AI tools
 
 > [!skills]
+> - Language models: Claude Opus 5.5, Qwen, DeepSeek, Kimi, Mistral, Hermes
 > - Local language models: LM Studio, Ollama, Jan
+> - Coding agents: Codex
+> - AI search: Perplexity
 > - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack
 > - Browser agents: browser-use
 
 ## 🌍 Web browsers
 
 > [!skills]
-> - Firefox-based: Zen, LibreWolf
-> - Chromium-based: Vivaldi, Arc, Brave, Cosmic, SRWare Iron, Edge
+> - Firefox-based: Firefox, Zen, LibreWolf, Camoufox
+> - Chromium-based: Chrome, Vivaldi, Arc, Brave, Comet, Cosmic, SRWare Iron, Edge
 > - Legacy: Edge Legacy
 > - Userscript managers: Tampermonkey, Greasemonkey, Violentmonkey
 
@@ -116,4 +143,4 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Affinity: Photo, Designer, Publisher
 > - Photo & video: NX Studio, DaVinci Resolve
 > - 3D modelling & animation: Blender, Twinmotion, SketchUp, 3ds Max, Maya, Fusion 360, Modo, SolidWorks, Mudbox, Cinema 4D
-> - Game engines: UDK, Unreal Engine 4, Unreal Engine 5, Godot
+> - Game engines: UDK, Unreal Engine 4, Unreal Engine 5, *Godot*

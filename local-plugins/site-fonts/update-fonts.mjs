@@ -72,6 +72,8 @@ const ICONS = {
   "⚙": "gear",
   "🌍": "globe-europe-africa",
   "📊": "bar-chart",
+  "☁": "cloud", // cloud and Microsoft 365
+  "📈": "graph-up", // monitoring and self-hosting
   // the help tour and post details
   "🧭": "compass", // tour welcome
   "🔍": "search",
