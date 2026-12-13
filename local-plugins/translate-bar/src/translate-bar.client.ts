@@ -308,20 +308,38 @@ async function translateBlock(block: Element, translator: TranslatorInstance) {
 let translator: TranslatorInstance | null = null
 let run = 0
 
+// While the bar can translate on the device, the browser's own "Translate this
+// page?" offer would only compete with it. <meta name="google"
+// content="notranslate"> turns that offer off in Chrome and Edge (Edge ignores
+// translate="no" on the page), but only if it is there as the page finishes
+// loading, so it is added right away, not when the bar appears. It is removed
+// when the reader closes the bar or the browser turns out not to translate on
+// the device (the bar then offers Google's copy).
+function browserOffer(on: boolean) {
+  const meta = document.head.querySelector('meta[name="google"][content="notranslate"]')
+  if (on) meta?.remove()
+  else if (!meta) {
+    const tag = document.createElement("meta")
+    tag.name = "google"
+    tag.content = "notranslate"
+    document.head.append(tag)
+  }
+}
+const firstLanguage = readerLanguage()
+if (
+  firstLanguage &&
+  api() !== undefined &&
+  !localStorage.getItem(CLOSED) &&
+  !location.hostname.endsWith(".translate.goog")
+)
+  browserOffer(false)
+
 document.addEventListener("nav", () => {
   const bar = document.querySelector<HTMLElement>(".translate-bar")
   const lang = readerLanguage()
   if (!bar || !lang || location.hostname.endsWith(".translate.goog")) return
   const s = stringsFor(lang.target)
-
-  // While the bar can translate on the device, the browser's own "Translate
-  // this page?" offer would only compete with it: translate="no" on the page
-  // turns that off. It comes back if the reader closes the bar or the browser
-  // can't translate on the device (Google's copy then needs it).
-  const browserOffer = (on: boolean) =>
-    on
-      ? document.documentElement.removeAttribute("translate")
-      : document.documentElement.setAttribute("translate", "no")
+  // keep the browser's offer off after a page change replaced the head
   browserOffer(api() === undefined || localStorage.getItem(CLOSED) !== null)
   const current = ++run
 
