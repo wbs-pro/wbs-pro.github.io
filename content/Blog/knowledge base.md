@@ -20,14 +20,17 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Security monitoring (SIEM): Wazuh, Splunk
 > - Incident response (SIRP): TheHive
 > - Intrusion detection & prevention: Snort, CrowdSec, *Suricata*, *Fail2Ban*
-> - Threat intelligence: **VirusTotal**
+> - Threat intelligence: **VirusTotal**, CVE, CVSS scoring
+> - Digital forensics: Autopsy
+> - Encryption: VeraCrypt
 > - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
 > - Hardening audit: *Lynis*
 > - Endpoint protection: Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus
 > - Offensive testing: *Metasploit*, *Burp Suite*, *ARTEX*
 > - Practice targets: **OWASP Juice Shop**, *Metasploitable*
-> - Reverse engineering: *Ghidra*, *REA (Reverse Engineer Anything)*
-> - Privacy: *Paperweight*
+> - Password attacks: rockyou wordlist, rainbow tables
+> - Reverse engineering: x64dbg, ImHex, Cheat Engine, *Ghidra*, *REA (Reverse Engineer Anything)*
+> - Privacy: file metadata cleanup, *Paperweight*
 > - Concepts: Cyber Kill Chain, log analysis, EDR, network detection, OSINT, cryptography, access control, patch management, security ticketing
 > - Frameworks: *NIST CSF*, *ISO 27001*
 > - AI safety evaluation: HarmBench
@@ -35,10 +38,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🌐 Networking
 
 > [!skills]
-> - Analysis & simulation: Wireshark, Nmap, GNS3
+> - Analysis & simulation: Wireshark, Nmap, GNS3, PCAPdroid
 > - Firewalls & routers: pfSense, OpenWrt
 > - VPN & mesh networks: OpenVPN, WireGuard, **Tailscale**, headscale
-> - DNS & edge: **Cloudflare**, *Pi-hole*
+> - DNS & edge: **Cloudflare**, Cloudflare Tunnel, Quad9, *Pi-hole*
+> - Bluetooth & radio: nRF Connect, Bluetooth LE Spam, Meshtastic
 > - Concepts: OSI model, TCP/IP, IP addressing, network troubleshooting
 > - Hardware: switches, RJ45 cabling, Wi-Fi 6, Wi-Fi 7
 
@@ -50,23 +54,27 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Linux, other: QubesOS, **NixOS**
 > - BSD: FreeBSD, GhostBSD, NomadBSD, TrueNAS, TrueOS
 > - Windows: 95, 98, 2000, XP, 7, 8.1, 10, 11
+> - Apple: iOS
+> - Compatibility & graphics: Wine, Vulkan
 > - Windows administration: Active Directory, Group Policy, Windows services, command line, registry edits
-> - Windows tuning: **PowerToys**, Windhawk, Rectify11, Rebound11, MicaForEveryone, Windows To Go, Windows Subsystem for Android
-> - Android, root & mods: **Magisk (Alpha, Canary, Kitsune)**, Sui, **LSPosed**, EX Kernel Manager, Advanced Charging Controller
-> - Android, apps & backup: microG, F-Droid, Neo Store, Neo Backup, Titanium Backup
+> - Windows tools: Sysinternals Suite (Process Monitor), NirSoft utilities (NirLauncher), Windows Sandbox, DevToys, WinDirStat, Beyond Compare 5, Bulk Crap Uninstaller
+> - Windows tuning: **PowerToys**, Windhawk, Rectify11, Rebound11, MicaForEveryone, Wintoys, Windows To Go, Windows Subsystem for Android
+> - Android, root & mods: bootloader unlocking, **Magisk (Alpha, Canary, Kitsune)**, Zygisk, Sui, **LSPosed**, Vector, HMA-OSS, EX Kernel Manager, Advanced Charging Controller
+> - Android, integrity & attestation: Play Integrity, TEE, keyboxes, VBMeta, Duck Detector, Native Detector
+> - Android, apps & backup: microG, F-Droid, Neo Store, Termux, Neo Backup, Titanium Backup
 > - Android, custom ROMs: LineageOS, Kali NetHunter, **CalyxOS**, CopperheadOS, GrapheneOS
 
 ## 📦 Virtualization & containers
 
 > [!skills]
-> - Hypervisors: Hyper-V, VMware, VirtualBox, QEMU, KVM
+> - Hypervisors: Hyper-V, VMware Workstation Pro, Oracle VirtualBox, QEMU, KVM
 > - Containers: **Docker**, *Kubernetes*
 
 ## ☁️ Cloud & Microsoft 365
 
 > [!skills]
 > - Microsoft 365 administration: Microsoft 365 admin center, Exchange admin center, Teams admin center, Entra ID
-> - Cloud platforms: Azure, *AWS*, *Google Cloud*
+> - Cloud platforms: Azure, Oracle Cloud, *AWS*, *Google Cloud*
 > - Cost management: *OpenCost*
 
 ## 📈 Monitoring & self-hosting
@@ -77,19 +85,21 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Logs & observability: OpenObserve
 > - Databases: PostgreSQL
 > - Private search: SearXNG
+> - E-signature, self-hosted and modified: Documenso, DocuSeal
 
 ## ⌨️ Scripting & automation
 
 > [!skills]
-> - Scripting: Bash, Batch, **PowerShell**, Python
+> - Scripting: Bash, Batch, **PowerShell**, Python, regular expressions
 > - Version control: **Git**, GitHub, GitLab
-> - Workflow automation: n8n (self-hosted)
+> - Package managers: winget, Scoop, Chocolatey, UniGetUI, npm, Cargo, Bun
+> - Workflow automation: n8n (self-hosted), Power Automate, MacroDroid, macros
 
 ## 🗃️ Backup, recovery & diagnostics
 
 > [!skills]
 > - Backup & sync: **Macrium Reflect**, Duplicati, Syncthing, Ghost, EaseUS, MiniTool
-> - Recovery: TestDisk, Rescuezilla, WinPE
+> - Recovery: TestDisk, EaseUS Data Recovery Wizard, Rescuezilla, WinPE
 > - Diagnostics: Ultimate Boot CD, MemTest86
 
 ## 🖥️ Remote access & support
@@ -101,11 +111,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 
 > [!skills]
 > - Motherboards & firmware: CPU sockets (PGA, LGA), power delivery, PCIe Gen 3 and 4, BIOS/UEFI tuning, Secure Boot, Fast Boot, Resizable BAR
-> - Storage: SATA SSD, NVMe SSD, SATA HDD, RAID
+> - Storage: SATA SSD, NVMe SSD, SATA HDD, RAID, NAS
 > - Legacy storage: 3.5″ and 5.25″ floppy disks, DAT tape drives
-> - Connectors: USB 2.0, USB 3.0, USB 3.1, USB Type-C, Thunderbolt
+> - Connectors: USB 2.0, USB 3.0, USB 3.1, USB Type-C, micro-USB, Lightning, Thunderbolt, HDMI, DisplayPort
 > - CPU tuning: overclocking, base and boost clocks
-> - GPU tuning: overclocking, underclocking, core and memory clocks, voltage and power limits, fan curves
+> - GPU tuning: overclocking, underclocking, core and memory clocks, VRAM, voltage and power limits, fan curves
 > - Memory: DDR3, DDR4, DDR5, XMP, overclocking, timings and latency
 > - Cooling & power: air cooling, water cooling, PSU sizing and specifications
 > - Systems: workstations, servers
@@ -115,7 +125,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Notes & documentation: **[[Obsidian]]**, Logseq, Joplin, Foam, Notion, Capacities, BookStack
 > - Code editors: **VS Code**, VSCodium, Cursor, Windsurf, Zed, Antigravity
-> - Web development: Astro
+> - Web development: HTML, CSS, JavaScript, XML, Astro
 > - Business software (ERP): Odoo
 > - Messaging: Slack, Microsoft Teams, Signal, Matrix
 > - Password managers: KeePass, Bitwarden, Proton Pass
@@ -127,14 +137,14 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Local language models: LM Studio, Ollama, Jan
 > - Coding agents & orchestration: Codex, Herdr
 > - AI search: Perplexity
-> - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack
+> - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack, AI upscaling
 > - Browser agents: browser-use
 
 ## 🌍 Web browsers
 
 > [!skills]
 > - Firefox-based: Firefox, Zen, LibreWolf, Camoufox
-> - Chromium-based: Chrome, Vivaldi, Arc, Brave, Comet, Cosmic, SRWare Iron, Edge
+> - Chromium-based: Chrome, Vivaldi, Arc, Brave, Comet, Dia, Cosmic, SRWare Iron, Edge
 > - Legacy: Edge Legacy
 > - Userscript managers: Tampermonkey, Greasemonkey, Violentmonkey
 
@@ -143,6 +153,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Adobe: Photoshop, Camera Raw, Lightroom, Illustrator, Premiere Pro, After Effects, InDesign
 > - Affinity: Photo, Designer, Publisher
-> - Photo & video: NX Studio, DaVinci Resolve
+> - Photo & video: NX Studio, DaVinci Resolve, Kodi, codecs, upscaling
+> - Design systems: Material Design, Fluent Design, Liquid Glass
 > - 3D modelling & animation: Blender, Twinmotion, SketchUp, 3ds Max, Maya, Fusion 360, Modo, SolidWorks, Mudbox, Cinema 4D
 > - Game engines: UDK, Unreal Engine 4, Unreal Engine 5, *Godot*
