@@ -121,9 +121,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## ✨ AI tools
 
 > [!skills]
-> - Language models: Claude Opus 5.5, Qwen, DeepSeek, Kimi, Mistral, Hermes
+> - Language models: Claude Opus 5.5, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes
 > - Local language models: LM Studio, Ollama, Jan
-> - Coding agents: Codex
+> - Coding agents & orchestration: Codex, Herdr
 > - AI search: Perplexity
 > - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack
 > - Browser agents: browser-use
