@@ -9,7 +9,7 @@ Commands are for PowerShell or Git Bash, run from the repository folder.
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | `content/`                                                            | The published notes, written by Quartz Syncer from the Obsidian vault.                                                            | yours (generated)    |
 | `quartz.config.yaml`                                                  | All site settings: title, colors, analytics, which plugins run and where.                                                         | yours                |
-| `quartz.ts`                                                           | The few settings YAML can't hold (pages hidden from the explorer).                                                                | yours (small edit)   |
+| `quartz.ts`                                                           | The few settings YAML can't hold (explorer order and hidden pages, the `dated` condition behind `show-date`).                     | yours (small edit)   |
 | `quartz.lock.json`                                                    | Which plugin versions are installed. Updated by Quartz commands; commit it.                                                       | yours (generated)    |
 | `local-plugins/`                                                      | This site's own features: scroll-to-top, tour, gallery, page stats, and more.                                                     | yours                |
 | `.github/workflows/deploy-site.yaml`                                  | Builds and publishes the site when `v5` is pushed.                                                                                | yours                |
@@ -76,7 +76,9 @@ Useful frontmatter (the block between `---` lines at the top of a note):
 | `permalink: blog/some-name` | Fixed URL for the page, whatever the file is called.                     |
 | `aliases: [old-name]`       | Extra URLs that redirect to the page.                                    |
 | `created: 2025-01-31`       | Date shown on the page (the site shows created dates).                   |
-| `tags: [Tag1, Tag2]`        | Tags.                                                                    |
+| `last-modified: 2025-02-10` | Adds "Last updated" under the date.                                      |
+| `show-date: false`          | No date or reading time (pages that aren't posts: home, contact…).       |
+| `tags: [tag-one, tag-two]`  | Tags: lower case, words joined by hyphens.                               |
 
 Emoji in file names end up in URLs (`/blog/🏗️-building-this-website`). If you
 want a clean URL, add a `permalink:` (the five older posts with emoji have one).
