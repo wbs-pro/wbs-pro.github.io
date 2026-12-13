@@ -290,8 +290,8 @@ and remove `typography`, `colors` and that option from the config.
   callout under "Start here" shows each link as a card (the link, then its
   description as a sub-item; an image embedded before the link tops the
   card, as on the What I Support page).
-- `❤️ What I Support` (address `/support`, linked on its own line in the
-  footer: the footer plugin's `message`) lists the
+- `❤️ What I Support` (address `/support`, linked in the footer on the right,
+  under the page size: the footer plugin's `message`) lists the
   organisations and people you support, as `> [!cards]` callouts. Logos are
   2:1 images with their own background in the vault's
   `Blog/Media/Support/` (`support-<name>.webp`).

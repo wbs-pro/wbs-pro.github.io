@@ -226,7 +226,7 @@ plugins:
   - source: "@quartz-community/footer"
     enabled: true
     options:
-      # its own line, apart from the contact and profile links
+      # on the right, under the page size, apart from the contact and profile links (custom.scss)
       message: '<a href="/support">❤ What I support</a>'
       links:
         Contact: /contact
