@@ -157,8 +157,11 @@ shows each option's description on hover.
 - Move a sidebar item: change its plugin's `layout.position` (`left`, `right`,
   `beforeBody`, `afterBody`, `footer`) and `priority` (lower comes first).
 - Navigation bar (top of every page): `quartz.config.yaml` → `site-nav` →
-  `links` (label, icon, the page's address without the leading `/`, and an
-  optional shorter label for narrow screens). It replaced the explorer
+  `links` (label, icon, the page's address without the leading `/`, and
+  optional shorter labels: `short` for narrow windows, `phone` for phones).
+  It stays at the top of the window while the page scrolls (`custom.scss` →
+  "Navigation bar"; `--nav-clearance` there is the room a link to a heading
+  leaves above it). It replaced the explorer
   (`@quartz-community/explorer`, now `enabled: false`); to bring the explorer
   back, set it and `explorer-helpers` to `enabled: true`.
 - Explorer order and hidden pages (when the explorer is on): `quartz.ts`. `pinned` lists the pages
@@ -199,7 +202,10 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   other loads its piece of the full font (up to 110 KB). After adding new
   emojis to notes, `git pull`, add them to `ICONS` if you want an icon, and
   run `npm run update-fonts` then `npm run build` in `local-plugins`. To make
-  the icons bigger or move them, change `ICON_LOOK` there. The `emoji-text`
+  the icons bigger or move them, change `ICON_LOOK` there. Each font's
+  address carries a fingerprint of the file (`?v=…`), so browsers fetch a
+  regenerated font at once instead of showing an old copy, where a new icon
+  is missing and its emoji shows in colour. The `emoji-text`
   plugin removes the invisible "show in colour" character (U+FE0F) that
   some emojis carry, at build time only; the notes don't change.
 - Logos: GitHub and LinkedIn links in the footer and the home page buttons
@@ -248,17 +254,22 @@ and remove `typography`, `colors` and that option from the config.
 - `pageTitle` ("Field Notes") is the name at the top of the sidebar;
   `pageTitleSuffix` adds your name to every tab title (and so to search
   results and bookmarks).
-- The `profile` plugin shows the tagline under the title (`tagline`) and,
+- The `profile` plugin shows the tagline under the title (`tagline`), a
+  profile card under the search box on larger screens (`card`: what you are
+  looking for, with a green light; your name and `jobTitle`; short facts;
+  buttons, the first one filled: resume PDF, LinkedIn, GitHub, contact) and,
   on the home page only, adds schema.org data about you (name, description,
   LinkedIn and GitHub as `sameAs`), which search engines read. Keep it in
-  step with LinkedIn when your headline changes.
+  step with LinkedIn when your headline changes, and the card in step with
+  the home page.
 - The home page is `index.md`. Its `description:` is the text search engines
   and link previews show. Its own heading (your name) replaces the page
   title and dates (hidden on that page in `custom.scss`), and is followed by
   a small pulsing green light (`--status-ok` in `custom.scss`). A
   `> [!facts]` callout shows short facts as tiles, two per row (the one in
   bold, the work wanted, spans the row in the link colour), a `> [!actions]`
-  callout shows links as buttons, the first one filled, and a `> [!cards]`
+  callout shows links as buttons, the first one filled (on the home page only
+  on phones, where the profile card isn't shown), and a `> [!cards]`
   callout under "Start here" shows each link as a card (the link, then its
   description as a sub-item).
 - Lab and project write-ups go in a `Projects` folder in the vault, written
@@ -332,7 +343,7 @@ The tour (intro.js) steps and wording are in `buildSteps` in
 `local-plugins/onboarding-tour/src/tour.client.ts`; its look is in `tour.css`
 next to it. The "Last updated" line under the date (`last-updated`) shows
 when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
-`modified`). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two rows of three on phones. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
+`modified`). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two compact rows of three on phones, and stays at the top of the window while the page scrolls. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
 stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
 Its strips move on their own (`PIXELS_PER_SECOND` in `gallery.client.ts`)

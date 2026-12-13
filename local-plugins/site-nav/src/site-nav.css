@@ -61,7 +61,8 @@
   font-weight: 400;
 }
 
-.site-nav-short {
+.site-nav-short,
+.site-nav-phone {
   display: none;
 }
 
@@ -81,8 +82,29 @@
   }
 }
 
+/* Phones: the phone labels */
+@container (max-width: 600px) {
+  .site-nav a:has(.site-nav-phone) .site-nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-nav-short {
+    display: none;
+  }
+
+  .site-nav-phone {
+    display: inline;
+  }
+}
+
 /* Narrower still: one row of buttons, icon above the label; on phones two
-   rows of three, so every link stays in sight */
+   compact rows of three, so every link stays in sight without the bar (which
+   stays at the top of the window, see custom.scss) taking much of the screen */
 @container (max-width: 780px) {
   .site-nav ul {
     display: grid;
@@ -111,5 +133,17 @@
 @container (max-width: 600px) {
   .site-nav ul {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .site-nav a {
+    flex-direction: row;
+    gap: var(--space-1, 4px);
+    min-height: 2rem;
+    padding: 2px var(--space-1, 4px);
+    font-size: 0.78rem;
+  }
+
+  .site-nav-icon {
+    font-size: 0.9rem;
   }
 }

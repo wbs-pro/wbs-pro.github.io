@@ -1737,7 +1737,8 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
   font-weight: 400;
 }
 
-.site-nav-short {
+.site-nav-short,
+.site-nav-phone {
   display: none;
 }
 
@@ -1757,8 +1758,29 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
   }
 }
 
+/* Phones: the phone labels */
+@container (max-width: 600px) {
+  .site-nav a:has(.site-nav-phone) .site-nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-nav-short {
+    display: none;
+  }
+
+  .site-nav-phone {
+    display: inline;
+  }
+}
+
 /* Narrower still: one row of buttons, icon above the label; on phones two
-   rows of three, so every link stays in sight */
+   compact rows of three, so every link stays in sight without the bar (which
+   stays at the top of the window, see custom.scss) taking much of the screen */
 @container (max-width: 780px) {
   .site-nav ul {
     display: grid;
@@ -1788,6 +1810,18 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
   .site-nav ul {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .site-nav a {
+    flex-direction: row;
+    gap: var(--space-1, 4px);
+    min-height: 2rem;
+    padding: 2px var(--space-1, 4px);
+    font-size: 0.78rem;
+  }
+
+  .site-nav-icon {
+    font-size: 0.9rem;
+  }
 }
 `;
 
@@ -1800,18 +1834,22 @@ var SiteNav = (userOpts) => {
     const here = fileData.slug ?? "";
     const exact = links.find((l) => l.slug === here);
     const current = exact ?? links.find((l) => folderOf(l.slug) !== null && here.startsWith(folderOf(l.slug)));
-    return /* @__PURE__ */ jsx2("nav", { class: "site-nav", "aria-label": "Main", children: /* @__PURE__ */ jsx2("ul", { children: links.map((link) => /* @__PURE__ */ jsx2("li", { children: /* @__PURE__ */ jsxs2(
-      "a",
-      {
-        href: resolveRelative(here, link.slug),
-        "aria-current": link === current ? "page" : void 0,
-        children: [
-          link.icon && /* @__PURE__ */ jsx2("span", { class: "site-nav-icon", "aria-hidden": "true", children: link.icon }),
-          /* @__PURE__ */ jsx2("span", { class: "site-nav-label", children: link.label }),
-          link.short && /* @__PURE__ */ jsx2("span", { class: "site-nav-short", "aria-hidden": "true", children: link.short })
-        ]
-      }
-    ) })) }) });
+    return /* @__PURE__ */ jsx2("nav", { class: "site-nav", "aria-label": "Main", children: /* @__PURE__ */ jsx2("ul", { children: links.map((link) => {
+      const phone = link.phone ?? link.short;
+      return /* @__PURE__ */ jsx2("li", { children: /* @__PURE__ */ jsxs2(
+        "a",
+        {
+          href: resolveRelative(here, link.slug),
+          "aria-current": link === current ? "page" : void 0,
+          children: [
+            link.icon && /* @__PURE__ */ jsx2("span", { class: "site-nav-icon", "aria-hidden": "true", children: link.icon }),
+            /* @__PURE__ */ jsx2("span", { class: "site-nav-label", children: link.label }),
+            link.short && /* @__PURE__ */ jsx2("span", { class: "site-nav-short", "aria-hidden": "true", children: link.short }),
+            phone && /* @__PURE__ */ jsx2("span", { class: "site-nav-phone", "aria-hidden": "true", children: phone })
+          ]
+        }
+      ) });
+    }) }) });
   };
   Component.css = site_nav_default;
   return Component;

@@ -25,6 +25,7 @@
 //   loads only on pages that use it) until this script runs again.
 // Each character is in exactly one file's unicode-range, so a browser never
 // downloads a piece for an emoji that has a small file.
+import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import subsetFont from "subset-font"
@@ -95,7 +96,13 @@ const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z
 const root = path.join(here, "..", "..")
 const outDir = path.join(here, "fonts")
 const modules = path.join(here, "..", "node_modules", "@fontsource")
-const url = (file) => `url(/static/plugins/site-fonts/${file}) format('woff2')`
+// The address carries a fingerprint of the file (?v=…), so a browser that kept
+// an older copy (say, an icon font without a new icon) fetches the new one.
+// Every file is written to fonts/ before its url() is built.
+const url = (file) => {
+  const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join(outDir, file)))
+  return `url(/static/plugins/site-fonts/${file}?v=${hash.digest("hex").slice(0, 10)}) format('woff2')`
+}
 
 fs.rmSync(outDir, { recursive: true, force: true })
 fs.mkdirSync(outDir)

@@ -17,7 +17,6 @@ I'm a DevOps system administrator apprentice at KN Consulting, where I run the I
 > - 💬 French (native) · English (fluent)
 > - 💼 **Looking for a cybersecurity apprenticeship** (SOC, or systems and networks with a security focus): Master's at ISCOD, 24 months, fully online, flexible start
 > - 🎓 Now: DevOps System Administrator apprentice at KN Consulting (ISCOD Bachelor)
-> - ✨ AI: LLMs and AI coding agents (Claude Code, Codex, GitHub Copilot) for scripting, automation and documentation · local LLMs (Ollama, LM Studio) · AI security (prompt injection, jailbreak testing)
 
 > [!actions] Links
 > [📄 Resume](./resume) [📧 Contact](./contact) [LinkedIn](https://www.linkedin.com/in/williambornetsediey) [GitHub](https://github.com/wbs-pro)

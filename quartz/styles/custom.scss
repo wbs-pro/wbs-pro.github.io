@@ -217,7 +217,8 @@ li.section-li > .section > .tags > li {
     border-right: 1px solid var(--lightgray);
 
     // Left sidebar: title with the theme and help buttons on one row, the
-    // tagline just under it, the search box, then the explorer filling the rest.
+    // tagline just under it, the search box, then the profile card (or the
+    // explorer, when it is enabled, filling the rest).
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto auto minmax(0, 1fr);
@@ -248,10 +249,50 @@ li.section-li > .section > .tags > li {
       align-self: stretch;
       min-height: 0;
     }
+
+    & > .profile-card {
+      grid-area: 4 / 1 / 5 / -1;
+      align-self: start;
+    }
   }
 
   .page > #quartz-body .sidebar.right {
     gap: var(--space-8);
+  }
+}
+
+// --- Navigation bar (header slot) ---------------------------------------------
+// It stays at the top of the window while the page scrolls. Quartz wraps it,
+// with the page title and dates, in .page-header, which would hold it only
+// while that box is in view: that box steps aside (display: contents) so the
+// bar sticks for the whole page, and gets its spacing instead.
+:root {
+  // the bar's height and a gap: links to a heading stop below it
+  --nav-clearance: 5rem;
+  scroll-padding-top: var(--nav-clearance);
+}
+
+.page > #quartz-body .center > .page-header {
+  display: contents;
+
+  & > header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: calc(#{$topSpacing} - var(--space-2)) 0 calc(2rem - var(--space-2));
+    padding: var(--space-2) 0;
+    background: var(--light);
+  }
+}
+
+@media all and ($mobile) {
+  :root {
+    --nav-clearance: 7rem;
+  }
+
+  .page > #quartz-body .center > .page-header > header {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-4);
   }
 }
 
@@ -605,6 +646,12 @@ body[data-slug="index"] {
   border: 0;
   background: none;
   padding: 0;
+  // callouts clip their content, which cut the outer tiles' borders
+  overflow: visible;
+
+  & > .callout-content {
+    overflow: visible;
+  }
 
   & > .callout-title {
     display: none;
@@ -636,6 +683,11 @@ body[data-slug="index"] {
     border-color: color-mix(in srgb, var(--secondary) 45%, var(--lightgray));
     border-left: 3px solid var(--secondary);
     background: var(--highlight);
+  }
+
+  // a single fact after that one would sit alone in half a row
+  & li:has(strong) + li:last-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -814,6 +866,7 @@ $logo-linkedin: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 $icon-mail: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z'/></svg>");
 
 footer ul li a,
+.profile-card-links a,
 .callout[data-callout="actions"] .callout-content a {
   display: inline-flex;
   align-items: center;
@@ -849,8 +902,17 @@ footer ul li a,
   }
 }
 
-.callout[data-callout="actions"] .callout-content a[href$="/contact"]::before {
+.callout[data-callout="actions"] .callout-content a[href$="/contact"]::before,
+.profile-card-links a[href$="/contact"]::before {
   display: none;
+}
+
+// The home page's link buttons repeat the profile card's, which larger
+// screens show in the left column; phones keep them.
+@media all and not ($mobile) {
+  body[data-slug="index"] .callout[data-callout="actions"] {
+    display: none;
+  }
 }
 
 // --- Scrollbars -----------------------------------------------------------------

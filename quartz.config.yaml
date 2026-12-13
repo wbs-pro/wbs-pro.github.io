@@ -346,7 +346,8 @@ plugins:
     enabled: true
     options: {}
     order: 50
-  # Tagline under the title; who the site belongs to, for search engines
+  # Tagline under the title, profile card under the search box; who the site
+  # belongs to, for search engines
   - source: ./local-plugins/profile
     enabled: true
     options:
@@ -358,10 +359,22 @@ plugins:
         - https://www.linkedin.com/in/williambornetsediey
         - https://github.com/wbs-pro
       knowsLanguage: [fr, en]
+      # the card under the search box (larger screens)
+      card:
+        status: Looking for a cybersecurity apprenticeship
+        facts:
+          - "📍 France"
+          - "💬 French · English"
+        links:
+          - { label: "📄 Resume (PDF)", href: /resume.pdf }
+          - { label: LinkedIn, href: "https://www.linkedin.com/in/williambornetsediey" }
+          - { label: GitHub, href: "https://github.com/wbs-pro" }
+          - { label: "📧 Contact", href: /contact }
     order: 50
     layout:
       position: left
-      priority: 15
+      # after the search box (20)
+      priority: 22
   # /.well-known/security.txt: how to report a security problem with the site
   - source: ./local-plugins/security-txt
     enabled: true
@@ -414,7 +427,7 @@ plugins:
             icon: "📜",
             slug: certifications,
           }
-        - { label: Knowledge Base, icon: "🧰", slug: blog/knowledge-base }
+        - { label: Knowledge Base, phone: Knowledge, icon: "🧰", slug: blog/knowledge-base }
         - { label: Blog, icon: "📝", slug: blog/index }
         - { label: Contact, icon: "📧", slug: contact }
     order: 50

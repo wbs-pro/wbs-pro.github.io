@@ -13,3 +13,130 @@
     display: none;
   }
 }
+
+/* Profile card under the search box (larger screens; phones have the home
+   page's own links). Sizes, corners and focus rings follow the design rules
+   at the top of quartz/styles/custom.scss. */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-4, 16px);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius, 10px);
+  background: var(--light);
+}
+
+.profile-card p {
+  margin: 0;
+}
+
+.profile-card-status {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2, 8px);
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--darkgray);
+}
+
+.profile-card-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-ok, #1f883d);
+  /* on the first line of the text */
+  transform: translateY(-1px);
+}
+
+.profile-card-name {
+  margin-top: var(--space-1, 4px) !important;
+  font-family: var(--headerFont);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.3;
+}
+
+.profile-card-role {
+  font-size: 0.9rem;
+  color: var(--darkgray);
+  line-height: 1.4;
+}
+
+.profile-card-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.profile-card-facts li {
+  margin: 0;
+}
+
+.profile-card-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2, 8px);
+  margin-top: var(--space-2, 8px) !important;
+}
+
+.profile-card-links a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-width: 0;
+  height: var(--control-size, 2.25rem);
+  padding: 0 var(--space-2, 8px);
+  border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small, 6px);
+  background: var(--light);
+  color: var(--darkgray);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.profile-card-links a:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.profile-card-links a:first-child {
+  grid-column: 1 / -1;
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--light);
+}
+
+/* a last button that would sit alone in half a row */
+.profile-card-links a:nth-child(even):last-child {
+  grid-column: 1 / -1;
+}
+
+.profile-card-links a:first-child:hover {
+  filter: brightness(1.1);
+}
+
+.profile-card-links a:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+@media all and (max-width: 800px) {
+  .profile-card {
+    display: none;
+  }
+}

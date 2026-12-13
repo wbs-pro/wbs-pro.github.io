@@ -11,13 +11,15 @@ import style from "./site-nav.css"
 //     - { label: Certifications & Training, short: Certifications, icon: "📜", slug: certifications }
 //
 // slug is the page's address without the leading "/" ("index" for the home
-// page, "blog/index" for the blog folder). "short" is the label on phones.
+// page, "blog/index" for the blog folder). "short" is the label when the bar
+// is narrow (smaller windows), "phone" the label on phones (default: short).
 // The link to a folder ("…/index") is also highlighted on that folder's pages,
 // unless another link points at the page itself.
 
 interface NavLink {
   label: string
   short?: string
+  phone?: string
   icon?: string
   slug: string
 }
@@ -39,26 +41,34 @@ export const SiteNav = (userOpts?: Partial<Options>) => {
     return (
       <nav class="site-nav" aria-label="Main">
         <ul>
-          {links.map((link) => (
-            <li>
-              <a
-                href={resolveRelative(here as never, link.slug as never)}
-                aria-current={link === current ? "page" : undefined}
-              >
-                {link.icon && (
-                  <span class="site-nav-icon" aria-hidden="true">
-                    {link.icon}
-                  </span>
-                )}
-                <span class="site-nav-label">{link.label}</span>
-                {link.short && (
-                  <span class="site-nav-short" aria-hidden="true">
-                    {link.short}
-                  </span>
-                )}
-              </a>
-            </li>
-          ))}
+          {links.map((link) => {
+            const phone = link.phone ?? link.short
+            return (
+              <li>
+                <a
+                  href={resolveRelative(here as never, link.slug as never)}
+                  aria-current={link === current ? "page" : undefined}
+                >
+                  {link.icon && (
+                    <span class="site-nav-icon" aria-hidden="true">
+                      {link.icon}
+                    </span>
+                  )}
+                  <span class="site-nav-label">{link.label}</span>
+                  {link.short && (
+                    <span class="site-nav-short" aria-hidden="true">
+                      {link.short}
+                    </span>
+                  )}
+                  {phone && (
+                    <span class="site-nav-phone" aria-hidden="true">
+                      {phone}
+                    </span>
+                  )}
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </nav>
     )

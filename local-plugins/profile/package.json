@@ -1,7 +1,7 @@
 {
   "name": "profile",
   "version": "1.0.0",
-  "description": "Tagline under the site title, and schema.org data about the site's owner on the home page.",
+  "description": "Tagline under the site title, a profile card under the search box, and schema.org data about the site's owner on the home page.",
   "private": true,
   "type": "module",
   "license": "MIT",
