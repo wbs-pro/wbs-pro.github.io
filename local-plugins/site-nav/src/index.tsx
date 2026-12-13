@@ -1,6 +1,7 @@
 import type { QuartzComponent, QuartzComponentProps } from "@quartz-community/types"
 import { resolveRelative } from "@quartz-community/utils"
 import style from "./site-nav.css"
+import script from "inline:./site-nav.client.ts"
 
 // A row of links to the site's main pages above every page (Quartz's "header"
 // slot, at the top of the middle column), for visitors who don't think in
@@ -75,5 +76,6 @@ export const SiteNav = (userOpts?: Partial<Options>) => {
   }
 
   Component.css = style
+  Component.afterDOMLoaded = script
   return Component
 }

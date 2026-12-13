@@ -87,7 +87,82 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2, 8px);
-  margin-top: var(--space-2, 8px) !important;
+}
+
+/* The resume button, filled. Browsers in one of the resume's languages get
+   that one (.is-picked, set by the script in index.tsx); others, and pages
+   without scripts, get "📄 Resume" with one part per language: EN | FR. */
+.profile-card-resume {
+  display: flex;
+  height: var(--control-size, 2.25rem);
+  margin-top: var(--space-2, 8px);
+  border-radius: var(--radius-small, 6px);
+  background: var(--secondary);
+  color: var(--light);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.profile-card-resume-label,
+.profile-card-resume a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+
+.profile-card-resume-label {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-2, 8px);
+}
+
+.profile-card-resume a {
+  min-width: 2.75rem;
+  border-left: 1px solid color-mix(in srgb, var(--light) 35%, transparent);
+  color: inherit;
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.profile-card-resume a:last-of-type {
+  border-radius: 0 var(--radius-small, 6px) var(--radius-small, 6px) 0;
+}
+
+.profile-card-resume a:hover {
+  background: color-mix(in srgb, var(--light) 18%, transparent);
+}
+
+.profile-card-resume a:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.profile-card-resume-full {
+  display: none;
+}
+
+.profile-card-resume.is-picked > .profile-card-resume-label,
+.profile-card-resume.is-picked > a:not(.is-chosen) {
+  display: none;
+}
+
+.profile-card-resume.is-picked > a.is-chosen {
+  flex: 1;
+  border: 0;
+  border-radius: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.profile-card-resume.is-picked .profile-card-resume-full {
+  display: inline;
+}
+
+.profile-card-resume.is-picked .profile-card-resume-short {
+  display: none;
 }
 
 .profile-card-links a {
@@ -114,20 +189,9 @@
   color: var(--secondary);
 }
 
-.profile-card-links a:first-child {
-  grid-column: 1 / -1;
-  border-color: var(--secondary);
-  background: var(--secondary);
-  color: var(--light);
-}
-
 /* a last button that would sit alone in half a row */
-.profile-card-links a:nth-child(even):last-child {
+.profile-card-links a:nth-child(odd):last-child {
   grid-column: 1 / -1;
-}
-
-.profile-card-links a:first-child:hover {
-  filter: brightness(1.1);
 }
 
 .profile-card-links a:focus-visible {

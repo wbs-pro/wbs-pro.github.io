@@ -153,7 +153,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-0-400-normal.woff2?v=c3dc9d1019) format("woff2");
   unicode-range: U+1f1e6-1f1ff;
@@ -162,7 +162,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-1-400-normal.woff2?v=37d2b58634) format("woff2");
   unicode-range:
@@ -173,7 +173,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-2-400-normal.woff2?v=8c58050d19) format("woff2");
   unicode-range:
@@ -195,7 +195,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-3-400-normal.woff2?v=2f1c30f495) format("woff2");
   unicode-range:
@@ -216,7 +216,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-4-400-normal.woff2?v=93e498f7dc) format("woff2");
   unicode-range:
@@ -232,7 +232,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-5-400-normal.woff2?v=80b4d1a9fd) format("woff2");
   unicode-range:
@@ -247,7 +247,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-6-400-normal.woff2?v=a31c786931) format("woff2");
   unicode-range:
@@ -259,7 +259,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-7-400-normal.woff2?v=5de4503ec0) format("woff2");
   unicode-range:
@@ -274,7 +274,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-8-400-normal.woff2?v=24b6a5c802) format("woff2");
   unicode-range:
@@ -290,7 +290,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-9-400-normal.woff2?v=46fbc5cdcd) format("woff2");
   unicode-range:
@@ -307,7 +307,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-10-400-normal.woff2?v=859beb4da8) format("woff2");
   unicode-range: U+1f6d9, U+1fa8b-1fa8d, U+1facc, U+1fadd, U+1faeb;
@@ -316,7 +316,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-2-400-site.woff2?v=eaee049dd3) format("woff2");
   unicode-range: U+20e3, U+2197;
@@ -325,7 +325,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-6-400-site.woff2?v=668bf5729d) format("woff2");
   unicode-range: U+1f37a;
@@ -334,7 +334,7 @@
 @font-face {
   font-family: "Noto Emoji";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
   src: url(/static/plugins/site-fonts/noto-emoji-9-400-site.woff2?v=dc305d3605) format("woff2");
   unicode-range: U+1f44b;
@@ -343,9 +343,9 @@
 @font-face {
   font-family: "Site Icons";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 100 900;
-  src: url(/static/plugins/site-fonts/site-icons.woff2?v=441493cf4d) format("woff2");
+  src: url(/static/plugins/site-fonts/site-icons.woff2?v=280e20ca2b) format("woff2");
   unicode-range:
     U+2328, U+2601, U+2699, U+26a1, U+2705, U+2728, U+2753, U+2764, U+1f30d, U+1f310, U+1f393,
     U+1f3a8, U+1f3af, U+1f3d7, U+1f3e0, U+1f427, U+1f4a1, U+1f4ac, U+1f4bc, U+1f4bf, U+1f4c2,

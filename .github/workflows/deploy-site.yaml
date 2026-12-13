@@ -71,6 +71,11 @@ jobs:
             rm -f public/resume.pdf
             echo "::warning::Could not fetch the resume PDF from $RESUME_PDF_URL"
           fi
+          # The French version (CV), served as /cv.pdf: from the repository only
+          if [ -f resume/cv.pdf ]; then
+            cp resume/cv.pdf public/cv.pdf
+            echo "cv.pdf from the repository: $(stat -c %s public/cv.pdf) bytes"
+          fi
 
       - name: Upload site
         if: github.event_name != 'pull_request'

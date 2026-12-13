@@ -8,6 +8,7 @@
 }
 
 .site-nav ul {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1, 4px);
@@ -20,6 +21,8 @@
 }
 
 .site-nav li {
+  position: relative;
+  z-index: 1;
   flex: 1 1 auto;
   margin: 0;
 }
@@ -50,6 +53,44 @@
   background: var(--highlight);
   color: var(--secondary);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--secondary) 45%, transparent);
+}
+
+/* The highlight that slides from link to link (site-nav.client.ts); the
+   current link's own highlight then stands aside */
+.site-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: var(--radius-small, 6px);
+  background: var(--highlight);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--secondary) 45%, transparent);
+  pointer-events: none;
+  transition:
+    transform 0.22s cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 0.22s cubic-bezier(0.3, 0.7, 0.2, 1),
+    height 0.22s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.site-nav.has-indicator a[aria-current="page"] {
+  background: none;
+  box-shadow: none;
+  color: var(--darkgray);
+}
+
+.site-nav.has-indicator a.is-active {
+  color: var(--secondary);
+}
+
+.site-nav.has-indicator a:hover {
+  background: color-mix(in srgb, var(--highlight) 60%, transparent);
+  color: var(--secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-indicator {
+    transition: none;
+  }
 }
 
 .site-nav a:focus-visible {

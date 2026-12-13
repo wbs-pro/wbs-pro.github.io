@@ -191,7 +191,7 @@ for (const block of emojiCss.split(/(?=\/\* )/)) {
   const inPiece = all.filter((cp) => used.has(cp))
   const rest = all.filter((cp) => !used.has(cp))
   const face = (name, range) =>
-    `@font-face {\n  font-family: 'Noto Emoji';\n  font-style: normal;\n  font-display: swap;\n  font-weight: ${EMOJI_WEIGHT};\n  src: ${url(name)};\n  unicode-range: ${range};\n}`
+    `@font-face {\n  font-family: 'Noto Emoji';\n  font-style: normal;\n  font-display: block;\n  font-weight: ${EMOJI_WEIGHT};\n  src: ${url(name)};\n  unicode-range: ${range};\n}`
 
   // the piece itself, for the emojis the site doesn't use yet
   if (rest.length > 0) {
@@ -212,7 +212,7 @@ fs.copyFileSync(path.join(emojiDir, "LICENSE"), path.join(outDir, "noto-emoji-LI
 rules.push(
   ...fallback,
   ...small,
-  `/* site-icons.woff2: emojis drawn as Bootstrap Icons */\n@font-face {\n  font-family: 'Site Icons';\n  font-style: normal;\n  font-display: swap;\n  font-weight: ${EMOJI_WEIGHT};\n  src: ${url("site-icons.woff2")};\n  unicode-range: ${toRange(icons.codepoints)};\n}`,
+  `/* site-icons.woff2: emojis drawn as Bootstrap Icons */\n@font-face {\n  font-family: 'Site Icons';\n  font-style: normal;\n  font-display: block;\n  font-weight: ${EMOJI_WEIGHT};\n  src: ${url("site-icons.woff2")};\n  unicode-range: ${toRange(icons.codepoints)};\n}`,
 )
 
 fs.writeFileSync(

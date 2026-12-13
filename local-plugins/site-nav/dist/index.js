@@ -1684,6 +1684,7 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
 }
 
 .site-nav ul {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1, 4px);
@@ -1696,6 +1697,8 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
 }
 
 .site-nav li {
+  position: relative;
+  z-index: 1;
   flex: 1 1 auto;
   margin: 0;
 }
@@ -1726,6 +1729,44 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
   background: var(--highlight);
   color: var(--secondary);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--secondary) 45%, transparent);
+}
+
+/* The highlight that slides from link to link (site-nav.client.ts); the
+   current link's own highlight then stands aside */
+.site-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: var(--radius-small, 6px);
+  background: var(--highlight);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--secondary) 45%, transparent);
+  pointer-events: none;
+  transition:
+    transform 0.22s cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 0.22s cubic-bezier(0.3, 0.7, 0.2, 1),
+    height 0.22s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.site-nav.has-indicator a[aria-current="page"] {
+  background: none;
+  box-shadow: none;
+  color: var(--darkgray);
+}
+
+.site-nav.has-indicator a.is-active {
+  color: var(--secondary);
+}
+
+.site-nav.has-indicator a:hover {
+  background: color-mix(in srgb, var(--highlight) 60%, transparent);
+  color: var(--secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-indicator {
+    transition: none;
+  }
 }
 
 .site-nav a:focus-visible {
@@ -1825,6 +1866,9 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
 }
 `;
 
+// client-script:C:\Users\$ROOT\Documents\GitHub\quartz\local-plugins\site-nav\src\site-nav.client.ts
+var site_nav_client_default = '"use strict";(()=>{var u=null;function a(n,e){let i=n.getBoundingClientRect(),r=e.getBoundingClientRect();return{x:r.left-i.left-n.clientLeft,y:r.top-i.top-n.clientTop,w:r.width,h:r.height}}function l(n,e,i){i||(n.style.transition="none"),n.style.transform=`translate(${e.x}px, ${e.y}px)`,n.style.width=`${e.w}px`,n.style.height=`${e.h}px`,i||(n.offsetWidth,n.style.transition="")}document.addEventListener("prenav",()=>{let n=document.querySelector(".site-nav ul"),e=n?.querySelector(".site-nav-indicator");u=n&&e?a(n,e):null});document.addEventListener("nav",()=>{let n=document.querySelector(".site-nav"),e=n?.querySelector("ul");if(!n||!e)return;e.querySelectorAll(".site-nav-indicator").forEach(t=>t.remove());let i=Array.from(e.querySelectorAll("a")),r=i.find(t=>t.getAttribute("aria-current")==="page");i.forEach(t=>t.classList.toggle("is-active",t===r));let d=u;if(u=null,!r){n.classList.remove("has-indicator");return}let s=document.createElement("span");s.className="site-nav-indicator",s.setAttribute("aria-hidden","true"),e.prepend(s),n.classList.add("has-indicator");let v=a(e,r);l(s,d??v,!1),d&&l(s,v,!0);let f=t=>{if(t.button!==0||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey)return;let c=t.currentTarget;i.forEach(o=>o.classList.toggle("is-active",o===c)),l(s,a(e,c),!0)};i.forEach(t=>t.addEventListener("click",f));let m=`${e.clientWidth}x${e.clientHeight}`,h=new ResizeObserver(()=>{let t=`${e.clientWidth}x${e.clientHeight}`;if(t===m)return;m=t;let c=i.find(o=>o.classList.contains("is-active"));c&&l(s,a(e,c),!1)});h.observe(e),window.addCleanup(()=>{i.forEach(t=>t.removeEventListener("click",f)),h.disconnect(),s.remove()})});})();\n';
+
 // site-nav/src/index.tsx
 import { jsx as jsx2, jsxs as jsxs2 } from "preact/jsx-runtime";
 var folderOf = (slug) => slug.endsWith("/index") ? slug.slice(0, -"index".length) : null;
@@ -1852,6 +1896,7 @@ var SiteNav = (userOpts) => {
     }) }) });
   };
   Component.css = site_nav_default;
+  Component.afterDOMLoaded = site_nav_client_default;
   return Component;
 };
 export {

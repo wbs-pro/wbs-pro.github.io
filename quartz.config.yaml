@@ -4,7 +4,8 @@ configuration:
   # Added to every tab title, so search results and bookmarks carry the name.
   pageTitleSuffix: " — William Bornet-Sédiey"
   enableSPA: true
-  enablePopovers: true
+  # No page previews on hover: visitors took them for the page and didn't click.
+  enablePopovers: false
   prefetch: viewport
   analytics:
     provider: umami
@@ -363,10 +364,13 @@ plugins:
       card:
         status: Looking for a cybersecurity apprenticeship
         facts:
-          - "📍 France"
+          - "📍 Île-de-France, France"
           - "💬 French · English"
+        # the resume in the browser's language; otherwise one part per language
+        resume:
+          - { lang: en, label: "📄 Resume (PDF)", href: /resume.pdf }
+          - { lang: fr, label: "📄 CV (PDF)", href: /cv.pdf }
         links:
-          - { label: "📄 Resume (PDF)", href: /resume.pdf }
           - { label: LinkedIn, href: "https://www.linkedin.com/in/williambornetsediey" }
           - { label: GitHub, href: "https://github.com/wbs-pro" }
           - { label: "📧 Contact", href: /contact }

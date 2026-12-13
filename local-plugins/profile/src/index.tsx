@@ -7,6 +7,7 @@
 // https://developers.google.com/search/docs/appearance/structured-data/profile-page
 import type { QuartzComponent, QuartzComponentProps } from "@quartz-community/types"
 import style from "./profile.css"
+import script from "inline:./profile.client.ts"
 
 interface CardLink {
   label: string
@@ -14,12 +15,20 @@ interface CardLink {
   href: string
 }
 
+interface ResumeLink extends CardLink {
+  // the resume's language, as browsers name it: "en", "fr"
+  lang: string
+}
+
 interface Card {
   // shown with a green dot, e.g. "Looking for a cybersecurity apprenticeship"
   status: string
   // short lines under the role, e.g. "📍 France"
   facts: string[]
-  // buttons; the first one is filled
+  // the filled button: the resume in the browser's language, or, for any
+  // other language, a "📄 Resume" button split into one part per language
+  resume: ResumeLink[]
+  // the other buttons
   links: CardLink[]
 }
 
@@ -42,11 +51,25 @@ const defaults: Options = {
   knowsLanguage: [],
 }
 
+// The browser's language ("fr-FR" -> "fr") picks the matching resume link;
+// for any other language both stay, as the parts of one button.
+const PICK = `(function(box){var l=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase().split("-")[0],a=box.querySelector('a[data-lang="'+l+'"]');box.classList.toggle("is-picked",!!a);box.querySelectorAll("a").forEach(function(x){x.classList.toggle("is-chosen",x===a)})})(document.currentScript.parentElement)`
+
+// "fr" -> "français", in that language, for screen readers
+const languageName = (lang: string) => {
+  try {
+    return new Intl.DisplayNames([lang], { type: "language" }).of(lang) ?? lang
+  } catch {
+    return lang
+  }
+}
+
 export const Profile = (userOpts?: Partial<Options>) => {
   const opts = { ...defaults, ...userOpts }
   const card: Card | undefined = opts.card && {
     status: opts.card.status ?? "",
     facts: opts.card.facts ?? [],
+    resume: opts.card.resume ?? [],
     links: opts.card.links ?? [],
   }
 
@@ -88,6 +111,28 @@ export const Profile = (userOpts?: Partial<Options>) => {
                 ))}
               </ul>
             )}
+            {card.resume.length > 0 && (
+              <div class="profile-card-resume">
+                <span class="profile-card-resume-label" aria-hidden="true">
+                  {card.resume[0].label}
+                </span>
+                {card.resume.map((link) => (
+                  <a
+                    href={link.href}
+                    hreflang={link.lang}
+                    lang={link.lang}
+                    data-lang={link.lang}
+                    aria-label={`${link.label.replace(/^\P{L}+/u, "")}, ${languageName(link.lang)}`}
+                  >
+                    <span class="profile-card-resume-full">{link.label}</span>
+                    <span class="profile-card-resume-short">{link.lang.toUpperCase()}</span>
+                  </a>
+                ))}
+                {/* picks the language before the card is first drawn (later
+                    pages: profile.client.ts) */}
+                <script dangerouslySetInnerHTML={{ __html: PICK }} />
+              </div>
+            )}
             {card.links.length > 0 && (
               <p class="profile-card-links">
                 {card.links.map((link) => (
@@ -109,5 +154,6 @@ export const Profile = (userOpts?: Partial<Options>) => {
   }
 
   Component.css = style
+  Component.afterDOMLoaded = script
   return Component
 }

@@ -53,16 +53,16 @@ this site.
 
 One folder per component plugin: `scroll-to-top`, `onboarding-tour`
 (intro.js 8.7.0, bundled; its v8 theme variables are mapped to the site's colours in `tour.css`), `gallery`, `page-stats` (writes into the footer's
-first line), `last-updated`, `site-nav` (the navigation bar in the `header` slot, links in its options; sticky through `custom.scss`, which sets `.page-header` to `display: contents`; it replaced the explorer, which is disabled with `explorer-helpers`, kept for re-enabling), `toc-follow` (script only: scrolls the TOC to the section being read), `explorer-helpers` (script only, disabled: saves folders
+first line), `last-updated`, `site-nav` (the navigation bar in the `header` slot, links in its options; sticky through `custom.scss`, which sets `.page-header` to `display: contents` and gives the header the top spacing and the page's fixed background; `site-nav.client.ts` slides one highlight element between links; it replaced the explorer, which is disabled with `explorer-helpers`, kept for re-enabling), `toc-follow` (script only: scrolls the TOC to the section being read), `explorer-helpers` (script only, disabled: saves folders
 opened by name, closes the small-screen menu), `contact-form` (posts to the
 form service in its `action` option; Formspree), `resume` (buttons and PDF
 viewer on the resume page; the deploy workflow fetches `/resume.pdf` from
-Reactive Resume), `profile` (tagline under the title, profile card under the search box on larger screens, schema.org Person on
+Reactive Resume), `profile` (tagline under the title, profile card under the search box on larger screens, whose resume button follows the browser's language: `/resume.pdf` or `/cv.pdf`, both from `resume/` via the deploy workflow, schema.org Person on
 the home page), `site-graph` (a copy of `@quartz-community/graph` 1.0.11,
 replacing it; changes marked `site:` in `graph.client.ts`), `image-compare` (a `[!compare]` callout with two images becomes a before/after slider; its images override Quartz's `content-visibility: auto`, which left off-screen sliders 2px tall), `skill-map` (a `[!skills]` callout of "Group: tool, tool" lines becomes chip rows plus an area overview; client scripts share one global scope, so give their functions unique names), `translate-bar` (a bar above the page for browsers not set to English: translates on the reader's device with the browser's Translator API, keeping the page's own elements and anything `translate="no"`; where that API is missing, its button says where the browser's own translator is (no script can open it), and the browser's own offer is hidden only while on-device translation works), and two emitters (`default` export, `category: emitter`):
 `site-fonts` (serves the woff2 fonts and draws emojis as Bootstrap Icons
 through a generated "Site Icons" font, `ICONS` map in `update-fonts.mjs`,
-Noto Emoji for the rest; regenerate with `npm run update-fonts`, which puts a content hash (`?v=`) in each font URL so browsers drop cached copies)
+Noto Emoji for the rest; regenerate with `npm run update-fonts`, which puts a content hash (`?v=`) in each font URL so browsers drop cached copies; `PRELOAD` in `src/index.tsx` preloads the fonts of the first paint by those same URLs)
 and `security-txt` (`/.well-known/security.txt`), and one transformer,
 `emoji-text` (removes U+FE0F at build time so every emoji uses the site's
 one-colour fonts). Explorer order and filter: `quartz.ts`; its

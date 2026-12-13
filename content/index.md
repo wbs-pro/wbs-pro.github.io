@@ -13,7 +13,7 @@ show-date: false
 I'm a DevOps system administrator apprentice at KN Consulting, where I run the IT support of an acquired company on my own, and I'm looking for a **cybersecurity apprenticeship** for my next step: ISCOD's Master's in Cybersecurity Management. This site documents what I learn and build: how I approach problems, the tools I use, and write-ups of my labs and projects.
 
 > [!facts] At a glance
-> - 📍 France
+> - 📍 Île-de-France, France
 > - 💬 French (native) · English (fluent)
 > - 💼 **Looking for a cybersecurity apprenticeship** (SOC, or systems and networks with a security focus): Master's at ISCOD, 24 months, fully online, flexible start
 > - 🎓 Now: DevOps System Administrator apprentice at KN Consulting (ISCOD Bachelor)

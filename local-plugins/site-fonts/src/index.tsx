@@ -13,8 +13,23 @@ import { fileURLToPath } from "node:url"
 import fontFaces from "./fonts.css"
 
 const FONT_DIR = "site-fonts"
-// Body text font, needed for the first paint of every page.
-const PRELOAD = "ibm-plex-sans-latin-400-normal.woff2"
+// Fonts on screen at the first paint of every page (text, bold and headings,
+// the site title, the navigation icons): fetched with the page rather than
+// once the styles have been read, so the page doesn't first show in the
+// system's fonts and colour emojis.
+const PRELOAD = [
+  "ibm-plex-sans-latin-400-normal.woff2",
+  "ibm-plex-sans-latin-600-normal.woff2",
+  "ibm-plex-sans-latin-700-normal.woff2",
+  "ibm-plex-mono-latin-400-normal.woff2",
+  "site-icons.woff2",
+]
+// The address fonts.css gives a file, with its fingerprint (?v=…): a preload
+// is only used for exactly the same address.
+const fontUrl = (file: string) =>
+  fontFaces.match(
+    new RegExp(`url\\((/static/plugins/${FONT_DIR}/${file.replace(/\./g, "\\.")}[^)]*)\\)`),
+  )?.[1] ?? `/static/plugins/${FONT_DIR}/${file}`
 // Emojis listed in update-fonts.mjs (ICONS) as Bootstrap Icons, then the rest
 const ICONS = "Site Icons"
 const EMOJI = "Noto Emoji"
@@ -51,13 +66,15 @@ const SiteFonts = () => ({
     // Quartz copies these files to static/plugins/site-fonts/.
     assets: [{ from: fileURLToPath(new URL("../fonts", import.meta.url)), to: FONT_DIR }],
     additionalHead: [
-      <link
-        rel="preload"
-        href={`/static/plugins/${FONT_DIR}/${PRELOAD}`}
-        as="font"
-        type="font/woff2"
-        crossOrigin="anonymous"
-      />,
+      ...PRELOAD.map((file) => (
+        <link
+          rel="preload"
+          href={fontUrl(file)}
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      )),
       // A few KB: inlined so no extra stylesheet blocks the first paint.
       <style
         dangerouslySetInnerHTML={{

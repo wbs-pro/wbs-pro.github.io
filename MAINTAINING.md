@@ -159,9 +159,11 @@ shows each option's description on hover.
 - Navigation bar (top of every page): `quartz.config.yaml` → `site-nav` →
   `links` (label, icon, the page's address without the leading `/`, and
   optional shorter labels: `short` for narrow windows, `phone` for phones).
-  It stays at the top of the window while the page scrolls (`custom.scss` →
-  "Navigation bar"; `--nav-clearance` there is the room a link to a heading
-  leaves above it). It replaced the explorer
+  It stays where it is while the page scrolls under it, level with the site
+  title (on phones: at the top of the window), and the current page's
+  highlight slides to the link clicked (`custom.scss` → "Navigation bar";
+  `--nav-clearance` there is where a link to a heading stops, under the bar).
+  It replaced the explorer
   (`@quartz-community/explorer`, now `enabled: false`); to bring the explorer
   back, set it and `explorer-helpers` to `enabled: true`.
 - Explorer order and hidden pages (when the explorer is on): `quartz.ts`. `pinned` lists the pages
@@ -169,6 +171,8 @@ shows each option's description on hover.
   pages, then folders, each group newest first. `hidden` lists pages left
   out of the explorer. Both use file names in lowercase without emoji. To
   hide a page everywhere use `unlisted: true`.
+- Page previews on hover (`configuration.enablePopovers`) are off: visitors
+  took them for the page and didn't click. Set `true` to bring them back.
 - Extra CSS: `quartz/styles/custom.scss`. Its rules win over plugin styles.
 
 ### The site's look
@@ -205,7 +209,9 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   the icons bigger or move them, change `ICON_LOOK` there. Each font's
   address carries a fingerprint of the file (`?v=…`), so browsers fetch a
   regenerated font at once instead of showing an old copy, where a new icon
-  is missing and its emoji shows in colour. The `emoji-text`
+  is missing and its emoji shows in colour. The fonts on screen at once
+  (text, bold, headings, site title, icons) are preloaded with the page, and
+  emojis stay blank, not in colour, for the moment their font loads. The `emoji-text`
   plugin removes the invisible "show in colour" character (U+FE0F) that
   some emojis carry, at build time only; the notes don't change.
 - Logos: GitHub and LinkedIn links in the footer and the home page buttons
@@ -257,7 +263,9 @@ and remove `typography`, `colors` and that option from the config.
 - The `profile` plugin shows the tagline under the title (`tagline`), a
   profile card under the search box on larger screens (`card`: what you are
   looking for, with a green light; your name and `jobTitle`; short facts;
-  buttons, the first one filled: resume PDF, LinkedIn, GitHub, contact) and,
+  `resume`: the filled button, which opens the resume in the browser's
+  language (English `/resume.pdf`, French `/cv.pdf`) and, for any other
+  language, is split into EN and FR; `links`: LinkedIn, GitHub, contact) and,
   on the home page only, adds schema.org data about you (name, description,
   LinkedIn and GitHub as `sameAs`), which search engines read. Keep it in
   step with LinkedIn when your headline changes, and the card in step with
@@ -311,8 +319,13 @@ for Monday's rebuild. The PDF's address is `RESUME_PDF_URL` in
 the site serves `resume/resume.pdf` from the repository instead (the
 workflow uses that file when it exists), and the "Online version" button is
 off (`profileUrl: ""`). To update it, replace `resume/resume.pdf` with the
-new export. Once the new resume is on rxresu.me, delete the `resume/` folder
-and set `profileUrl` back.
+new export. Once the new resume is on rxresu.me, delete
+`resume/resume.pdf` and set `profileUrl` back.
+
+The French version (CV) is `resume/cv.pdf`, served as `/cv.pdf` (the
+workflow copies it); the profile card offers it to browsers set to French.
+To update it, replace that file with the new export (from the vault's
+`Career` folder).
 
 What each built-in plugin does and its options: `docs/plugins/`, or run
 `npx quartz plugin list` and `npx quartz plugin config <name>`.
