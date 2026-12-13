@@ -37,6 +37,12 @@
       "commit": "local",
       "installedAt": "2026-12-12T16:12:52.277Z"
     },
+    "link-helpers": {
+      "source": "./local-plugins/link-helpers",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\link-helpers",
+      "commit": "local",
+      "installedAt": "2026-12-13T21:50:57.400Z"
+    },
     "onboarding-tour": {
       "source": "./local-plugins/onboarding-tour",
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\onboarding-tour",

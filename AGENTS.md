@@ -53,7 +53,7 @@ this site.
 
 One folder per component plugin: `scroll-to-top`, `onboarding-tour`
 (intro.js 8.7.0, bundled; its v8 theme variables are mapped to the site's colours in `tour.css`), `gallery`, `page-stats` (writes into the footer's
-first line), `last-updated`, `site-nav` (the navigation bar in the `header` slot, links in its options; sticky through `custom.scss`, which sets `.page-header` to `display: contents` and gives the header the top spacing and the page's fixed background; `site-nav.client.ts` slides one highlight element between links; it replaced the explorer, which is disabled with `explorer-helpers`, kept for re-enabling), `toc-follow` (script only: scrolls the TOC to the section being read), `explorer-helpers` (script only, disabled: saves folders
+first line), `last-updated`, `site-nav` (the navigation bar in the `header` slot, links in its options; sticky through `custom.scss`, which sets `.page-header` to `display: contents` and gives the header the top spacing and the page's fixed background; `site-nav.client.ts` slides one highlight element between links; it replaced the explorer, which is disabled with `explorer-helpers`, kept for re-enabling), `toc-follow` (script only: scrolls the TOC to the section being read), `link-helpers` (script only: links to other websites open in a new tab, beyond the notes' own `configuration.links.openLinksInNewTab`; the headings' `#` section links, drawn in `custom.scss`, get a tooltip), `explorer-helpers` (script only, disabled: saves folders
 opened by name, closes the small-screen menu), `contact-form` (posts to the
 form service in its `action` option; Formspree), `resume` (buttons and PDF
 viewer on the resume page; the deploy workflow fetches `/resume.pdf` from

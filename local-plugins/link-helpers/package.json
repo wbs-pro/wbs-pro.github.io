@@ -1,0 +1,38 @@
+{
+  "name": "link-helpers",
+  "version": "1.0.0",
+  "description": "Links to other websites open in a new tab; headings' section links get a tooltip.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "link-helpers",
+    "displayName": "Link helpers",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "components": {
+      "LinkHelpers": {
+        "displayName": "Link helpers",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 96
+      }
+    }
+  }
+}

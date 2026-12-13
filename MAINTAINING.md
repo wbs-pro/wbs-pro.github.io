@@ -222,6 +222,11 @@ a top bar with a full-screen menu on phones. Two places hold the look:
   show their logo, the Contact links an envelope (all Bootstrap Icons). They
   are drawn in `custom.scss` (section "Site logos"), matched by the link's
   address, so no note needs changing.
+- Links: links to other websites end with a small box-and-arrow icon (as on
+  Wikipedia) and open in a new tab (`configuration.links.openLinksInNewTab`
+  for the notes, the `link-helpers` plugin for everything else). Headings
+  show a `#` when hovered: a link to that section, to copy and share, with
+  the tooltip "Link to this section".
 - `quartz/styles/custom.scss`: the design rules (at the top of the file:
   spacing scale, control size, corners, highlight rings, which font for
   what), then shapes and details in sections: layout, the faint grid
@@ -285,7 +290,8 @@ and remove `typography`, `colors` and that option from the config.
   callout under "Start here" shows each link as a card (the link, then its
   description as a sub-item; an image embedded before the link tops the
   card, as on the What I Support page).
-- `❤️ What I Support` (address `/support`, linked from the footer) lists the
+- `❤️ What I Support` (address `/support`, linked on its own line in the
+  footer: the footer plugin's `message`) lists the
   organisations and people you support, as `> [!cards]` callouts. Logos are
   2:1 images with their own background in the vault's
   `Blog/Media/Support/` (`support-<name>.webp`).
@@ -365,7 +371,7 @@ The tour (intro.js) steps and wording are in `buildSteps` in
 `local-plugins/onboarding-tour/src/tour.client.ts`; its look is in `tour.css`
 next to it. The "Last updated" line under the date (`last-updated`) shows
 when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
-`modified`). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two compact rows of three on phones, and stays at the top of the window while the page scrolls. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
+`modified`). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two compact rows of three on phones, and stays at the top of the window while the page scrolls. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `link-helpers` opens links to other websites in a new tab and gives the headings' `#` section links their tooltip. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
 stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
 Its strips move on their own (`PIXELS_PER_SECOND` in `gallery.client.ts`)

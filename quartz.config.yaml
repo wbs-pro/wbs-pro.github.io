@@ -53,6 +53,9 @@ configuration:
         textHighlight: "#b3aa0288"
   links:
     markdownLinkResolution: shortest
+    # links to other websites open in a new tab (links outside the notes:
+    # local-plugins/link-helpers)
+    openLinksInNewTab: true
   contentIndex:
     enableSiteMap: true
     enableRSS: true
@@ -223,9 +226,10 @@ plugins:
   - source: "@quartz-community/footer"
     enabled: true
     options:
+      # its own line, apart from the contact and profile links
+      message: '<a href="/support">❤ What I support</a>'
       links:
         Contact: /contact
-        What I support: /support
         GitHub: https://github.com/wbs-pro
         LinkedIn: https://linkedin.com/in/williambornetsediey
     layout:
@@ -447,6 +451,15 @@ plugins:
     layout:
       position: afterBody
       priority: 95
+  # Links to other websites open in a new tab (those outside the notes);
+  # headings' "#" section links get a tooltip
+  - source: ./local-plugins/link-helpers
+    enabled: true
+    options: {}
+    order: 50
+    layout:
+      position: afterBody
+      priority: 96
 layout:
   groups:
     toolbar:
