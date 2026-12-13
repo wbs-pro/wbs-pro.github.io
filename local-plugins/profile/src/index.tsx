@@ -119,6 +119,9 @@ export const Profile = (userOpts?: Partial<Options>) => {
                 {card.resume.map((link) => (
                   <a
                     href={link.href}
+                    // a PDF: in a new tab, so the page being read stays open
+                    target="_blank"
+                    rel="noopener"
                     hreflang={link.lang}
                     lang={link.lang}
                     data-lang={link.lang}

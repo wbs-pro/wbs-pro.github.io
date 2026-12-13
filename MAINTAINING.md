@@ -264,7 +264,7 @@ and remove `typography`, `colors` and that option from the config.
   profile card under the search box on larger screens (`card`: what you are
   looking for, with a green light; your name and `jobTitle`; short facts;
   `resume`: the filled button, which opens the resume in the browser's
-  language (English `/resume.pdf`, French `/cv.pdf`) and, for any other
+  language (English `/resume.pdf`, French `/cv.pdf`; in a new tab) and, for any other
   language, is split into EN and FR; `links`: LinkedIn, GitHub, contact) and,
   on the home page only, adds schema.org data about you (name, description,
   LinkedIn and GitHub as `sameAs`), which search engines read. Keep it in

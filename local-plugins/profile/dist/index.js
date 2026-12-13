@@ -269,6 +269,8 @@ var Profile = (userOpts) => {
             "a",
             {
               href: link.href,
+              target: "_blank",
+              rel: "noopener",
               hreflang: link.lang,
               lang: link.lang,
               "data-lang": link.lang,

@@ -69,16 +69,21 @@ document.addEventListener("nav", () => {
   }
   links.forEach((a) => a.addEventListener("click", onClick))
 
-  // the bar changed size (window resized, labels changed): follow at once
-  let size = `${ul.clientWidth}x${ul.clientHeight}`
-  const resize = new ResizeObserver(() => {
-    const now = `${ul.clientWidth}x${ul.clientHeight}`
-    if (now === size) return
-    size = now
+  // a link or the bar changed size (window resized, fonts loaded, the page
+  // translated: "Resume" became "CV"): follow at once
+  const sizes = new Map<Element, string>()
+  const resize = new ResizeObserver((entries) => {
+    let changed = false
+    for (const entry of entries) {
+      const el = entry.target as HTMLElement
+      const now = `${el.offsetWidth}x${el.offsetHeight}`
+      if (sizes.has(el) && sizes.get(el) !== now) changed = true
+      sizes.set(el, now)
+    }
     const active = links.find((l) => l.classList.contains("is-active"))
-    if (active) siteNavPlace(indicator, siteNavBox(ul, active), false)
+    if (changed && active) siteNavPlace(indicator, siteNavBox(ul, active), false)
   })
-  resize.observe(ul)
+  for (const el of [ul, ...links]) resize.observe(el)
 
   window.addCleanup(() => {
     links.forEach((a) => a.removeEventListener("click", onClick))
