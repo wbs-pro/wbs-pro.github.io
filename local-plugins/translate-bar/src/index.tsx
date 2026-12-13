@@ -1,6 +1,7 @@
 import type { QuartzComponent, QuartzComponentConstructor } from "@quartz-community/types"
 import css from "./translate-bar.css"
 import script from "inline:./translate-bar.client.ts"
+import beforeScript from "inline:./translate-bar.before.client.ts"
 
 // An empty, hidden bar above the page. The script fills it in and shows it
 // only to readers whose browser language isn't English (see the client script).
@@ -14,6 +15,8 @@ export const TranslateBar = (() => {
   )
 
   TranslateBar.css = css
+  // turns the browser's own translate offer off early (see that file)
+  TranslateBar.beforeDOMLoaded = beforeScript
   TranslateBar.afterDOMLoaded = script
   return TranslateBar
 }) satisfies QuartzComponentConstructor
