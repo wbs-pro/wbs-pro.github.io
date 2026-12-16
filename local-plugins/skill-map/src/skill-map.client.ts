@@ -1,4 +1,4 @@
-// core: a core skill (**bold**); "": hands-on (plain); aware: know what it is, not used (*italic*)
+// core: core skill (**bold**); "": hands-on (plain); aware: aware of, not used yet (*italic*)
 type Level = "core" | "aware" | ""
 type Row = { label: Node[]; chips: { nodes: Node[]; level: Level }[] }
 
@@ -167,7 +167,7 @@ document.addEventListener("nav", () => {
   const summary = document.createElement("p")
   summary.className = "skill-total"
   summary.innerHTML =
-    `<strong>${total - aware}</strong> used hands-on, <strong>${aware}</strong> known of, ` +
+    `<strong>${total - aware}</strong> hands-on, <strong>${aware}</strong> aware of, ` +
     `across <strong>${areas.size}</strong> areas`
   const list = document.createElement("ul")
   list.className = "skill-areas"
@@ -220,8 +220,8 @@ document.addEventListener("nav", () => {
   legend.className = "skill-legend"
   legend.innerHTML =
     (core.length ? '<span class="skill-chip is-core">Core skill</span>' : "") +
-    '<span class="skill-chip">Used hands-on</span>' +
-    (aware ? '<span class="skill-chip is-aware">Know what it is, not used yet</span>' : "")
+    '<span class="skill-chip">Hands-on</span>' +
+    (aware ? '<span class="skill-chip is-aware">Aware of</span>' : "")
   nav.append(legend)
 
   const first = areas.keys().next().value as HTMLHeadingElement
