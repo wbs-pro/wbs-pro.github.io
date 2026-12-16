@@ -3,7 +3,7 @@ title: 🧰 Knowledge Base
 draft: false
 show-date: false
 created: 2024-09-23
-last-modified: 2026-12-16
+last-modified: 2026-12-17
 description: "The tools, systems and topics I have worked with in IT and cybersecurity, grouped by area: security operations, networking, systems, virtualization, cloud, monitoring, scripting and more."
 tags:
   - skills
@@ -18,10 +18,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 
 > [!skills]
 > - Security monitoring (SIEM): **Wazuh**, **Splunk (SPL)**, Elasticsearch, *Logstash*, *Kibana*, *ELK Stack*
+> - Windows logging: Sysmon, Windows Event Viewer
 > - Incident response (SIRP): **TheHive**
 > - Intrusion detection & prevention: **Snort**, CrowdSec, *Fail2Ban*, *Suricata*
-> - Threat intelligence: VirusTotal, MISP, CVE, CVSS scoring
-> - OSINT: *theHarvester*
+> - Threat intelligence: VirusTotal, MISP, AbuseIPDB, urlscan.io, CVE, CVSS scoring
+> - OSINT: Shodan, Censys, *theHarvester*
 > - Malware sandboxes: ANY.RUN
 > - Breach & exposure monitoring: Have I Been Pwned, Flare
 > - Deception: Canary tokens
@@ -33,6 +34,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Endpoint protection: Microsoft Defender (Microsoft 365), Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
 > - Offensive testing: Metasploit, SQLmap, netcat, ARTEX, Decepticon, *Burp Suite*
 > - Practice targets: OWASP Juice Shop, Metasploitable 2, DVWA
+> - Training platforms: Cybrary, LetsDefend, TryHackMe, Hack The Box
 > - Password attacks: rockyou wordlist
 > - Hardware hacking tools: *Flipper Zero*, *Flipper One*, *USB Rubber Ducky*, *Bash Bunny*, *O.MG Cable*, *WiFi Pineapple*, *Rayhunter*, *mouse jigglers*
 > - Reverse engineering: x64dbg, ImHex, HxD, Cheat Engine, *Ghidra*, REA (Reverse Engineer Anything)
@@ -65,7 +67,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Windows: 95, 98, 2000, XP, 7, 8.1, 10, 11
 > - Apple: iOS
 > - Compatibility & graphics: Wine, Vulkan
-> - Windows administration: **Active Directory**, Group Policy, Windows services, command line, registry edits
+> - Windows administration: **Active Directory**, Windows Server, Group Policy, Windows services, command line, registry edits
 > - Windows tools: Sysinternals Suite (Process Monitor), NirSoft utilities (NirLauncher), Windows Sandbox, Everything, DevToys, WinDirStat, TreeSize, CompactGUI, Beyond Compare 5, WinMerge, TeraCopy, Bulk Crap Uninstaller, Display Driver Uninstaller (DDU)
 > - Archivers: 7-Zip, *NanaZip*, WinRAR
 > - Windows tuning: PowerToys, O&O ShutUp10++, ViVeTool, Windhawk, Rectify11, Rebound11, MicaForEveryone, Wintoys, Windows To Go, Windows Subsystem for Android
@@ -85,6 +87,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 
 > [!skills]
 > - Microsoft 365 administration: **Microsoft 365 admin center**, Exchange admin center, Teams admin center, **Entra ID**
+> - Microsoft 365 apps: SharePoint, OneDrive
 > - Cloud platforms: Azure, Oracle Cloud, *AWS*, *Google Cloud*
 > - Infrastructure as code: Terraform
 > - Cost management: *OpenCost*
@@ -121,7 +124,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Defence: vulnerability assessment, threat detection, incident response, firewalls, web application firewalls (WAF), rate limiting, intrusion detection and prevention (IDS/IPS), antivirus, backup and recovery strategies
 > - Threat models: Cyber Kill Chain, Unified Kill Chain, **MITRE ATT&CK**
 > - Attacks: SQL injection, DDoS, rainbow tables, credential stuffing, session hijacking, command and control (C2)
-> - Frameworks & standards: OWASP, **NIS 2**, *NIST CSF*, *ISO 27001*, ITIL, *SANS*
+> - Frameworks & standards: OWASP, **NIS 2**, *NIST CSF*, *ISO 27001*, ITIL, *SANS*, ISO 27035
 > - Digital evidence standards: ISO 27037, ISO 27041, ISO 27042, ISO 27043
 > - Cryptography: symmetric and asymmetric encryption, hashing, RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Keys & secrets: public and private keys, SSH keys, secrets management
