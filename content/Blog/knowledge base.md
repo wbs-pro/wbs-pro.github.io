@@ -17,9 +17,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🔒 Security operations
 
 > [!skills]
-> - Security monitoring (SIEM): Wazuh, Splunk (SPL), Elasticsearch, *Logstash*, *Kibana*, *ELK Stack*
-> - Incident response (SIRP): TheHive
-> - Intrusion detection & prevention: Snort, CrowdSec, *Fail2Ban*, *Suricata*
+> - Security monitoring (SIEM): **Wazuh**, **Splunk (SPL)**, Elasticsearch, *Logstash*, *Kibana*, *ELK Stack*
+> - Incident response (SIRP): **TheHive**
+> - Intrusion detection & prevention: **Snort**, CrowdSec, *Fail2Ban*, *Suricata*
 > - Threat intelligence: VirusTotal, MISP, CVE, CVSS scoring
 > - OSINT: *theHarvester*
 > - Malware sandboxes: ANY.RUN
@@ -27,7 +27,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Deception: Canary tokens
 > - Digital forensics: Autopsy, Volatility 3, DumpIt, ExifTool
 > - Encryption & keys: VeraCrypt, BitLocker, GnuPG (GPG), Kleopatra
-> - Vulnerability scanning: OpenVAS, Nessus, Nikto, *Qualys*
+> - Vulnerability scanning: **OpenVAS**, Nessus, Nikto, *Qualys*
 > - Hardening audit: *Lynis*
 > - Secret scanning: Gitleaks
 > - Endpoint protection: Microsoft Defender (Microsoft 365), Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
@@ -42,7 +42,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🌐 Networking
 
 > [!skills]
-> - Analysis & simulation: Wireshark, Nmap, *Angry IP Scanner*, Advanced IP Scanner, GNS3, PCAPdroid
+> - Analysis & simulation: **Wireshark**, **Nmap**, *Angry IP Scanner*, Advanced IP Scanner, GNS3, PCAPdroid
 > - Traffic control: NetLimiter
 > - Firewalls & routers: pfSense, OpenWrt
 > - VPN & mesh networks: OpenVPN, WireGuard, Tailscale, headscale
@@ -84,7 +84,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## ☁️ Cloud & Microsoft 365
 
 > [!skills]
-> - Microsoft 365 administration: **Microsoft 365 admin center**, Exchange admin center, Teams admin center, Entra ID
+> - Microsoft 365 administration: **Microsoft 365 admin center**, Exchange admin center, Teams admin center, **Entra ID**
 > - Cloud platforms: Azure, Oracle Cloud, *AWS*, *Google Cloud*
 > - Infrastructure as code: Terraform
 > - Cost management: *OpenCost*
@@ -119,9 +119,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Security: risk analysis, least privilege, privileged access management (PAM), log analysis, EDR, network detection, OSINT, access control, patch management, file metadata cleanup, security ticketing
 > - Defence: vulnerability assessment, threat detection, incident response, firewalls, web application firewalls (WAF), rate limiting, intrusion detection and prevention (IDS/IPS), antivirus, backup and recovery strategies
-> - Threat models: Cyber Kill Chain, Unified Kill Chain, MITRE ATT&CK
+> - Threat models: Cyber Kill Chain, Unified Kill Chain, **MITRE ATT&CK**
 > - Attacks: SQL injection, DDoS, rainbow tables, credential stuffing, session hijacking, command and control (C2)
-> - Frameworks & standards: OWASP, NIS 2, *NIST CSF*, *ISO 27001*, ITIL, *SANS*
+> - Frameworks & standards: OWASP, **NIS 2**, *NIST CSF*, *ISO 27001*, ITIL, *SANS*
 > - Digital evidence standards: ISO 27037, ISO 27041, ISO 27042, ISO 27043
 > - Cryptography: symmetric and asymmetric encryption, hashing, RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Keys & secrets: public and private keys, SSH keys, secrets management
@@ -155,9 +155,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🖥️ Remote access & support
 
 > [!skills]
-> - Remote desktop: **RustDesk**, TeamViewer, AnyDesk, VNC, Microsoft Remote Desktop
+> - Remote desktop: RustDesk, TeamViewer, AnyDesk, VNC, Microsoft Remote Desktop
 > - Remote shell: **SSH**
-> - File transfer: **WinSCP**, LocalSend
+> - File transfer: WinSCP, LocalSend
 
 ## ⚙️ Hardware
 
@@ -190,13 +190,13 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## ✨ AI tools
 
 > [!skills]
-> - Language models: **Claude Opus 5.5**, Claude Fable 5.2, **GPT Astra**, Gemini Neon, **Qwen**, **DeepSeek**, Kimi, Mistral, **Hermes**, *Claude Mythos*, *GPT Cyber*, *Gemini Titanium*
-> - Local language models: **LM Studio**, Ollama, Jan, GPT4All
+> - Language models: Claude Opus 5.5, Claude Fable 5.2, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes, *Claude Mythos*, *GPT Cyber*, *Gemini Titanium*
+> - Local language models: LM Studio, Ollama, Jan, GPT4All
 > - Speech & text recognition: Whisper, OCR
 > - GPU computing: CUDA
 > - Coding agents & orchestration: **Claude Code**, Codex, GitHub Copilot, Herdr
 > - AI assistants: Microsoft Copilot (Windows)
-> - AI search: **Perplexity**
+> - AI search: Perplexity
 > - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack, AI upscaling (Upscayl)
 > - Browser agents: browser-use
 
