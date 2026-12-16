@@ -1,4 +1,5 @@
-type Level = "core" | "familiar" | ""
+// core: a core skill (**bold**); "": hands-on (plain); aware: know what it is, not used (*italic*)
+type Level = "core" | "aware" | ""
 type Row = { label: Node[]; chips: { nodes: Node[]; level: Level }[] }
 
 // Split a list item's content into "label: chip, chip, …". Text is split at
@@ -21,7 +22,7 @@ function parseItem(li: HTMLLIElement): Row {
     if (nodes.length === 1 && nodes[0] instanceof HTMLElement) {
       const tag = nodes[0].tagName
       if (tag === "STRONG" || tag === "B") level = "core"
-      if (tag === "EM" || tag === "I") level = "familiar"
+      if (tag === "EM" || tag === "I") level = "aware"
       if (level) return row.chips.push({ nodes: Array.from(nodes[0].childNodes), level })
     }
     row.chips.push({ nodes, level })
@@ -85,15 +86,16 @@ function trim(nodes: Node[]): Node[] {
   return out
 }
 
-function buildSkillRows(callout: HTMLElement): { count: number; levels: Set<Level> } {
+type Built = { count: number; aware: number; core: HTMLLIElement[] }
+
+function buildSkillRows(callout: HTMLElement): Built {
   const list = callout.querySelector<HTMLUListElement>(".callout-content > ul")
-  const levels = new Set<Level>()
-  if (!list) return { count: 0, levels }
+  const built: Built = { count: 0, aware: 0, core: [] }
+  if (!list) return built
   const rows = Array.from(list.querySelectorAll<HTMLLIElement>(":scope > li")).map(parseItem)
 
   const dl = document.createElement("dl")
   dl.className = "skill-rows"
-  let count = 0
   for (const row of rows) {
     const dt = document.createElement("dt")
     dt.className = "skill-label"
@@ -108,16 +110,17 @@ function buildSkillRows(callout: HTMLElement): { count: number; levels: Set<Leve
       li.className = "skill-chip" + (chip.level ? ` is-${chip.level}` : "")
       li.append(...chip.nodes)
       ul.append(li)
-      levels.add(chip.level)
-      count++
+      built.count++
+      if (chip.level === "aware") built.aware++
+      if (chip.level === "core") built.core.push(li)
     }
     dd.append(ul)
     if (row.label.length === 0) dl.classList.add("has-unlabelled")
     dl.append(dt, dd)
   }
   list.replaceWith(dl)
-  callout.dataset.skillCount = String(count)
-  return { count, levels }
+  callout.dataset.skillCount = String(built.count)
+  return built
 }
 
 document.addEventListener("nav", () => {
@@ -131,12 +134,14 @@ document.addEventListener("nav", () => {
   // Each callout counts towards the area heading (h2) above it.
   const headings = Array.from(article.querySelectorAll<HTMLHeadingElement>("h2[id]"))
   const areas = new Map<HTMLHeadingElement, number>()
-  const levels = new Set<Level>()
+  const core: HTMLLIElement[] = []
   let total = 0
+  let aware = 0
   for (const callout of callouts) {
     const built = buildSkillRows(callout)
-    built.levels.forEach((l) => levels.add(l))
+    core.push(...built.core)
     total += built.count
+    aware += built.aware
     const heading = headings
       .filter((h) => h.compareDocumentPosition(callout) & Node.DOCUMENT_POSITION_FOLLOWING)
       .pop()
@@ -161,7 +166,9 @@ document.addEventListener("nav", () => {
   nav.setAttribute("aria-label", "Areas on this page")
   const summary = document.createElement("p")
   summary.className = "skill-total"
-  summary.innerHTML = `<strong>${total}</strong> tools and topics across <strong>${areas.size}</strong> areas`
+  summary.innerHTML =
+    `<strong>${total - aware}</strong> used hands-on, <strong>${aware}</strong> known of, ` +
+    `across <strong>${areas.size}</strong> areas`
   const list = document.createElement("ul")
   list.className = "skill-areas"
   for (const [heading, count] of areas) {
@@ -183,18 +190,39 @@ document.addEventListener("nav", () => {
     li.append(a)
     list.append(li)
   }
-  nav.append(summary, list)
-  if (levels.has("core") || levels.has("familiar")) {
-    const legend = document.createElement("p")
-    legend.className = "skill-legend"
-    const parts = []
-    if (levels.has("core")) parts.push('<span class="skill-chip is-core">Use regularly</span>')
-    parts.push('<span class="skill-chip">Have used</span>')
-    if (levels.has("familiar"))
-      parts.push('<span class="skill-chip is-familiar">Familiar with</span>')
-    legend.innerHTML = parts.join("")
-    nav.append(legend)
+  nav.append(summary)
+
+  // the **bold** chips, gathered once (same name twice shows once)
+  if (core.length) {
+    const box = document.createElement("div")
+    box.className = "skill-core"
+    const title = document.createElement("p")
+    title.className = "skill-label"
+    title.textContent = "Core skills"
+    const chips = document.createElement("ul")
+    chips.className = "skill-chips"
+    chips.translate = false
+    const seen = new Set<string>()
+    for (const chip of core) {
+      const name = chip.textContent?.trim() ?? ""
+      if (seen.has(name)) continue
+      seen.add(name)
+      const copy = chip.cloneNode(true) as HTMLLIElement
+      copy.querySelectorAll("a").forEach((a) => (a.dataset.noPopover = "true"))
+      chips.append(copy)
+    }
+    box.append(title, chips)
+    nav.append(box)
   }
+
+  nav.append(list)
+  const legend = document.createElement("p")
+  legend.className = "skill-legend"
+  legend.innerHTML =
+    (core.length ? '<span class="skill-chip is-core">Core skill</span>' : "") +
+    '<span class="skill-chip">Used hands-on</span>' +
+    (aware ? '<span class="skill-chip is-aware">Know what it is, not used yet</span>' : "")
+  nav.append(legend)
 
   const first = areas.keys().next().value as HTMLHeadingElement
   const anchor = first.parentElement?.classList.contains("el-h2") ? first.parentElement : first
