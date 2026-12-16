@@ -17,43 +17,43 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🔒 Security operations
 
 > [!skills]
-> - Security monitoring (SIEM): **Wazuh**, **Splunk (SPL)**, Elasticsearch, *Logstash*, *Kibana*, *ELK Stack*
-> - Incident response (SIRP): **TheHive**
-> - Intrusion detection & prevention: **Snort**, CrowdSec, *Fail2Ban*, *Suricata*
+> - Security monitoring (SIEM): Wazuh, Splunk (SPL), Elasticsearch, *Logstash*, *Kibana*, *ELK Stack*
+> - Incident response (SIRP): TheHive
+> - Intrusion detection & prevention: Snort, CrowdSec, *Fail2Ban*, *Suricata*
 > - Threat intelligence: VirusTotal, MISP, CVE, CVSS scoring
-> - OSINT: theHarvester
+> - OSINT: *theHarvester*
 > - Malware sandboxes: ANY.RUN
 > - Breach & exposure monitoring: Have I Been Pwned, Flare
 > - Deception: Canary tokens
 > - Digital forensics: Autopsy, Volatility 3, DumpIt, ExifTool
 > - Encryption & keys: VeraCrypt, BitLocker, GnuPG (GPG), Kleopatra
-> - Vulnerability scanning: **OpenVAS**, Nessus, Nikto, *Qualys*
+> - Vulnerability scanning: OpenVAS, Nessus, Nikto, *Qualys*
 > - Hardening audit: *Lynis*
 > - Secret scanning: Gitleaks
 > - Endpoint protection: Microsoft Defender (Microsoft 365), Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
-> - Offensive testing: **Metasploit**, SQLmap, netcat, ARTEX, Decepticon, *Burp Suite*
+> - Offensive testing: Metasploit, SQLmap, netcat, ARTEX, Decepticon, *Burp Suite*
 > - Practice targets: OWASP Juice Shop, Metasploitable 2, DVWA
 > - Password attacks: rockyou wordlist
 > - Hardware hacking tools: *Flipper Zero*, *Flipper One*, *USB Rubber Ducky*, *Bash Bunny*, *O.MG Cable*, *WiFi Pineapple*, *Rayhunter*, *mouse jigglers*
-> - Reverse engineering: x64dbg, ImHex, HxD, Cheat Engine, *Ghidra*, *REA (Reverse Engineer Anything)*
+> - Reverse engineering: x64dbg, ImHex, HxD, Cheat Engine, *Ghidra*, REA (Reverse Engineer Anything)
 > - Privacy & cleanup: BleachBit, *Paperweight*
-> - AI safety evaluation: HarmBench
+> - AI safety evaluation: *HarmBench*
 
 ## 🌐 Networking
 
 > [!skills]
-> - Analysis & simulation: **Wireshark**, **Nmap**, Angry IP Scanner, Advanced IP Scanner, GNS3, PCAPdroid
+> - Analysis & simulation: Wireshark, Nmap, *Angry IP Scanner*, Advanced IP Scanner, GNS3, PCAPdroid
 > - Traffic control: NetLimiter
 > - Firewalls & routers: pfSense, OpenWrt
 > - VPN & mesh networks: OpenVPN, WireGuard, Tailscale, headscale
 > - DNS & edge: Cloudflare, Cloudflare Tunnel, Technitium DNS Server, Quad9, *Pi-hole*
-> - Bluetooth & radio: nRF Connect, Bluetooth LE Spam, Meshtastic, *LoRa*, *Zigbee*
+> - Bluetooth & radio: nRF Connect, *Bluetooth LE Spam*, Meshtastic, *LoRa*, *Zigbee*
 > - Hardware: switches, RJ45 cabling, Wi-Fi 6, Wi-Fi 7
 
 ## 💿 Operating systems
 
 > [!skills]
-> - Linux, Debian-based: Debian, Devuan, Ubuntu, Lubuntu, Linux Mint, *MX Linux*, Knoppix, Parrot OS, Kali Linux, Kali Purple, REMnux, Tails, *Zorin OS*, *Pop!_OS*
+> - Linux, Debian-based: Debian, Devuan, Ubuntu, Lubuntu, Linux Mint, *MX Linux*, Knoppix, Parrot OS, Kali Linux, Kali Purple, *REMnux*, Tails, *Zorin OS*, *Pop!_OS*
 > - Linux, Arch-based: Arch Linux, EndeavourOS, BlackArch, SteamOS, *Manjaro*
 > - Linux, Red Hat-based: *Fedora*, *CentOS*, *Rocky Linux*
 > - Linux, other: QubesOS, NixOS, *openSUSE*, *Gentoo*, *Slackware*, *Void Linux*
@@ -67,24 +67,24 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Compatibility & graphics: Wine, Vulkan
 > - Windows administration: **Active Directory**, Group Policy, Windows services, command line, registry edits
 > - Windows tools: Sysinternals Suite (Process Monitor), NirSoft utilities (NirLauncher), Windows Sandbox, Everything, DevToys, WinDirStat, TreeSize, CompactGUI, Beyond Compare 5, WinMerge, TeraCopy, Bulk Crap Uninstaller, Display Driver Uninstaller (DDU)
-> - Archivers: 7-Zip, NanaZip, WinRAR
+> - Archivers: 7-Zip, *NanaZip*, WinRAR
 > - Windows tuning: PowerToys, O&O ShutUp10++, ViVeTool, Windhawk, Rectify11, Rebound11, MicaForEveryone, Wintoys, Windows To Go, Windows Subsystem for Android
 > - Android, root & mods: ADB, bootloader unlocking, Magisk (Alpha, Canary, Kitsune), KernelSU, Zygisk, BusyBox, Sui, LSPosed, Vector, HMA-OSS, EX Kernel Manager, Advanced Charging Controller
 > - Android, integrity & attestation: Play Integrity, TEE, keyboxes, VBMeta, Duck Detector, Native Detector
 > - Android, apps & backup: microG, F-Droid, Neo Store, Termux, Neo Backup, Titanium Backup
-> - Android, custom ROMs: LineageOS, Kali NetHunter, CalyxOS, CopperheadOS, GrapheneOS
+> - Android, custom ROMs: LineageOS, Kali NetHunter, CalyxOS, *CopperheadOS*, GrapheneOS
 
 ## 📦 Virtualization & containers
 
 > [!skills]
 > - Hypervisors: Hyper-V, VMware Workstation Pro, Oracle VirtualBox, QEMU, KVM, _Proxmox_
-> - Containers: **Docker**, *Kubernetes*
+> - Containers: **Docker**, Kubernetes
 > - Linux on Windows: Windows Subsystem for Linux (WSL)
 
 ## ☁️ Cloud & Microsoft 365
 
 > [!skills]
-> - Microsoft 365 administration: Microsoft 365 admin center, Exchange admin center, Teams admin center, **Entra ID**
+> - Microsoft 365 administration: **Microsoft 365 admin center**, Exchange admin center, Teams admin center, Entra ID
 > - Cloud platforms: Azure, Oracle Cloud, *AWS*, *Google Cloud*
 > - Infrastructure as code: Terraform
 > - Cost management: *OpenCost*
@@ -106,11 +106,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## ⌨️ Scripting & automation
 
 > [!skills]
-> - Scripting: **Bash**, Batch, **PowerShell**, **Python**, regular expressions
-> - Programming: Rust, Java
-> - Python web apps: Streamlit
-> - Version control: **Git**, GitHub, GitLab
-> - Package managers: winget, Scoop, Chocolatey, UniGetUI, Nix, pacman, npm, Cargo, Bun
+> - Scripting: Bash, Batch, **PowerShell**, regular expressions
+> - Programming (basics, AI-assisted): Python, Rust, Java
+> - Python web apps (AI-assisted): Streamlit
+> - Version control: **Git**, GitHub, GitLab, Gitea
+> - Package managers: winget, Scoop, Chocolatey, UniGetUI, Nix, pacman, npm, Cargo, *Bun*
 > - Workflow automation: n8n (self-hosted), Power Automate, MacroDroid, macros
 > - Shell prompt: Oh My Posh
 
@@ -121,13 +121,14 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Defence: vulnerability assessment, threat detection, incident response, firewalls, web application firewalls (WAF), rate limiting, intrusion detection and prevention (IDS/IPS), antivirus, backup and recovery strategies
 > - Threat models: Cyber Kill Chain, Unified Kill Chain, MITRE ATT&CK
 > - Attacks: SQL injection, DDoS, rainbow tables, credential stuffing, session hijacking, command and control (C2)
-> - Frameworks & standards: OWASP, *NIST CSF*, *ISO 27001*, *ITIL*, *SANS*
+> - Frameworks & standards: OWASP, NIS 2, *NIST CSF*, *ISO 27001*, *ITIL*, *SANS*
+> - Digital evidence standards: ISO 27037, ISO 27041, ISO 27042, ISO 27043
 > - Cryptography: symmetric and asymmetric encryption, hashing, RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Keys & secrets: public and private keys, SSH keys, secrets management
 > - Authentication: MFA (2FA), one-time passwords (OTP), passkeys, single sign-on (SSO), *Kerberos*
 > - Encoding & integrity: Base64, checksums, QR codes
 > - Systems: file systems, command-line interfaces
-> - Networking: OSI model, TCP/IP, IP addressing, network devices, reverse proxy, VPN, deep packet inspection (DPI), network troubleshooting, *mesh networks*, *IoT*
+> - Networking: OSI model, TCP/IP, IP addressing, network devices, reverse proxy, VPN, deep packet inspection (DPI), network troubleshooting, mesh networks, IoT
 > - Web: APIs, HTTP status codes (404, 451…)
 > - Email: POP3, IMAP, Exchange, email header analysis
 > - Tracking & bot detection: tracking pixels, mouse jitter
@@ -138,8 +139,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 📋 Project management
 
 > [!skills]
-> - Methods: Agile, Scrum, V-model, Waterfall
+> - Methods: Agile, Scrum, Kanban, V-model, Waterfall
 > - Practices: sprints, user stories, stand-ups, post-mortems
+> - Tools: Jira, Confluence, Trello
 > - Prioritisation & tracking: MoSCoW, value/effort matrix, KPIs
 
 ## 🗃️ Backup, recovery & diagnostics
@@ -153,9 +155,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🖥️ Remote access & support
 
 > [!skills]
-> - Remote desktop: RustDesk, TeamViewer, AnyDesk, VNC, Microsoft Remote Desktop
-> - Remote shell: SSH
-> - File transfer: WinSCP, LocalSend
+> - Remote desktop: **RustDesk**, TeamViewer, AnyDesk, VNC, Microsoft Remote Desktop
+> - Remote shell: **SSH**
+> - File transfer: **WinSCP**, LocalSend
 
 ## ⚙️ Hardware
 
@@ -169,15 +171,15 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Memory: DDR3, DDR4, DDR5, XMP, overclocking, timings and latency
 > - Cooling & power: air cooling, water cooling, PSU sizing and specifications
 > - Tuning & monitoring tools: AMD Ryzen Master, MSI Afterburner, RivaTuner Statistics Server, HWiNFO, AIDA64, CPU-Z, GPU-Z
-> - CPU architectures: *ARM*, *RISC-V*
+> - CPU architectures: ARM, *RISC-V*
 > - Systems: workstations, servers
 
 ## 📊 Productivity & development
 
 > [!skills]
-> - Notes & documentation: [[Obsidian]], Logseq, Joplin, Foam, Notion, Capacities, BookStack
-> - Code editors: VS Code, VSCodium, Cursor, Windsurf, Zed, Antigravity
-> - Web development: HTML, CSS, JavaScript, TypeScript, Node.js, Markdown, XML, Astro
+> - Notes & documentation: [[Obsidian]], Markdown, Logseq, Joplin, *Foam*, Notion, Capacities, BookStack
+> - Code editors: VS Code, VSCodium, Cursor, Windsurf, Zed, *Antigravity*
+> - Web development (basics, AI-assisted): HTML, CSS, JavaScript, TypeScript, Node.js, XML, Astro
 > - Email testing: MailHog
 > - Website audit: Screaming Frog SEO Spider
 > - Business software (ERP): Odoo
@@ -188,13 +190,13 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## ✨ AI tools
 
 > [!skills]
-> - Language models: Claude Opus 5.5, Claude Fable 5.2, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes, *Claude Mythos*, *GPT Cyber*, *Gemini Titanium*
-> - Local language models: LM Studio, Ollama, Jan, GPT4All
+> - Language models: **Claude Opus 5.5**, Claude Fable 5.2, **GPT Astra**, Gemini Neon, **Qwen**, **DeepSeek**, Kimi, Mistral, **Hermes**, *Claude Mythos*, *GPT Cyber*, *Gemini Titanium*
+> - Local language models: **LM Studio**, Ollama, Jan, GPT4All
 > - Speech & text recognition: Whisper, OCR
 > - GPU computing: CUDA
-> - Coding agents & orchestration: Claude Code, Codex, GitHub Copilot, Herdr
+> - Coding agents & orchestration: **Claude Code**, Codex, GitHub Copilot, Herdr
 > - AI assistants: Microsoft Copilot (Windows)
-> - AI search: Perplexity
+> - AI search: **Perplexity**
 > - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack, AI upscaling (Upscayl)
 > - Browser agents: browser-use
 
