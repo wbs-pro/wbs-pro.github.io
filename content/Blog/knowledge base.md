@@ -19,7 +19,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Security monitoring (SIEM): Wazuh, Splunk (SPL), Elasticsearch, *Logstash*, *Kibana*, *ELK Stack*
 > - Incident response (SIRP): TheHive
-> - Intrusion detection & prevention: Snort, CrowdSec, Fail2Ban, *Suricata*
+> - Intrusion detection & prevention: Snort, CrowdSec, *Fail2Ban*, *Suricata*
 > - Threat intelligence: **VirusTotal**, MISP, CVE, CVSS scoring
 > - OSINT: theHarvester
 > - Malware sandboxes: ANY.RUN
@@ -30,10 +30,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Vulnerability scanning: OpenVAS, Nessus, Nikto, *Qualys*
 > - Hardening audit: *Lynis*
 > - Secret scanning: Gitleaks
-> - Endpoint protection: Microsoft Defender (Microsoft 365), Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
+> - Endpoint protection: Microsoft Defender (Microsoft 365), Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, **Malwarebytes AdwCleaner**
 > - Offensive testing: Metasploit, SQLmap, netcat, ARTEX, Decepticon, *Burp Suite*
 > - Practice targets: **OWASP Juice Shop**, Metasploitable 2, DVWA
 > - Password attacks: rockyou wordlist
+> - Hardware hacking tools: *Flipper Zero*, *Flipper One*, *USB Rubber Ducky*, *Bash Bunny*, *O.MG Cable*, *WiFi Pineapple*, *Rayhunter*, *mouse jigglers*
 > - Reverse engineering: x64dbg, ImHex, HxD, Cheat Engine, *Ghidra*, *REA (Reverse Engineer Anything)*
 > - Privacy & cleanup: BleachBit, *Paperweight*
 > - AI safety evaluation: HarmBench
@@ -46,7 +47,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Firewalls & routers: pfSense, OpenWrt
 > - VPN & mesh networks: OpenVPN, WireGuard, **Tailscale**, headscale
 > - DNS & edge: **Cloudflare**, Cloudflare Tunnel, Technitium DNS Server, Quad9, *Pi-hole*
-> - Bluetooth & radio: nRF Connect, Bluetooth LE Spam, Meshtastic
+> - Bluetooth & radio: nRF Connect, Bluetooth LE Spam, Meshtastic, *LoRa*, *Zigbee*
 > - Hardware: switches, RJ45 cabling, Wi-Fi 6, Wi-Fi 7
 
 ## 💿 Operating systems
@@ -119,14 +120,14 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Security: risk analysis, least privilege, privileged access management (PAM), log analysis, EDR, network detection, OSINT, access control, patch management, file metadata cleanup, security ticketing
 > - Defence: vulnerability assessment, threat detection, incident response, firewalls, web application firewalls (WAF), rate limiting, intrusion detection and prevention (IDS/IPS), antivirus, backup and recovery strategies
 > - Threat models: Cyber Kill Chain, Unified Kill Chain, MITRE ATT&CK
-> - Attacks: SQL injection, DDoS, rainbow tables, command and control (C2)
+> - Attacks: SQL injection, DDoS, rainbow tables, credential stuffing, session hijacking, command and control (C2)
 > - Frameworks & standards: OWASP, *NIST CSF*, *ISO 27001*, *ITIL*, *SANS*
-> - Cryptography: hashing, RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
+> - Cryptography: symmetric and asymmetric encryption, hashing, RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Keys & secrets: public and private keys, SSH keys, secrets management
 > - Authentication: MFA (2FA), one-time passwords (OTP), passkeys, single sign-on (SSO), *Kerberos*
 > - Encoding & integrity: Base64, checksums, QR codes
 > - Systems: file systems, command-line interfaces
-> - Networking: OSI model, TCP/IP, IP addressing, network devices, reverse proxy, VPN, deep packet inspection (DPI), network troubleshooting
+> - Networking: OSI model, TCP/IP, IP addressing, network devices, reverse proxy, VPN, deep packet inspection (DPI), network troubleshooting, *mesh networks*, *IoT*
 > - Web: APIs, HTTP status codes (404, 451…)
 > - Email: POP3, IMAP, Exchange, email header analysis
 > - Tracking & bot detection: tracking pixels, mouse jitter
@@ -168,6 +169,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Memory: DDR3, DDR4, DDR5, XMP, overclocking, timings and latency
 > - Cooling & power: air cooling, water cooling, PSU sizing and specifications
 > - Tuning & monitoring tools: AMD Ryzen Master, MSI Afterburner, RivaTuner Statistics Server, HWiNFO, AIDA64, CPU-Z, GPU-Z
+> - CPU architectures: *ARM*, *RISC-V*
 > - Systems: workstations, servers
 
 ## 📊 Productivity & development
@@ -186,7 +188,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## ✨ AI tools
 
 > [!skills]
-> - Language models: Claude Opus 5.5, Claude Fable 5.2, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes
+> - Language models: Claude Opus 5.5, Claude Fable 5.2, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes, *Claude Mythos*, *GPT Cyber*, *Gemini Titanium*
 > - Local language models: LM Studio, Ollama, Jan, GPT4All
 > - Speech & text recognition: Whisper, OCR
 > - GPU computing: CUDA
