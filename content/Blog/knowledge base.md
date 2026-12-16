@@ -121,7 +121,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Defence: vulnerability assessment, threat detection, incident response, firewalls, web application firewalls (WAF), rate limiting, intrusion detection and prevention (IDS/IPS), antivirus, backup and recovery strategies
 > - Threat models: Cyber Kill Chain, Unified Kill Chain, MITRE ATT&CK
 > - Attacks: SQL injection, DDoS, rainbow tables, credential stuffing, session hijacking, command and control (C2)
-> - Frameworks & standards: OWASP, NIS 2, *NIST CSF*, *ISO 27001*, *ITIL*, *SANS*
+> - Frameworks & standards: OWASP, NIS 2, *NIST CSF*, *ISO 27001*, ITIL, *SANS*
 > - Digital evidence standards: ISO 27037, ISO 27041, ISO 27042, ISO 27043
 > - Cryptography: symmetric and asymmetric encryption, hashing, RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Keys & secrets: public and private keys, SSH keys, secrets management
