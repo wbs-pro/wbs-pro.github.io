@@ -3,7 +3,7 @@ title: 🧰 Knowledge Base
 draft: false
 show-date: false
 created: 2024-09-23
-last-modified: 2026-12-13
+last-modified: 2026-12-16
 description: "The tools, systems and topics I have worked with in IT and cybersecurity, grouped by area: security operations, networking, systems, virtualization, cloud, monitoring, scripting and more."
 tags:
   - skills
@@ -17,21 +17,22 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 🔒 Security operations
 
 > [!skills]
-> - Security monitoring (SIEM): Wazuh, Splunk
+> - Security monitoring (SIEM): Wazuh, Splunk (SPL), Elasticsearch, *Logstash*, *Kibana*, *ELK Stack*
 > - Incident response (SIRP): TheHive
-> - Intrusion detection & prevention: Snort, CrowdSec, *Suricata*, *Fail2Ban*
-> - Threat intelligence: **VirusTotal**, CVE, CVSS scoring
+> - Intrusion detection & prevention: Snort, CrowdSec, Fail2Ban, *Suricata*
+> - Threat intelligence: **VirusTotal**, MISP, CVE, CVSS scoring
+> - OSINT: theHarvester
 > - Malware sandboxes: ANY.RUN
 > - Breach & exposure monitoring: Have I Been Pwned, Flare
 > - Deception: Canary tokens
-> - Digital forensics: Autopsy
+> - Digital forensics: Autopsy, Volatility 3, DumpIt, ExifTool
 > - Encryption & keys: VeraCrypt, BitLocker, GnuPG (GPG), Kleopatra
-> - Vulnerability scanning: OpenVAS, *Nessus*, *Qualys*
+> - Vulnerability scanning: OpenVAS, Nessus, Nikto, *Qualys*
 > - Hardening audit: *Lynis*
 > - Secret scanning: Gitleaks
 > - Endpoint protection: Microsoft Defender (Microsoft 365), Nucleon Smart Endpoint, F-Secure, Sophos, ESET Endpoint Antivirus, Malwarebytes AdwCleaner
-> - Offensive testing: *Metasploit*, *Burp Suite*, *ARTEX*
-> - Practice targets: **OWASP Juice Shop**, *Metasploitable*
+> - Offensive testing: Metasploit, SQLmap, netcat, ARTEX, Decepticon, *Burp Suite*
+> - Practice targets: **OWASP Juice Shop**, Metasploitable 2, DVWA
 > - Password attacks: rockyou wordlist
 > - Reverse engineering: x64dbg, ImHex, HxD, Cheat Engine, *Ghidra*, *REA (Reverse Engineer Anything)*
 > - Privacy & cleanup: BleachBit, *Paperweight*
@@ -93,8 +94,9 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Metrics & dashboards: Grafana, Prometheus, Zabbix
 > - IT service management: GLPI
 > - Uptime monitoring: Uptime Kuma, OneUptime
-> - Logs & observability: OpenObserve
+> - Logs & observability: OpenObserve, GoAccess
 > - Databases: PostgreSQL, SQLite, *MySQL*, *MariaDB*, *MongoDB*, *Firebase*
+> - Big data: *Hadoop (HDFS)*
 > - Web server & reverse proxy: nginx
 > - Private search: SearXNG
 > - E-signature, self-hosted and modified: Documenso, DocuSeal
@@ -105,6 +107,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Scripting: Bash, Batch, **PowerShell**, Python, regular expressions
 > - Programming: Rust, Java
+> - Python web apps: Streamlit
 > - Version control: **Git**, GitHub, GitLab
 > - Package managers: winget, Scoop, Chocolatey, UniGetUI, Nix, pacman, npm, Cargo, Bun
 > - Workflow automation: n8n (self-hosted), Power Automate, MacroDroid, macros
@@ -113,17 +116,17 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 💡 Concepts
 
 > [!skills]
-> - Security: log analysis, EDR, network detection, OSINT, access control, patch management, file metadata cleanup, security ticketing
-> - Defence: vulnerability assessment, threat detection, incident response, firewalls, intrusion detection and prevention (IDS/IPS), antivirus, backup and recovery strategies
+> - Security: risk analysis, least privilege, privileged access management (PAM), log analysis, EDR, network detection, OSINT, access control, patch management, file metadata cleanup, security ticketing
+> - Defence: vulnerability assessment, threat detection, incident response, firewalls, web application firewalls (WAF), rate limiting, intrusion detection and prevention (IDS/IPS), antivirus, backup and recovery strategies
 > - Threat models: Cyber Kill Chain, Unified Kill Chain, MITRE ATT&CK
-> - Attacks: SQL injection, DDoS, rainbow tables
+> - Attacks: SQL injection, DDoS, rainbow tables, command and control (C2)
 > - Frameworks & standards: OWASP, *NIST CSF*, *ISO 27001*, *ITIL*, *SANS*
-> - Cryptography: RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
+> - Cryptography: hashing, RSA, SHA-256, SHA-512, MD5, BLAKE3, Argon2id, post-quantum cryptography (harvest now, decrypt later)
 > - Keys & secrets: public and private keys, SSH keys, secrets management
-> - Authentication: MFA (2FA), one-time passwords (OTP), passkeys, single sign-on (SSO)
+> - Authentication: MFA (2FA), one-time passwords (OTP), passkeys, single sign-on (SSO), *Kerberos*
 > - Encoding & integrity: Base64, checksums, QR codes
 > - Systems: file systems, command-line interfaces
-> - Networking: OSI model, TCP/IP, IP addressing, network devices, reverse proxy, deep packet inspection (DPI), network troubleshooting
+> - Networking: OSI model, TCP/IP, IP addressing, network devices, reverse proxy, VPN, deep packet inspection (DPI), network troubleshooting
 > - Web: APIs, HTTP status codes (404, 451…)
 > - Email: POP3, IMAP, Exchange, email header analysis
 > - Tracking & bot detection: tracking pixels, mouse jitter
@@ -150,6 +153,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 
 > [!skills]
 > - Remote desktop: **RustDesk**, TeamViewer, AnyDesk, VNC, Microsoft Remote Desktop
+> - Remote shell: SSH
 > - File transfer: WinSCP, LocalSend
 
 ## ⚙️ Hardware
@@ -172,6 +176,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > - Notes & documentation: **[[Obsidian]]**, Logseq, Joplin, Foam, Notion, Capacities, BookStack
 > - Code editors: **VS Code**, VSCodium, Cursor, Windsurf, Zed, Antigravity
 > - Web development: HTML, CSS, JavaScript, TypeScript, Node.js, Markdown, XML, Astro
+> - Email testing: MailHog
 > - Website audit: Screaming Frog SEO Spider
 > - Business software (ERP): Odoo
 > - E-signature: Yousign (formerly YouTrust)
