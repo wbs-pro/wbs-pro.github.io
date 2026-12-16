@@ -12,7 +12,7 @@ tags:
 aliases:
 publish: true
 ---
-Everything I have worked with in IT, grouped by area, most of it learned through my own research, labs and curiosity. **Bold** marks my core skills, gathered at the top; *italic* marks things I know but haven't used yet. Use the overview to jump to an area; [[📜 Certifications|Certifications & Training]] shows where I learned much of it.
+Everything I have worked with in IT, grouped by area, most of it learned through my own research, labs and curiosity. **Bold** marks my core skills, gathered at the top; *italic* marks things I know but haven't used yet. I write scripts and code with AI coding agents: I describe, review and test what they produce, and I can read and adapt it, but I don't write it from scratch on my own. Use the overview to jump to an area; [[📜 Certifications|Certifications & Training]] shows where I learned much of it.
 
 ## 🔒 Security operations
 
@@ -106,7 +106,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## ⌨️ Scripting & automation
 
 > [!skills]
-> - Scripting: Bash, Batch, **PowerShell**, regular expressions
+> - Scripting (AI-assisted): Bash, Batch, **PowerShell**, regular expressions
 > - Programming (basics, AI-assisted): Python, Rust, Java
 > - Python web apps (AI-assisted): Streamlit
 > - Version control: **Git**, GitHub, GitLab, Gitea
