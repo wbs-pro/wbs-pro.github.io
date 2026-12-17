@@ -13,10 +13,10 @@ show-date: false
 I'm a DevOps system administrator apprentice at KN Consulting, where I run the IT support of an acquired company on my own, and I'm looking for a **cybersecurity apprenticeship** for my next step: ISCOD's Master's in Cybersecurity Management. This site documents what I learn and build: how I approach problems, the tools I use, and write-ups of my labs and projects.
 
 > [!facts] At a glance
-> - 📍 Île-de-France, France
-> - 💬 French (native) · English (fluent)
-> - 💼 **Looking for a cybersecurity apprenticeship** (SOC, or systems and networks with a security focus): Master's at ISCOD, 24 months, fully online, flexible start
-> - 🎓 Now: DevOps System Administrator apprentice at KN Consulting (ISCOD Bachelor)
+> - **Looking for** Cybersecurity apprenticeship: SOC, or systems and networks with a security focus
+> - **Currently** DevOps System Administrator apprentice, KN Consulting
+> - **Location** Île-de-France, France
+> - **Languages** French (native) · English (fluent, C1)
 
 > [!actions] Links
 > [📄 Resume](./resume) [📧 Contact](./contact) [LinkedIn](https://www.linkedin.com/in/williambornetsediey) [GitHub](https://github.com/wbs-pro)
@@ -27,8 +27,6 @@ I'm a DevOps system administrator apprentice at KN Consulting, where I run the I
 > - Security: Wazuh, Splunk (SPL), TheHive, Snort, OpenVAS, Wireshark, Nmap, MITRE ATT&CK, NIS 2
 > - Systems: Active Directory, Entra ID, Microsoft 365 admin center, PowerShell, Docker, Git, SSH
 > - AI: Claude Code
-
-Every tool I know, by area: [[knowledge base|🧰 Knowledge Base]].
 
 ## Start here
 

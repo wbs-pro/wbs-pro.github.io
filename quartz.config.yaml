@@ -19,6 +19,9 @@ configuration:
     - .obsidian
     # private notes about the site itself
     - Issues.canvas
+    # Quartz's default icon (quartz/static/icon.png) isn't copied:
+    # local-plugins/site-icon writes static/icon.png instead
+    - icon.png
   # "Slate" look: cool blue-gray, after OINK's Slate style (oink.pgsty.com).
   # Every text colour has at least 4.5:1 contrast with its background.
   theme:
@@ -128,8 +131,9 @@ plugins:
     layout:
       position: beforeBody
       priority: 25
+  # Off: local-plugins/site-icon makes favicon.ico from the site's own icon.
   - source: "@quartz-community/favicon"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/og-image"
     enabled: true
   # Only needed for a custom domain; the site is served from wbs-pro.github.io.
@@ -473,6 +477,12 @@ plugins:
       # codes from Google Search Console and Bing Webmaster Tools ("HTML tag"
       # method: the content="…" value), e.g. google: abc123
       verification: {}
+    order: 50
+  # The site's icon (>_): favicon.ico, icon.svg, apple-touch-icon.png; made
+  # from local-plugins/site-icon/icon.svg by its make-icons.mjs
+  - source: ./local-plugins/site-icon
+    enabled: true
+    options: {}
     order: 50
 layout:
   groups:

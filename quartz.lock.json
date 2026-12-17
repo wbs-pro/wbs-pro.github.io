@@ -97,6 +97,12 @@
       "commit": "local",
       "installedAt": "2026-12-12T20:33:06.709Z"
     },
+    "site-icon": {
+      "source": "./local-plugins/site-icon",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\site-icon",
+      "commit": "local",
+      "installedAt": "2026-12-17T00:40:34.338Z"
+    },
     "site-nav": {
       "source": "./local-plugins/site-nav",
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\site-nav",

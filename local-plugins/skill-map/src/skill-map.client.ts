@@ -148,6 +148,9 @@ document.addEventListener("nav", () => {
     if (heading) areas.set(heading, (areas.get(heading) ?? 0) + built.count)
   }
 
+  // counts mean something only next to other areas: none on a one-area page
+  if (areas.size < 2) return
+
   for (const [heading, count] of areas) {
     const badge = document.createElement("span")
     badge.className = "skill-count"
@@ -159,7 +162,6 @@ document.addEventListener("nav", () => {
     else heading.append(badge)
   }
 
-  if (areas.size < 2) return
   const most = Math.max(...areas.values())
   const nav = document.createElement("nav")
   nav.className = "skill-overview"

@@ -704,9 +704,10 @@ body[data-slug="index"] {
   }
 }
 
-// "> [!facts]" callout: short facts as small tiles, two per row (one on
-// phones); a fact with bold text (what I'm looking for) spans the row, marked
-// in the link colour
+// "> [!facts]" callout: short facts as tiles, two per row (one on phones).
+// Each line starts with its label in bold ("- **Location** Paris"), shown as
+// a small mono label above the fact; the first tile (what I'm looking for)
+// is marked in the link colour.
 .callout[data-callout="facts"] {
   border: 0;
   background: none;
@@ -726,33 +727,49 @@ body[data-slug="index"] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
     @media (max-width: 600px) {
       grid-template-columns: 1fr;
     }
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  }
+
+  & .list-bullet {
+    display: none;
   }
 
   & li {
     margin: 0;
-    padding: var(--space-2) var(--space-3);
+    padding: 10px var(--space-3) var(--space-3);
     border: 1px solid var(--lightgray);
     border-radius: var(--radius-small);
     background: var(--light);
+    color: var(--dark);
+    line-height: 1.45;
   }
 
-  & li:has(strong) {
-    grid-column: 1 / -1;
+  // the label (first bold text) above the fact
+  & li > strong:first-of-type {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--codeFont);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  & li:first-child {
     border-color: color-mix(in srgb, var(--secondary) 45%, var(--lightgray));
     border-left: 3px solid var(--secondary);
     background: var(--highlight);
-  }
 
-  // a single fact after that one would sit alone in half a row
-  & li:has(strong) + li:last-child {
-    grid-column: 1 / -1;
+    & > strong:first-of-type {
+      color: var(--secondary);
+    }
   }
 }
 

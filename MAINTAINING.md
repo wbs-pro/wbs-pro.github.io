@@ -285,8 +285,9 @@ and remove `typography`, `colors` and that option from the config.
   included. Its own heading (your name) replaces the page
   title and dates (hidden on that page in `custom.scss`), and is followed by
   a small pulsing green light (`--status-ok` in `custom.scss`). A
-  `> [!facts]` callout shows short facts as tiles, two per row (the one in
-  bold, the work wanted, spans the row in the link colour), a `> [!actions]`
+  `> [!facts]` callout shows short facts as tiles, two per row, each with
+  its bold label above it (the first, the work wanted, in the link colour),
+  a `> [!actions]`
   callout shows links as buttons, the first one filled (on the home page only
   on phones, where the profile card isn't shown), and a `> [!cards]`
   callout under "Start here" shows each link as a card (the link, then its
@@ -422,7 +423,7 @@ last image seen to the middle of its strip.
 `contact-form` and `resume` are described above (Contact form, Resume),
 `site-fonts` and `profile` in "The site's look" and "Site title, tagline
 and home page", `emoji-text` and `site-graph` there too. `image-compare` turns a `> [!compare]` callout holding two images (before, then after; the text after `|` labels each side, and must not end with a number, which Obsidian and Quartz read as a width) into a before/after slider. `skill-map` turns each `> [!skills]` callout (one "Group: tool, tool" line per item; commas inside brackets don't split; **bold** = core skill, plain = hands-on, _italic_ = aware of, not used yet) into rows of chips, counts each area (the heading above it) and adds an overview above the first one: hands-on and aware-of totals, every area's count and a legend; the Knowledge Base uses it. `translate-bar` shows a "Lire en français" bar (or the reader's language) above every page when the browser isn't set to English. Its button translates the page on the reader's own device with the browser's built-in translator (Chrome and Edge on computers; nothing is sent anywhere) and keeps translating the next pages until "Show original". Where that isn't available (Firefox, Safari, phones), the button says where the browser's own translator is: right-click → Translate on a computer, the browser menu on phones and in Firefox, "aA" in Safari. No page can open that translator itself, and the browser may offer it by itself; the bar hides that offer only while it can translate on the device. Machine translation makes mistakes; tool chips and code stay in English. × hides the bar for good on that browser. `security-txt` writes `/.well-known/security.txt` (see
-Security). `seo` helps search engines and AI tools: see "Search engines and AI tools". The tour opens only from the ⓘ button.
+Security). `seo` helps search engines and AI tools: see "Search engines and AI tools". `site-icon` gives the site its icon (a terminal prompt, >_, in the browser tab and on phone home screens): to change it, edit `local-plugins/site-icon/icon.svg`, run `node site-icon/make-icons.mjs` in `local-plugins/`, and commit the new `icons/`; two candidate designs are in the vault's `_Site manual/Favicons/`. The tour opens only from the ⓘ button.
 
 To add a new plugin: copy the smallest one (`page-stats`), rename the folder,
 the `name` fields and the export in its `package.json` and `src/index.tsx`,
