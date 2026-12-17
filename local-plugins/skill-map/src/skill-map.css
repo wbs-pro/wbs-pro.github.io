@@ -62,7 +62,7 @@
   line-height: 1.5;
 }
 
-/* core skill (**bold**); also gathered in the overview */
+/* core skill (**bold**) */
 .skill-chip.is-core {
   border-color: var(--secondary);
   background: color-mix(in srgb, var(--secondary) 14%, var(--light));
@@ -172,21 +172,6 @@
   width: calc(var(--share, 1) * 100%);
   height: 100%;
   background: var(--secondary);
-}
-
-/* "Core skills" row in the overview, between the total and the areas */
-.skill-core {
-  margin: 0 0 16px;
-  padding: 12px 14px 14px;
-  border: 1px solid var(--lightgray);
-  border-radius: var(--radius, 10px);
-  background: var(--light);
-}
-
-/* label above the chips, so the chips get the full width */
-.skill-core .skill-label {
-  margin: 0 0 10px;
-  padding: 0;
 }
 
 .skill-legend {

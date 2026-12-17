@@ -1,7 +1,7 @@
 ---
 title: Field Notes
 date: 2024-08-31
-last-modified: 2026-12-13
+last-modified: 2026-12-17
 description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering and AI security. Notes, lab write-ups and resume."
 publish: true
 show-date: false
@@ -20,6 +20,15 @@ I'm a DevOps system administrator apprentice at KN Consulting, where I run the I
 
 > [!actions] Links
 > [📄 Resume](./resume) [📧 Contact](./contact) [LinkedIn](https://www.linkedin.com/in/williambornetsediey) [GitHub](https://github.com/wbs-pro)
+
+## Core skills
+
+> [!skills]
+> - Security: Wazuh, Splunk (SPL), TheHive, Snort, OpenVAS, Wireshark, Nmap, MITRE ATT&CK, NIS 2
+> - Systems: Active Directory, Entra ID, Microsoft 365 admin center, PowerShell, Docker, Git, SSH
+> - AI: Claude Code
+
+Every tool I know, by area: [[knowledge base|🧰 Knowledge Base]].
 
 ## Start here
 

@@ -86,11 +86,11 @@ function trim(nodes: Node[]): Node[] {
   return out
 }
 
-type Built = { count: number; aware: number; core: HTMLLIElement[] }
+type Built = { count: number; aware: number; core: number }
 
 function buildSkillRows(callout: HTMLElement): Built {
   const list = callout.querySelector<HTMLUListElement>(".callout-content > ul")
-  const built: Built = { count: 0, aware: 0, core: [] }
+  const built: Built = { count: 0, aware: 0, core: 0 }
   if (!list) return built
   const rows = Array.from(list.querySelectorAll<HTMLLIElement>(":scope > li")).map(parseItem)
 
@@ -112,7 +112,7 @@ function buildSkillRows(callout: HTMLElement): Built {
       ul.append(li)
       built.count++
       if (chip.level === "aware") built.aware++
-      if (chip.level === "core") built.core.push(li)
+      if (chip.level === "core") built.core++
     }
     dd.append(ul)
     if (row.label.length === 0) dl.classList.add("has-unlabelled")
@@ -134,12 +134,12 @@ document.addEventListener("nav", () => {
   // Each callout counts towards the area heading (h2) above it.
   const headings = Array.from(article.querySelectorAll<HTMLHeadingElement>("h2[id]"))
   const areas = new Map<HTMLHeadingElement, number>()
-  const core: HTMLLIElement[] = []
+  let core = 0
   let total = 0
   let aware = 0
   for (const callout of callouts) {
     const built = buildSkillRows(callout)
-    core.push(...built.core)
+    core += built.core
     total += built.count
     aware += built.aware
     const heading = headings
@@ -192,34 +192,11 @@ document.addEventListener("nav", () => {
   }
   nav.append(summary)
 
-  // the **bold** chips, gathered once (same name twice shows once)
-  if (core.length) {
-    const box = document.createElement("div")
-    box.className = "skill-core"
-    const title = document.createElement("p")
-    title.className = "skill-label"
-    title.textContent = "Core skills"
-    const chips = document.createElement("ul")
-    chips.className = "skill-chips"
-    chips.translate = false
-    const seen = new Set<string>()
-    for (const chip of core) {
-      const name = chip.textContent?.trim() ?? ""
-      if (seen.has(name)) continue
-      seen.add(name)
-      const copy = chip.cloneNode(true) as HTMLLIElement
-      copy.querySelectorAll("a").forEach((a) => (a.dataset.noPopover = "true"))
-      chips.append(copy)
-    }
-    box.append(title, chips)
-    nav.append(box)
-  }
-
   nav.append(list)
   const legend = document.createElement("p")
   legend.className = "skill-legend"
   legend.innerHTML =
-    (core.length ? '<span class="skill-chip is-core">Core skill</span>' : "") +
+    (core ? '<span class="skill-chip is-core">Core skill</span>' : "") +
     '<span class="skill-chip">Hands-on</span>' +
     (aware ? '<span class="skill-chip is-aware">Aware of</span>' : "")
   nav.append(legend)
