@@ -198,6 +198,7 @@ document.addEventListener("nav", () => {
   const legend = document.createElement("p")
   legend.className = "skill-legend"
   legend.innerHTML =
+    '<span class="skill-legend-label">Legend</span>' +
     (core ? '<span class="skill-chip is-core">Core skill</span>' : "") +
     '<span class="skill-chip">Hands-on</span>' +
     (aware ? '<span class="skill-chip is-aware">Aware of</span>' : "")

@@ -174,11 +174,30 @@
   background: var(--secondary);
 }
 
+/* legend: small chips after a label, set apart from the area cards by a line */
 .skill-legend {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
-  margin: 12px 0 0;
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--lightgray);
+}
+
+.skill-legend-label {
+  margin-right: 4px;
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.skill-legend .skill-chip {
+  padding: 0 7px;
+  font-size: 0.75rem;
 }
 
 /* phones: label above its chips */
