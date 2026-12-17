@@ -201,6 +201,31 @@ li.section-li > .section > .tags > li {
     color: var(--dark);
     text-decoration: none;
   }
+
+  // the site icon (local-plugins/site-icon) before the title
+  & a {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--logo-gap) * 1em);
+  }
+
+  & a::before {
+    content: "";
+    flex: none;
+    width: calc(var(--logo-size) * 1em);
+    height: calc(var(--logo-size) * 1em);
+    background: url("/icon.svg") center / contain no-repeat;
+  }
+}
+
+:root[saved-theme="light"] .page-title a::before {
+  background-image: url("/icon-light.svg");
+}
+
+// icon size and gap, in multiples of the title's font size
+:root {
+  --logo-size: 1.6;
+  --logo-gap: 0.45;
 }
 
 // --- Layout ---------------------------------------------------------------------
@@ -216,8 +241,9 @@ li.section-li > .section > .tags > li {
   .page > #quartz-body .sidebar.left {
     border-right: 1px solid var(--lightgray);
 
-    // Left sidebar: title with the theme and help buttons on one row, the
-    // tagline just under it, the search box, then the profile card (or the
+    // Left sidebar: the icon and title on the first row, the tagline under
+    // it with the theme and help buttons on its right (the title row has no
+    // room for them), the search box, then the profile card (or the
     // explorer, when it is enabled, filling the rest).
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -227,17 +253,23 @@ li.section-li > .section > .tags > li {
     row-gap: var(--space-6);
 
     & > .page-title {
-      grid-area: 1 / 1;
-    }
-
-    & > .flex-component {
-      grid-area: 1 / 2;
+      grid-area: 1 / 1 / 2 / -1;
+      white-space: nowrap;
     }
 
     // close to the title: one --space-1 instead of the row gap
+    & > .flex-component,
     & > .site-tagline {
-      grid-area: 2 / 1 / 3 / -1;
       margin-top: calc(var(--space-1) - var(--space-6));
+    }
+
+    & > .flex-component {
+      grid-area: 2 / 2;
+    }
+
+    & > .site-tagline {
+      grid-area: 2 / 1;
+      white-space: nowrap;
     }
 
     & > .search {

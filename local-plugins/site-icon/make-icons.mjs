@@ -1,6 +1,8 @@
 // Makes the site's icons from icon.svg (the source; edit it, then run
 // `node site-icon/make-icons.mjs` in local-plugins/ and commit icons/):
-//   icons/icon.svg              browsers that take SVG icons (most)
+//   icons/icon.svg              browsers that take SVG icons (most), and the logo
+//                               next to the site title in dark mode
+//   icons/icon-light.svg        that logo in light mode (from icon-light.svg)
 //   icons/favicon.ico           16, 32 and 48 px, for the rest and /favicon.ico requests
 //   icons/apple-touch-icon.png  180 px, square corners (iOS rounds them itself)
 //   icons/icon.png              192 px, replaces Quartz's static/icon.png
@@ -21,6 +23,7 @@ const png = (source, size) =>
 
 fs.mkdirSync(out, { recursive: true })
 fs.writeFileSync(path.join(out, "icon.svg"), svg)
+fs.copyFileSync(path.join(dir, "icon-light.svg"), path.join(out, "icon-light.svg"))
 fs.writeFileSync(path.join(out, "apple-touch-icon.png"), await png(square, 180))
 fs.writeFileSync(path.join(out, "icon.png"), await png(svg, 192))
 

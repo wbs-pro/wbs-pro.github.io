@@ -6,6 +6,8 @@ import { jsx } from "preact/jsx-runtime";
 var ICONS = fileURLToPath(new URL("../icons", import.meta.url));
 var FILES = [
   ["icon.svg", "icon.svg"],
+  // the logo next to the site title in light mode (custom.scss)
+  ["icon-light.svg", "icon-light.svg"],
   ["favicon.ico", "favicon.ico"],
   ["apple-touch-icon.png", "apple-touch-icon.png"],
   ["icon.png", "static/icon.png"]

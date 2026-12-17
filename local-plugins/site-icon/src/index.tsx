@@ -14,6 +14,8 @@ const ICONS = fileURLToPath(new URL("../icons", import.meta.url))
 // file in icons/ -> where it goes on the site
 const FILES: [string, string][] = [
   ["icon.svg", "icon.svg"],
+  // the logo next to the site title in light mode (custom.scss)
+  ["icon-light.svg", "icon-light.svg"],
   ["favicon.ico", "favicon.ico"],
   ["apple-touch-icon.png", "apple-touch-icon.png"],
   ["icon.png", "static/icon.png"],
