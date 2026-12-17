@@ -679,6 +679,12 @@ footer > hr {
 
 // --- Home page ------------------------------------------------------------------
 // The note's own heading (the name) replaces the page title and dates.
+// home page "Core skills": short group labels, so the label column is only as
+// wide as they are (the Knowledge Base keeps one width so its areas line up)
+body[data-slug="index"] .skill-rows {
+  grid-template-columns: fit-content(12rem) 1fr;
+}
+
 body[data-slug="index"] {
   & .article-title,
   & .content-meta,

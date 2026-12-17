@@ -63,7 +63,7 @@ replacing it; changes marked `site:` in `graph.client.ts`), `image-compare` (a `
 `site-fonts` (serves the woff2 fonts and draws emojis as Bootstrap Icons
 through a generated "Site Icons" font, `ICONS` map in `update-fonts.mjs`,
 Noto Emoji for the rest; regenerate with `npm run update-fonts`, which puts a content hash (`?v=`) in each font URL so browsers drop cached copies; `PRELOAD` in `src/index.tsx` preloads the fonts of the first paint by those same URLs; the emoji fonts come first in the font variables, with `font-variant-emoji: text`, or Safari uses Apple's colour emojis)
-`site-icon` (the >_ favicon, also the logo next to the site title, `icon-light.svg` in light mode: `icon.svg` is the source, `make-icons.mjs` writes `icons/`; it also writes `static/icon.png`, which `ignorePatterns` keeps Quartz from copying over; the favicon plugin is off), `security-txt` (`/.well-known/security.txt`) and `seo` (`/robots.txt`,
+`site-icon` (the >_ favicon, also the logo next to the site title, `icon-light.svg` in light mode, the tab icon too, through a theme-following script and `favicon.svg`: `icon.svg` is the source, `make-icons.mjs` writes `icons/`; it also writes `static/icon.png`, which `ignorePatterns` keeps Quartz from copying over; the favicon plugin is off), `security-txt` (`/.well-known/security.txt`) and `seo` (`/robots.txt`,
 `/llms.txt` and `/llms-full.txt` from the content index; in every page's head
 through `additionalHead`: the RSS link, `robots` meta, and JSON-LD WebSite,
 BlogPosting (under `blog/`, unless `show-date: false`) or WebPage, and

@@ -3,6 +3,8 @@
 //   icons/icon.svg              browsers that take SVG icons (most), and the logo
 //                               next to the site title in dark mode
 //   icons/icon-light.svg        that logo in light mode (from icon-light.svg)
+//   icons/favicon.svg           the tab icon until the page's script picks icon.svg or
+//                               icon-light.svg: dark, light when the system is light
 //   icons/favicon.ico           16, 32 and 48 px, for the rest and /favicon.ico requests
 //   icons/apple-touch-icon.png  180 px, square corners (iOS rounds them itself)
 //   icons/icon.png              192 px, replaces Quartz's static/icon.png
@@ -23,7 +25,26 @@ const png = (source, size) =>
 
 fs.mkdirSync(out, { recursive: true })
 fs.writeFileSync(path.join(out, "icon.svg"), svg)
-fs.copyFileSync(path.join(dir, "icon-light.svg"), path.join(out, "icon-light.svg"))
+const light = fs.readFileSync(path.join(dir, "icon-light.svg"), "utf8")
+fs.writeFileSync(path.join(out, "icon-light.svg"), light)
+
+// favicon.svg: icon.svg with a class on each coloured shape and, for a light
+// system theme, icon-light.svg's colours (same shapes, same order)
+const colour = /(fill|stroke)="(#[0-9a-fA-F]{3,6})"/g
+const lightColours = [...light.matchAll(colour)].map((m) => m[2])
+let n = 0
+const rules = []
+const themed = svg.replace(colour, (match, prop) => {
+  rules.push(`.c${n}{${prop}:${lightColours[n]}}`)
+  return `class="c${n++}" ${match}`
+})
+fs.writeFileSync(
+  path.join(out, "favicon.svg"),
+  themed.replace(
+    /(<svg[^>]*>)/,
+    `$1<style>@media (prefers-color-scheme: light){${rules.join("")}}</style>`,
+  ),
+)
 fs.writeFileSync(path.join(out, "apple-touch-icon.png"), await png(square, 180))
 fs.writeFileSync(path.join(out, "icon.png"), await png(svg, 192))
 
