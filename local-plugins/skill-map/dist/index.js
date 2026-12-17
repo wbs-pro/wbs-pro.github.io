@@ -180,17 +180,17 @@ var skill_map_default = `/* "> [!skills]" callout: no box, no title; its lines b
 
 /* "Core skills" row in the overview, between the total and the areas */
 .skill-core {
-  display: grid;
-  grid-template-columns: minmax(8rem, 12rem) 1fr;
-  gap: 4px 16px;
   margin: 0 0 16px;
-  padding: 12px;
+  padding: 12px 14px 14px;
   border: 1px solid var(--lightgray);
   border-radius: var(--radius, 10px);
+  background: var(--light);
 }
 
+/* label above the chips, so the chips get the full width */
 .skill-core .skill-label {
-  margin: 0;
+  margin: 0 0 10px;
+  padding: 0;
 }
 
 .skill-legend {
@@ -213,10 +213,6 @@ var skill_map_default = `/* "> [!skills]" callout: no box, no title; its lines b
 
   .skill-label {
     padding-top: 0;
-  }
-
-  .skill-core {
-    grid-template-columns: 1fr;
   }
 }
 `;
