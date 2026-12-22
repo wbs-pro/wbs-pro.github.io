@@ -19,7 +19,7 @@ written in Obsidian and published as a static site.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png">
-  <img src="assets/home-light.png" alt="The home page of Field Notes: a short introduction, buttons for the resume, contact, LinkedIn and GitHub, and links to the knowledge base, certifications and blog." width="100%">
+  <img src="assets/home-light.png" alt="The home page of Field Notes: a short introduction, what I'm looking for, my core skills, a profile card with the resume and contact buttons, and links to the knowledge base, certifications and blog." width="100%">
 </picture>
 
 </div>
@@ -28,7 +28,7 @@ written in Obsidian and published as a static site.
 
 | Page                                                                      | What it holds                                                                                                                            |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **[Resume](https://wbs-pro.github.io/resume)**                            | Viewable in the page and as a PDF, rebuilt from my Reactive Resume profile on every deploy.                                              |
+| **[Resume](https://wbs-pro.github.io/resume)**                            | Viewable in the page and as a PDF, in English and French.                                                                                |
 | **[Knowledge Base](https://wbs-pro.github.io/blog/knowledge-base)**       | The operating systems, security solutions, diagnostic, virtualisation, remote-access and automation tools I have worked with.            |
 | **[Certifications & Training](https://wbs-pro.github.io/certifications)** | Cybrary courses and virtual labs (SIEM, EDR, IDS, Nmap, Wireshark, Active Directory, cryptography…) and the LetsDefend SOC analyst path. |
 | **[Blog](https://wbs-pro.github.io/blog/)**                               | How I approach problems and what I learned building things, this site included.                                                          |
@@ -39,26 +39,27 @@ written in Obsidian and published as a static site.
 flowchart LR
     A["Obsidian vault<br/>(notes marked publish: true)"] -->|Quartz Syncer| B["GitHub<br/>branch v5"]
     B --> C["GitHub Actions<br/>build with Quartz 5"]
-    R["Reactive Resume<br/>public PDF"] -.->|fetched at build| C
     C --> D["GitHub Pages<br/>(live site)"]
 ```
 
 I write in Obsidian. A plugin commits the notes I mark for publishing straight to this
 repository; every push rebuilds the site with [Quartz](https://quartz.jzhao.xyz) and
-deploys it to GitHub Pages. A weekly scheduled build also picks up resume changes made
-on Reactive Resume, so the site never needs a manual step to stay current.
+deploys it to GitHub Pages. A weekly scheduled build renews the expiry date of
+`security.txt`.
 
 ## Engineering choices
 
 - **Upstream stays untouched.** Quartz is updated with one command. Everything that
   makes this site mine lives outside the upstream files: settings in
   [`quartz.config.yaml`](../quartz.config.yaml), styles in
-  [`custom.scss`](../quartz/styles/custom.scss) and fifteen small plugins in
+  [`custom.scss`](../quartz/styles/custom.scss) and small plugins in
   [`local-plugins/`](../local-plugins), so an upgrade doesn't fight my changes.
 - **Plugins in TypeScript and Preact**, bundled with esbuild: a contact form, a resume
   viewer, an onboarding tour, an image gallery, a "last updated" line, page stats,
-  explorer helpers, schema.org profile data, a scroll-to-top button, a navigable graph view, a before/after image slider, a skills map,
-  a `security.txt` emitter, self-served fonts and a build-time emoji filter.
+  a navigation bar, a profile card, a scroll-to-top button, a navigable graph view, a
+  before/after image slider, a skills map, an on-device translation bar, search engine
+  data with `llms.txt`, a `security.txt` emitter, the site's icon, self-served fonts and
+  a build-time emoji filter.
 - **Privacy by default.** Fonts and icons are served from the site itself (no requests
   to Google Fonts or a font CDN), and analytics use Umami, which sets no cookies.
 - **Small and consistent.** Text fonts are cut down to Latin scripts, and a page only
@@ -78,7 +79,7 @@ on Reactive Resume, so the site never needs a manual step to stay current.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/post-dark.png">
-  <img src="assets/post-light.png" alt="A blog post with the explorer on the left and the graph view and table of contents on the right." width="100%">
+  <img src="assets/post-light.png" alt="A blog post with the navigation bar above it, the profile card on the left and the graph view and table of contents on the right." width="100%">
 </picture>
 
 <p align="center">
@@ -96,7 +97,7 @@ on Reactive Resume, so the site never needs a manual step to stay current.
 | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | [`content/`](../content)                                           | The published notes, written by Quartz Syncer from my vault.          |
 | [`quartz.config.yaml`](../quartz.config.yaml)                      | Site settings, theme, plugins and layout.                             |
-| [`quartz.ts`](../quartz.ts)                                        | The explorer's order and filter.                                      |
+| [`quartz.ts`](../quartz.ts)                                        | The few settings YAML can't hold.                                     |
 | [`quartz/styles/custom.scss`](../quartz/styles/custom.scss)        | The site's look, with its design rules at the top.                    |
 | [`local-plugins/`](../local-plugins)                               | My plugins, one folder each.                                          |
 | [`.github/workflows/deploy-site.yaml`](workflows/deploy-site.yaml) | Build and deploy.                                                     |

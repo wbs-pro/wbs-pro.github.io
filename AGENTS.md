@@ -45,14 +45,14 @@ npx prettier . --check              # formatting
 cd local-plugins && npm run build && npm run check   # after editing a local plugin
 ```
 
-`npm run check` currently fails on `Duplicate identifier 'SortDirection'` in
-the generated `.quartz/plugins/index.ts`: an upstream 5.5 bug, not caused by
-this site.
+`npm run check` passes with the explorer disabled. With it enabled, it fails
+on `Duplicate identifier 'SortDirection'` in the generated
+`.quartz/plugins/index.ts`: an upstream 5.5 bug, not caused by this site.
 
 ## Local plugins (`local-plugins/`)
 
 One folder per component plugin: `scroll-to-top`, `onboarding-tour`
-(intro.js 8.7.0, bundled; its v8 theme variables are mapped to the site's colours in `tour.css`), `gallery`, `page-stats` (writes into the footer's
+(intro.js 8.7.0, bundled; its v8 theme variables are mapped to the site's colours in `tour.css`), `gallery` (also a transformer and an emitter, `thumbnails.ts`: the strips show 300px WebP copies made at build time, the viewer opens the originals; its `order` must stay above 60, where Quartz resolves links), `page-stats` (writes into the footer's
 first line), `last-updated`, `site-nav` (the navigation bar in the `header` slot, links in its options; sticky through `custom.scss`, which sets `.page-header` to `display: contents` and gives the header the top spacing and the page's fixed background; `site-nav.client.ts` slides one highlight element between links; it replaced the explorer, which is disabled with `explorer-helpers`, kept for re-enabling), `toc-follow` (script only: scrolls the TOC to the section being read), `link-helpers` (script only: links to other websites open in a new tab, beyond the notes' own `configuration.links.openLinksInNewTab`; the headings' `#` section links, drawn in `custom.scss`, get a tooltip), `explorer-helpers` (script only, disabled: saves folders
 opened by name, closes the small-screen menu), `contact-form` (posts to the
 form service in its `action` option; Formspree), `resume` (buttons and PDF
