@@ -411,11 +411,14 @@ To change one:
 The tour (intro.js) steps and wording are in `buildSteps` in
 `local-plugins/onboarding-tour/src/tour.client.ts`; its look is in `tour.css`
 next to it. The "Last updated" line under the date (`last-updated`) shows
-when a note's frontmatter has `last-modified:` (or `lastmod`, `updated`,
-`modified`). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two compact rows of three on phones, and stays at the top of the window while the page scrolls. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `link-helpers` opens links to other websites in a new tab and gives the headings' `#` section links their tooltip. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
+when a note's frontmatter has `last-modified:` (only that name: Quartz
+Syncer writes `modified` into every note it publishes). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two compact rows of three on phones, and stays at the top of the window while the page scrolls. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `link-helpers` opens links to other websites in a new tab and gives the headings' `#` section links their tooltip. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
 stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
-Its strips move on their own (`PIXELS_PER_SECOND` in `gallery.client.ts`)
+The strips show small copies of the images (300px wide WebP), made at each
+build by `thumbnails.ts` there, so a page doesn't download every full-size
+image; the viewer opens the originals. The notes need nothing special.
+The strips move on their own (`PIXELS_PER_SECOND` in `gallery.client.ts`)
 and stop while pointed at, while a thumbnail has keyboard focus and while
 an image is open. The full-size viewer grows out of the thumbnail, changes
 image with the arrows, arrow keys or a swipe, and on closing brings the
@@ -481,7 +484,9 @@ If the upgrade reports **merge conflicts**, VS Code lists the files under
 "Merge Changes". For the files marked "yours" in the table at the top, keep
 your version ("Accept Current"); for anything else, take Quartz's ("Accept
 Incoming"). Then `git add` the files and `git commit`. To abandon a merge:
-`git merge --abort`.
+`git merge --abort`. Conflicts in `package.json` and `package-lock.json` come
+from Dependabot security PRs merged here: take Quartz's version of both, then
+run `npm install`.
 
 ## Security and dependencies
 
@@ -506,8 +511,9 @@ Incoming"). Then `git add` the files and `git commit`. To abandon a merge:
   then merge. intro.js is pinned to an exact version (8.7.0); it is
   AGPL-3.0, which is fine for this public, open-source site.
 
-- Quartz's own dependencies are updated by upgrading Quartz (above), not by
-  Dependabot, so they don't conflict with upgrades.
+- Quartz's own dependencies are updated by upgrading Quartz (above).
+  Dependabot opens PRs for them only for security fixes; merging one can make
+  the next upgrade conflict (see "merge conflicts" above).
 - Check by hand any time:
 
   ```shell
@@ -558,7 +564,7 @@ Incoming"). Then `git add` the files and `git commit`. To abandon a merge:
 | Works on Windows, image missing on the live site               | Windows ignores upper/lower case in file names, GitHub doesn't: match the link's case exactly.                                                                           |
 | Deploy failed                                                  | Actions tab → the failed run → read the red step. The site stays on the previous version.                                                                                |
 | `npx quartz plugin install` says "local path missing"          | Expected on another computer; use `npm run install-plugins`.                                                                                                             |
-| `npm run check` reports `Duplicate identifier 'SortDirection'` | A Quartz 5.5 bug in a generated file; doesn't affect the site.                                                                                                           |
+| `npm run check` reports `Duplicate identifier 'SortDirection'` | Happens only with the explorer enabled: a Quartz 5.5 bug in a generated file; doesn't affect the site.                                                                   |
 | Preview gets slow or crashes with "heap out of memory"         | Each config/code change makes the preview rebuild everything and keep some memory (Quartz 5.5). Stop it (`Ctrl+C`) and start it again; editing notes doesn't cause this. |
 | A plugin misbehaves or won't load                              | `npx quartz plugin doctor` checks the installed plugins and explains problems.                                                                                           |
 | Something is broken and you don't know why                     | `git log` to find the last good commit, `git switch -c test <commit-id>`, preview it, compare.                                                                           |

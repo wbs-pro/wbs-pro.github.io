@@ -1,7 +1,7 @@
 {
   "name": "onboarding-tour",
   "version": "1.0.0",
-  "description": "Help button and guided tour of the site, shown once to new readers.",
+  "description": "Help button and guided tour of the site, opened only from that button.",
   "private": true,
   "type": "module",
   "license": "MIT",

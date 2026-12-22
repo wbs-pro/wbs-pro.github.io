@@ -4,7 +4,7 @@
 //
 // Files ending in .client.ts are browser scripts. A component imports one as
 // "inline:./name.client.ts"; the build bundles it (with anything it imports,
-// e.g. driver.js) into a single string that the component hands to Quartz as
+// e.g. intro.js) into a single string that the component hands to Quartz as
 // its afterDOMLoaded script. .css files are imported as text.
 import * as esbuild from "esbuild"
 import fs from "node:fs"
@@ -52,7 +52,7 @@ for (const dir of plugins) {
     target: "es2022",
     jsx: "automatic",
     jsxImportSource: "preact",
-    external: ["preact", "preact/*", "node:*"],
+    external: ["preact", "preact/*", "node:*", "sharp"],
     loader: { ".css": "text" },
     plugins: [inlineClientScripts],
   })
