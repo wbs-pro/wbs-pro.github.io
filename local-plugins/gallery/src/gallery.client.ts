@@ -281,6 +281,13 @@ function openViewer(strip: Strip, start: number, from: HTMLElement | null, byKey
     if (byKeyboard) strip.centre(index)
   })
 
+  // Leaving the page with the viewer open (the Back button) takes the dialog
+  // away without closing it: without this, every strip would stay paused.
+  window.addCleanup(() => {
+    dialog.remove()
+    Strip.viewerOpen = false
+  })
+
   Strip.viewerOpen = true
   document.body.appendChild(dialog)
   fill(start)

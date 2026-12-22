@@ -305,7 +305,8 @@ plugins:
   - source: ./local-plugins/gallery
     enabled: true
     options: {}
-    order: 50
+    # after Quartz has resolved the notes' links (60): the thumbnails need them
+    order: 65
     layout:
       position: afterBody
       priority: 91
@@ -418,7 +419,7 @@ plugins:
     layout:
       position: afterBody
       priority: 94
-  # "Read in French" bar for non-English browsers: on-device translation, Google as fallback
+  # "Read in French" bar for non-English browsers: on-device translation, or where to find the browser's own translator
   - source: ./local-plugins/translate-bar
     enabled: true
     options: {}

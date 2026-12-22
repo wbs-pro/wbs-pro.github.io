@@ -1,7 +1,7 @@
 {
   "name": "gallery",
   "version": "1.0.0",
-  "description": "Scrolling thumbnail strip with a full-size viewer for .gallery blocks in notes.",
+  "description": "Scrolling thumbnail strip with a full-size viewer for .gallery blocks in notes, and the small images it shows.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,11 @@
   "quartz": {
     "name": "gallery",
     "displayName": "Image gallery",
-    "category": "component",
+    "category": [
+      "component",
+      "transformer",
+      "emitter"
+    ],
     "version": "1.0.0",
     "quartzVersion": ">=5.0.0",
     "dependencies": [],
