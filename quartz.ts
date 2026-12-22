@@ -1,5 +1,6 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import * as ExternalPlugin from "./.quartz/plugins"
+import type { ExplorerOptions } from "@quartz-community/explorer"
 import { registerCondition } from "./quartz/plugins/loader/conditions"
 
 // "dated": pages show their date and reading time unless the note's
@@ -11,9 +12,10 @@ registerCondition("dated", (props) => props.fileData.frontmatter?.["show-date"] 
 // lives in quartz.config.yaml.
 //
 // Explorer order and filter. The explorer is disabled (the site-nav bar
-// replaced it), and a disabled plugin isn't in .quartz/plugins, hence "?.":
-// these options apply again as soon as it is enabled.
-ExternalPlugin.Explorer?.({
+// replaced it), and a disabled plugin isn't in .quartz/plugins, hence the type
+// and "?.": these options apply again as soon as it is enabled.
+const plugins = ExternalPlugin as { Explorer?: (options: Partial<ExplorerOptions>) => unknown }
+plugins.Explorer?.({
   // Both functions run in the browser after being turned into text, so they
   // must not use anything defined outside themselves.
 
