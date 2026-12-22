@@ -47,7 +47,7 @@ cd local-plugins && npm run build && npm run check   # after editing a local plu
 
 `npm run check` passes with the explorer disabled. With it enabled, it fails
 on `Duplicate identifier 'SortDirection'` in the generated
-`.quartz/plugins/index.ts`: an upstream 5.5 bug, not caused by this site.
+`.quartz/plugins/index.ts`: an upstream bug (5.5 and 5.6), not caused by this site.
 
 ## Local plugins (`local-plugins/`)
 
