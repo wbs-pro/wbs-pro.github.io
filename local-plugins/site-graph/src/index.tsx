@@ -1,5 +1,5 @@
 // The graph view: a copy of @quartz-community/graph 1.0.11 (MIT, Quartz
-// Community; see LICENSE) with changes that make it usable for navigating:
+// Community; see LICENSE), plus the fixes of 1.1.1 and 1.1.2, with changes that make it usable for navigating:
 //
 // - note titles show from the start (upstream shows them only after zooming in),
 // - the view zooms to fit the notes once they are laid out (double-click
