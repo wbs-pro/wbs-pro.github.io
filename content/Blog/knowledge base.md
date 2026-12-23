@@ -1,17 +1,20 @@
 ---
+publish: true
 title: 🧰 Knowledge Base
-draft: false
-show-date: false
-created: 2024-09-23
-last-modified: 2026-12-17
 description: "The tools, systems and topics I have worked with in IT and cybersecurity, grouped by area: security operations, networking, systems, virtualization, cloud, monitoring, scripting and more."
+created: 2024-09-23
+modified: 2026-12-17
+published: 2026-12-23T00:51:02.043Z
 tags:
   - skills
   - tools
   - cybersecurity
+draft: false
+show-date: false
+last-modified: 2026-12-17
 aliases:
-publish: true
 ---
+
 Everything I have worked with in IT, grouped by area, most of it learned through my own research, labs and curiosity. **Bold** marks my core skills, also listed on the [[index|home page]]; plain means hands-on; *italic* means aware of: I know what it is and what it's for, but haven't used it yet. I write scripts and code with AI coding agents: I describe, review and test what they produce, and I can read and adapt it, but I don't write it from scratch on my own. Use the overview to jump to an area; [[📜 Certifications|Certifications & Training]] shows where I learned much of it.
 
 ## 🔒 Security operations
@@ -180,7 +183,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## 📊 Productivity & development
 
 > [!skills]
-> - Notes & documentation: [[Obsidian]], Markdown, Logseq, Joplin, *Foam*, Notion, Capacities, BookStack
+> - Notes & documentation: Obsidian, Markdown, Logseq, Joplin, *Foam*, Notion, Capacities, BookStack
 > - Code editors: VS Code, VSCodium, Cursor, Windsurf, Zed, *Antigravity*
 > - Web development (basics, AI-assisted): HTML, CSS, JavaScript, TypeScript, Node.js, XML, Astro
 > - Email testing: MailHog
