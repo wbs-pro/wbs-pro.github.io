@@ -11,7 +11,7 @@ written in Obsidian and published as a static site.
 [![Resume](https://img.shields.io/badge/resume-PDF-2563eb?style=flat-square)](https://wbs-pro.github.io/resume)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-williambornetsediey-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/williambornetsediey)
 <br>
-[![Quartz 5](https://img.shields.io/badge/Quartz-5.5-475569?style=flat-square)](https://quartz.jzhao.xyz)
+[![Quartz 5](https://img.shields.io/badge/Quartz-5.6-475569?style=flat-square)](https://quartz.jzhao.xyz)
 [![TypeScript](https://img.shields.io/badge/TypeScript-local_plugins-475569?style=flat-square&logo=typescript&logoColor=white)](../local-plugins)
 [![GitHub Pages](https://img.shields.io/badge/hosted_on-GitHub_Pages-475569?style=flat-square&logo=github)](https://pages.github.com)
 

@@ -241,7 +241,7 @@ a top bar with a full-screen menu on phones. Two places hold the look:
 - Also in `quartz.config.yaml`: "No backlinks found" (`backlinks` →
   `hideWhenEmpty: false`).
 - The graph view is `local-plugins/site-graph`, a copy of Quartz's graph
-  plugin (`@quartz-community/graph` 1.0.11) changed so it can be used to
+  plugin (`@quartz-community/graph` 1.0.11, with the fixes of 1.1.2) changed so it can be used to
   navigate: titles show without zooming, the view fits all notes (double-click
   fits again), separate groups stay together, nodes are bigger, hovering a
   note fades unrelated titles, clicking opens the note without reloading, and
@@ -462,31 +462,64 @@ git branch -d try-new-theme     # tidy up
 
 ## Upgrading Quartz
 
-Do it on a branch so the live site is never half-upgraded:
+A script does the upgrade on a branch of its own. It never publishes anything,
+so the live site can't break while you try. It takes a few minutes.
+
+1. Stop the preview if one is running (`Ctrl+C`), then, from the repository:
+
+   ```shell
+   git switch v5
+   git pull
+   cd local-plugins
+   npm run upgrade-quartz
+   cd ..
+   ```
+
+   (`npm run upgrade-quartz -- --check` only says whether there is a newer
+   version.)
+
+2. Read the end of its output: problems under "LOOK AT THIS FIRST", pages
+   that are gone or whose text changed, and what changed in Quartz.
+3. Look at the site: `npx quartz build --serve --port 8090 --wsPort 3091`,
+   then http://localhost:8090, in light and dark and in a narrow window. Try
+   the search, the graph, the certificate gallery and the contact page.
+4. If it looks right, publish it: `git push -u origin upgrade-quartz-<version>`,
+   open the link it prints, create the pull request into `v5`, wait for the
+   `build` check, and press **Merge pull request** (a merge commit, not
+   "Squash": the next upgrade needs the history). Then `git switch v5` and
+   `git pull`.
+
+**If it doesn't look right,** nothing is lost: the live site hasn't changed.
+Go back with the commands the script prints at its end, and try again with the
+next Quartz version.
+
+**If the live site is wrong after merging,** open the merged pull request on
+GitHub and press **Revert**, then merge the pull request that creates. The
+site is back as it was about two minutes later. To try that upgrade again
+later, first revert the revert (the same button, on the second pull request).
+
+What the script does, to do it by hand:
 
 ```shell
-git switch v5
 git switch -c upgrade-quartz
-npx quartz upgrade               # pulls the new Quartz from upstream
+git fetch upstream v5
+git merge upstream/v5            # conflicts: see below
 npm ci
 npm run install-plugins
-npx quartz plugin install --latest   # newer versions of the built-in plugins
-npx quartz build --serve --port 8090 --wsPort 3091         # check the site still looks right
-git switch v5
-git merge upgrade-quartz
-git push
+npx quartz plugin doctor
+npx quartz build --serve --port 8090 --wsPort 3091
 ```
 
-Read `docs/getting-started/upgrading.md` (it lists what changed in each
-version) before you start.
+On **merge conflicts**, keep your version of the files marked "yours" in the
+table at the top, and Quartz's version of all others:
+`git checkout --ours <file>` or `git checkout --theirs <file>`, then
+`git add <file>` and, once all are done, `git commit`. `package.json` and
+`package-lock.json` are Quartz's; they conflict after a Dependabot security PR
+was merged here. To abandon a merge: `git merge --abort`.
 
-If the upgrade reports **merge conflicts**, VS Code lists the files under
-"Merge Changes". For the files marked "yours" in the table at the top, keep
-your version ("Accept Current"); for anything else, take Quartz's ("Accept
-Incoming"). Then `git add` the files and `git commit`. To abandon a merge:
-`git merge --abort`. Conflicts in `package.json` and `package-lock.json` come
-from Dependabot security PRs merged here: take Quartz's version of both, then
-run `npm install`.
+`docs/getting-started/upgrading.md` lists what changed in each version. The
+graph is this site's own copy (`local-plugins/site-graph`), so an upgrade
+doesn't change it.
 
 ## Security and dependencies
 
@@ -513,7 +546,7 @@ run `npm install`.
 
 - Quartz's own dependencies are updated by upgrading Quartz (above).
   Dependabot opens PRs for them only for security fixes; merging one can make
-  the next upgrade conflict (see "merge conflicts" above).
+  the next upgrade conflict, which the upgrade script settles by itself.
 - Check by hand any time:
 
   ```shell
@@ -541,7 +574,8 @@ run `npm install`.
   - **Advanced Security:** Dependabot alerts and security updates, secret
     scanning with push protection (blocks a push that contains a key),
     CodeQL code scanning (results under Security → Code scanning; alerts
-    in Quartz's own code are fixed by upgrading Quartz), and private
+    in Quartz's own code, under `quartz/`, are fixed by upgrading Quartz, not
+    here: editing its files makes later upgrades conflict), and private
     vulnerability reporting (people can report a problem privately under
     Security → Report a vulnerability; security.txt points there too).
 - Your GitHub account is the key to the site: use a passkey or an
@@ -557,14 +591,14 @@ run `npm install`.
 
 ## Troubleshooting
 
-| Symptom                                                        | Fix                                                                                                                                                                      |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Could not resolve "./.quartz/plugins"`                        | Run `npm run install-plugins`.                                                                                                                                           |
-| A change in `local-plugins` doesn't show                       | Run `npm run build` in `local-plugins`, then restart the preview.                                                                                                        |
-| Works on Windows, image missing on the live site               | Windows ignores upper/lower case in file names, GitHub doesn't: match the link's case exactly.                                                                           |
-| Deploy failed                                                  | Actions tab → the failed run → read the red step. The site stays on the previous version.                                                                                |
-| `npx quartz plugin install` says "local path missing"          | Expected on another computer; use `npm run install-plugins`.                                                                                                             |
-| `npm run check` reports `Duplicate identifier 'SortDirection'` | Happens only with the explorer enabled: a Quartz 5.5 bug in a generated file; doesn't affect the site.                                                                   |
-| Preview gets slow or crashes with "heap out of memory"         | Each config/code change makes the preview rebuild everything and keep some memory (Quartz 5.5). Stop it (`Ctrl+C`) and start it again; editing notes doesn't cause this. |
-| A plugin misbehaves or won't load                              | `npx quartz plugin doctor` checks the installed plugins and explains problems.                                                                                           |
-| Something is broken and you don't know why                     | `git log` to find the last good commit, `git switch -c test <commit-id>`, preview it, compare.                                                                           |
+| Symptom                                                        | Fix                                                                                                                                                                              |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Could not resolve "./.quartz/plugins"`                        | Run `npm run install-plugins`.                                                                                                                                                   |
+| A change in `local-plugins` doesn't show                       | Run `npm run build` in `local-plugins`, then restart the preview.                                                                                                                |
+| Works on Windows, image missing on the live site               | Windows ignores upper/lower case in file names, GitHub doesn't: match the link's case exactly.                                                                                   |
+| Deploy failed                                                  | Actions tab → the failed run → read the red step. The site stays on the previous version.                                                                                        |
+| `npx quartz plugin install` says "local path missing"          | Expected on another computer; use `npm run install-plugins`.                                                                                                                     |
+| `npm run check` reports `Duplicate identifier 'SortDirection'` | Happens only with the explorer enabled: a Quartz bug (5.5 and 5.6) in a generated file; doesn't affect the site.                                                                 |
+| Preview gets slow or crashes with "heap out of memory"         | Each config/code change makes the preview rebuild everything and keep some memory (seen on Quartz 5.5). Stop it (`Ctrl+C`) and start it again; editing notes doesn't cause this. |
+| A plugin misbehaves or won't load                              | `npx quartz plugin doctor` checks the installed plugins and explains problems.                                                                                                   |
+| Something is broken and you don't know why                     | `git log` to find the last good commit, `git switch -c test <commit-id>`, preview it, compare.                                                                                   |

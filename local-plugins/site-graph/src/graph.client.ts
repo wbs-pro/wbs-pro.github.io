@@ -50,8 +50,8 @@ import { cssColorToRgb } from "./cssColor"
     return librariesPromise
   }
 
-  function showLoadError(container) {
-    container.textContent = "Graph could not load. Check your network connection."
+  function showLoadError(container, message) {
+    container.textContent = message || "Graph could not load. Check your network connection."
     container.style.display = "flex"
     container.style.alignItems = "center"
     container.style.justifyContent = "center"
@@ -250,18 +250,25 @@ import { cssColorToRgb } from "./cssColor"
       readColors()
 
       var app = new PIXI.Application()
-      await app.init({
-        width: width,
-        height: height,
-        antialias: true,
-        backgroundAlpha: 0,
-        resolution: window.devicePixelRatio || 1,
-        autoDensity: true,
-        eventMode: "static",
-        // Rendered on demand (see requestRender), not on every frame: a graph at
-        // rest costs nothing.
-        autoStart: false,
-      })
+      try {
+        await app.init({
+          width: width,
+          height: height,
+          antialias: true,
+          backgroundAlpha: 0,
+          resolution: window.devicePixelRatio || 1,
+          autoDensity: true,
+          eventMode: "static",
+          // Rendered on demand (see requestRender), not on every frame: a graph at
+          // rest costs nothing.
+          autoStart: false,
+        })
+      } catch (err) {
+        // from upstream 1.1.2: a message rather than an empty box (e.g. no WebGL)
+        console.error("[Graph] Could not start the renderer:", err)
+        showLoadError(graph, "This browser can't draw the graph.")
+        return function () {}
+      }
       app.ticker.stop()
       // PixiJS's system ticker (pointer-over checks, the renderer's scheduled GC tasks) would
       // otherwise keep a requestAnimationFrame loop running for as long as a graph exists, idle
@@ -382,8 +389,10 @@ import { cssColorToRgb } from "./cssColor"
 
       var renderQueued = false
       var stopAnimation = false
+      var resizeObserver = null
       var dispose = function () {
         stopAnimation = true
+        if (resizeObserver) resizeObserver.disconnect()
         simulation.stop()
         try {
           app.destroy(true)
@@ -735,6 +744,28 @@ import { cssColorToRgb } from "./cssColor"
       })
       simulation.restart()
       requestRender()
+
+      // from upstream 1.1.1: the canvas follows its container's size, so resizing the window (or
+      // turning a tablet) doesn't leave the graph at its first width
+      resizeObserver = new ResizeObserver(function () {
+        var newWidth = graph.offsetWidth
+        var newHeight = Math.max(graph.offsetHeight, 250)
+        if (newWidth === 0 || (newWidth === width && newHeight === height)) return
+        width = newWidth
+        height = newHeight
+        app.renderer.resize(width, height)
+        if (zoom) {
+          zoom.extent([
+            [0, 0],
+            [width, height],
+          ])
+        }
+        if (enableRadial) simulation.force("radial").radius((Math.min(width, height) / 2) * 0.8)
+        // site: frame the graph again, unless the reader has moved it
+        if (!userMovedView) fitToView(false)
+        requestRender()
+      })
+      resizeObserver.observe(graph)
       dispose.recolor = recolor
       return dispose
     }

@@ -554,8 +554,9 @@ $explorer-arrow: calc(var(--space-2) + #{$explorer-icon} - var(--space-1)); // a
   border-radius: var(--radius);
 }
 
-// Table of contents: a rail; sections not reached yet are dimmed and the
-// section being read is marked on the rail.
+// Table of contents: a rail; sections not on screen are in the gray of
+// secondary text (readable, unlike a faded colour) and the section being read
+// is marked on the rail.
 .toc ul.toc-content {
   border-left: 1px solid var(--lightgray);
 
@@ -570,14 +571,15 @@ $explorer-arrow: calc(var(--space-2) + #{$explorer-icon} - var(--space-1)); // a
       display: block;
       margin-left: 0.6rem;
       font-weight: 400;
-      opacity: 0.45;
+      color: var(--gray);
+      opacity: 1;
 
       &.in-view {
-        opacity: 0.85;
+        color: var(--darkgray);
       }
 
       &:hover {
-        opacity: 1;
+        color: var(--dark);
       }
     }
 
@@ -588,7 +590,6 @@ $explorer-arrow: calc(var(--space-2) + #{$explorer-icon} - var(--space-1)); // a
       & > a {
         color: var(--secondary);
         font-weight: 600;
-        opacity: 1;
       }
     }
   }

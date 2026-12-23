@@ -446,9 +446,11 @@ var PRELOAD = [
   "ibm-plex-mono-latin-400-normal.woff2",
   "site-icons.woff2"
 ];
-var fontUrl = (file) => fonts_default.match(
-  new RegExp(`url\\((/static/plugins/${FONT_DIR}/${file.replace(/\./g, "\\.")}[^)]*)\\)`)
-)?.[1] ?? `/static/plugins/${FONT_DIR}/${file}`;
+function fontUrl(file) {
+  const address = `/static/plugins/${FONT_DIR}/${file}`;
+  const at = fonts_default.indexOf(`url(${address}`);
+  return at < 0 ? address : fonts_default.slice(at + "url(".length, fonts_default.indexOf(")", at));
+}
 var ICONS = "Site Icons";
 var EMOJI = "Noto Emoji";
 var EMOJI_TEXT = "Noto Emoji Text";
