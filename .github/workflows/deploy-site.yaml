@@ -39,6 +39,10 @@ jobs:
           node-version-file: .node-version
           cache: npm
 
+      # Everything in content/ is public on GitHub: stop if a draft got in.
+      - name: Check that all notes are meant to be public
+        run: node local-plugins/check-content.mjs
+
       - name: Install dependencies
         run: npm ci
 

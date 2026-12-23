@@ -48,6 +48,10 @@ exactly this version is in `docs/` (preview it with `npm run docs`).
 Notes are written in the Obsidian vault `Documents\Obsidian\Portfolio`, which
 lives outside this repository: drafts and private notes stay on your computer.
 Only notes you publish (next section) are copied into `content/` on GitHub.
+Anyone can read `content/` there, even notes the site doesn't show, so the
+deploy first checks that each one has `publish: true` and isn't a draft
+(`local-plugins/check-content.mjs`). If not, it stops, the live site stays as
+it was, and the failed run on the **Actions** tab names the files.
 The vault isn't backed up by GitHub: keep it in a synced folder (OneDrive) or
 back it up another way.
 
@@ -71,7 +75,7 @@ Useful frontmatter (the block between `---` lines at the top of a note):
 | Field                       | Effect                                                                   |
 | --------------------------- | ------------------------------------------------------------------------ |
 | `publish: true`             | Sent to the site by Quartz Syncer. Without it the note stays private.    |
-| `draft: true`               | In the repository but not shown on the site.                             |
+| `draft: true`               | Not a page yet: leave `publish` off. If both are on, the deploy stops.   |
 | `unlisted: true`            | Published, but left out of the explorer, search, graph, RSS and sitemap. |
 | `permalink: blog/some-name` | Fixed URL for the page, whatever the file is called.                     |
 | `aliases: [old-name]`       | Extra URLs that redirect to the page.                                    |
@@ -596,6 +600,7 @@ doesn't change it.
 | `Could not resolve "./.quartz/plugins"`                        | Run `npm run install-plugins`.                                                                                                                                                   |
 | A change in `local-plugins` doesn't show                       | Run `npm run build` in `local-plugins`, then restart the preview.                                                                                                                |
 | Works on Windows, image missing on the live site               | Windows ignores upper/lower case in file names, GitHub doesn't: match the link's case exactly.                                                                                   |
+| Deploy failed at "Check that all notes are meant to be public" | A draft was published. It is readable on GitHub: take it down in the Publication Center, or finish it (`draft: false`) and publish again.                                        |
 | Deploy failed                                                  | Actions tab → the failed run → read the red step. The site stays on the previous version.                                                                                        |
 | `npx quartz plugin install` says "local path missing"          | Expected on another computer; use `npm run install-plugins`.                                                                                                                     |
 | `npm run check` reports `Duplicate identifier 'SortDirection'` | Happens only with the explorer enabled: a Quartz bug (5.5 and 5.6) in a generated file; doesn't affect the site.                                                                 |
