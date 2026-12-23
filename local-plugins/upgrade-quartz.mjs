@@ -57,27 +57,28 @@ const undo = () =>
     `  npm run install-plugins`,
   ].join("\n")
 
-/** Every page's visible text, by path. */
-function pages(dir) {
+/** Every page's visible text, by path. Spaces are left out: only where the tags are may differ. */
+async function pages(dir) {
+  // one of Quartz's own dependencies, so only there once they are installed
+  const { fromHtml } = await import("hast-util-from-html")
+  const textOf = (node) => {
+    if (node.type === "text") return node.value
+    if (["head", "script", "style"].includes(node.tagName)) return ""
+    return (node.children ?? []).map(textOf).join("")
+  }
   const found = new Map()
   for (const file of fs.readdirSync(dir, { recursive: true })) {
     if (!file.endsWith(".html")) continue
-    const text = fs
-      .readFileSync(path.join(dir, file), "utf8")
-      .replace(/^[\s\S]*?<body/i, "<body")
-      .split(/<script\b/i)
-      .map((part, i) => (i === 0 ? part : part.slice(part.search(/<\/script/i))))
-      .join(" ")
-      .replace(/<[^>]*>/g, "")
-      .replace(/Quartz v[\d.]+/g, "Quartz")
-      // spaces don't count: only where the tags are may have changed
-      .replace(/\s+/g, "")
-    found.set(file.replaceAll("\\", "/"), text)
+    const text = textOf(fromHtml(fs.readFileSync(path.join(dir, file), "utf8")))
+    found.set(
+      file.replaceAll("\\", "/"),
+      text.replace(/Quartz v[\d.]+/g, "Quartz").replace(/\s+/g, ""),
+    )
   }
   return found
 }
 
-function build(name) {
+async function build(name) {
   const dir = path.join(work, name)
   if (!run(`npx quartz build -o "${dir}"`)) return null
   return pages(dir)
@@ -136,7 +137,7 @@ step(`1/4 Building the site with Quartz ${from}, to compare`)
 if (!run("npm ci") || !run("npm run install-plugins")) {
   stop("installing failed. If a preview is running, stop it (Ctrl+C) and try again.")
 }
-const before = build("before")
+const before = await build("before")
 if (!before) stop("the site doesn't build even before the upgrade; fix that first.")
 
 step(`2/4 Merging Quartz ${to}`)
@@ -168,7 +169,7 @@ const problems = []
 if (!run("npx quartz plugin doctor")) problems.push("Quartz's plugin check found problems (above).")
 if (!run("npx tsc --noEmit"))
   problems.push("The type check failed (above). The site may still work.")
-const after = build("after")
+const after = await build("after")
 if (!after) stop("the site doesn't build with the new Quartz; the error is above.")
 
 step("4/4 Comparing the pages")
