@@ -52,8 +52,11 @@ Anyone can read `content/` there, even notes the site doesn't show, so the
 deploy first checks that each one has `publish: true` and isn't a draft
 (`local-plugins/check-content.mjs`). If not, it stops, the live site stays as
 it was, and the failed run on the **Actions** tab names the files.
-The vault isn't backed up by GitHub: keep it in a synced folder (OneDrive) or
-back it up another way.
+The vault has its own backup: the Git plugin in Obsidian saves it every
+10 minutes, while Obsidian is open, to a **private** GitHub repository
+(`obsidian-portfolio-vault`). Never make that repository public: it holds the
+drafts and private files. How to get a file or the whole vault back is in the
+vault's `_Site manual/🧭 Start here.md`.
 
 To preview on this computer before publishing:
 
