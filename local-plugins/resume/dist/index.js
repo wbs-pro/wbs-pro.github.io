@@ -28,14 +28,23 @@ var Resume = ((userOpts) => {
         ),
         opts.profileUrl && /* @__PURE__ */ jsx("a", { class: "resume-button", href: opts.profileUrl, target: "_blank", rel: "noopener", children: "Online version \u2197" })
       ] }),
-      /* @__PURE__ */ jsx("object", { class: "resume-viewer", data: `${opts.pdf}#view=FitH`, type: "application/pdf", children: /* @__PURE__ */ jsxs("p", { children: [
-        "This browser doesn't show PDFs inside a page: use ",
-        /* @__PURE__ */ jsx("a", { href: opts.pdf, children: "Download PDF" }),
-        "or",
-        " ",
-        /* @__PURE__ */ jsx("a", { href: opts.pdf, target: "_blank", rel: "noopener", children: "open it in a new tab" }),
-        "."
-      ] }) }),
+      /* @__PURE__ */ jsx(
+        "object",
+        {
+          class: "resume-viewer",
+          data: `${opts.pdf}#view=FitH`,
+          type: "application/pdf",
+          "aria-label": "Resume (PDF)",
+          children: /* @__PURE__ */ jsxs("p", { children: [
+            "This browser doesn't show PDFs inside a page: use ",
+            /* @__PURE__ */ jsx("a", { href: opts.pdf, children: "Download PDF" }),
+            "or",
+            " ",
+            /* @__PURE__ */ jsx("a", { href: opts.pdf, target: "_blank", rel: "noopener", children: "open it in a new tab" }),
+            "."
+          ] })
+        }
+      ),
       /* @__PURE__ */ jsxs("p", { class: "resume-missing-note", children: [
         "The PDF isn't available here. The site copies it from Reactive Resume each time it is published, so a local preview doesn't have it.",
         opts.profileUrl && /* @__PURE__ */ jsxs(Fragment, { children: [

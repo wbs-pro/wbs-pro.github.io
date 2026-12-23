@@ -54,7 +54,12 @@ export const Resume = ((userOpts?: Partial<ResumeOptions>) => {
             </a>
           )}
         </div>
-        <object class="resume-viewer" data={`${opts.pdf}#view=FitH`} type="application/pdf">
+        <object
+          class="resume-viewer"
+          data={`${opts.pdf}#view=FitH`}
+          type="application/pdf"
+          aria-label="Resume (PDF)"
+        >
           <p>
             This browser doesn't show PDFs inside a page: use <a href={opts.pdf}>Download PDF</a>
             or{" "}
