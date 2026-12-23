@@ -29,7 +29,9 @@ note's frontmatter and first callout), and keep the task list in
   `git pull` before working; change a note in the vault, not in `content/`
   (a later publish would overwrite it); don't reformat notes or change their
   wording unless asked. Pages with `permalink:` keep URLs from the old site;
-  don't remove them.
+  don't remove them. Drafts stay in the vault: everything in `content/` must
+  have `publish: true` and no `draft: true`, or the deploy stops
+  (`local-plugins/check-content.mjs`).
 - Everything in this repository is public. Don't add secrets.
 - Work on a branch; `v5` is deployed on every push. Don't push or force-push
   without being asked.

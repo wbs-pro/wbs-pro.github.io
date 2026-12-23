@@ -17,8 +17,6 @@ configuration:
     - private
     - templates
     - .obsidian
-    # private notes about the site itself
-    - Issues.canvas
     # Quartz's default icon (quartz/static/icon.png) isn't copied:
     # local-plugins/site-icon writes static/icon.png instead
     - icon.png

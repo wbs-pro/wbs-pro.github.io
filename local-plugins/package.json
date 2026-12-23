@@ -8,7 +8,8 @@
     "check": "tsc -p .",
     "update-fonts": "node site-fonts/update-fonts.mjs && node ../node_modules/prettier/bin/prettier.cjs --write site-fonts/src/fonts.css",
     "obsidian-theme": "node obsidian-theme.mjs",
-    "upgrade-quartz": "node upgrade-quartz.mjs"
+    "upgrade-quartz": "node upgrade-quartz.mjs",
+    "check-content": "node check-content.mjs"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
