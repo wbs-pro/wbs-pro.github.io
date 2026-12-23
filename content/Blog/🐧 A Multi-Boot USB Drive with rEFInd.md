@@ -1,16 +1,19 @@
 ---
-title: 🐧 A Multi-Boot USB Drive with rEFInd
-draft: false
+publish: true
 permalink: blog/refind-multiboot-usb
-created: 2026-12-13
+title: 🐧 A Multi-Boot USB Drive with rEFInd
 description: "Three Linux systems installed on one small USB drive, plus my laptop's Windows, behind a clean, themed rEFInd boot screen: how the drive is laid out, how each system is started, and how I hid everything else."
+created: 2026-12-13
+modified: 2026-12-23T02:12:48.090Z
+published: 2026-12-23T02:12:48.090Z
 tags:
   - tools
   - linux
   - boot
   - refind
-publish: true
+draft: false
 ---
+
 ### The idea
 
 I wanted to carry several full Linux installations, not live systems that forget everything, on a drive small enough to stay plugged into my laptop. The drive is a **Samsung FIT**, 256 GB, barely bigger than the USB port. On it: **EndeavourOS**, **NixOS** and **Parrot OS**, each installed for real, and a boot screen that lets me pick one of them or my laptop's own Windows.
@@ -19,7 +22,7 @@ I wanted to carry several full Linux installations, not live systems that forget
 
 This is a real screenshot of the boot screen (rEFInd takes one when you press F10):
 
-![[refind-menu.webp|rEFInd on the Samsung FIT: Windows, EndeavourOS, NixOS and Parrot]]
+![[Blog/Media/rEFInd/refind-menu.webp|rEFInd on the Samsung FIT: Windows, EndeavourOS, NixOS and Parrot]]
 
 Four large icons: Windows 11 (on the laptop's internal drive), then EndeavourOS, NixOS and Parrot, each with a small USB badge because they live on the stick. Under them, a row of tools, such as information, shutdown, restart and firmware settings. Nothing else: no duplicate entries, no kernel file names.
 
@@ -36,7 +39,7 @@ One small **EFI system partition** (ESP) holds every boot loader; each system ge
 
 ### How it works
 
-When a PC starts in UEFI mode, its firmware reads the ESP and runs a boot loader from it. Mine runs **[rEFInd](https://www.rodsbooks.com/refind/)**, a boot manager that scans the drives, shows what it finds as icons, and starts the one I pick.
+When a PC starts in UEFI mode, its firmware reads the ESP and runs a boot loader from it. Mine runs **rEFInd**, a boot manager that scans the drives, shows what it finds as icons, and starts the one I pick.
 
 I didn't let rEFInd start the Linux kernels directly. Each system keeps **its own boot loader**, and rEFInd simply starts it:
 

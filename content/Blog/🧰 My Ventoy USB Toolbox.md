@@ -1,16 +1,19 @@
 ---
-title: 🧰 My Ventoy USB Toolbox
-draft: false
+publish: true
 permalink: blog/ventoy-usb-toolbox
-created: 2026-12-13
+title: 🧰 My Ventoy USB Toolbox
 description: "One 500 GB USB drive with a USB-A plug on one end and USB-C on the other: a themed Ventoy boot menu with 40 rescue, backup, diagnostic and live systems, plus storage partitions that work on Windows, macOS, Linux and Android."
+created: 2026-12-13
+modified: 2026-12-23T02:12:48.088Z
+published: 2026-12-23T02:12:48.088Z
 tags:
   - tools
   - ventoy
   - boot
   - sysadmin
-publish: true
+draft: false
 ---
+
 ### Why one drive for everything
 
 When a computer won't start, you need the right tool, on a drive that plugs into that computer, right now. I used to keep a drawer of USB sticks, each with one ISO written to it, and none of them were labelled. Now I carry one drive that boots about forty different tools and still has room for my files.
@@ -33,17 +36,17 @@ The first two partitions belong to Ventoy. When I installed it, I asked Ventoy t
 
 ### How Ventoy works
 
-Most tools that make a bootable USB stick (Rufus, Etcher) write one image to the whole drive. [Ventoy](https://www.ventoy.net) works differently: you install it once, and afterwards you **copy ISO, WIM, IMG, VHD or EFI files onto the drive like any other file**. At boot, Ventoy's menu (based on GRUB 2) lists every image it finds, and starts the one you pick directly from the file, without unpacking it. Adding a tool means copying a file; updating one means replacing it.
+Most tools that make a bootable USB stick (Rufus, Etcher) write one image to the whole drive. Ventoy works differently: you install it once, and afterwards you **copy ISO, WIM, IMG, VHD or EFI files onto the drive like any other file**. At boot, Ventoy's menu (based on GRUB 2) lists every image it finds, and starts the one you pick directly from the file, without unpacking it. Adding a tool means copying a file; updating one means replacing it.
 
 ### What the menu looks like
 
 The drive opens in **tree view**: one entry per folder, each with its own icon, and a one-line hint at the bottom that explains the selected folder.
 
-![[ventoy-menu-root.webp|The main menu: one entry per category]]
+![[Blog/Media/Ventoy/ventoy-menu-root.webp|The main menu: one entry per category]]
 
 Opening a folder shows the images inside it. Each one gets an icon that matches its system: Kali's dragon, Arch for BlackArch, Steam for HoloISO, the BSD daemon for NomadBSD.
 
-![[ventoy-menu-os.webp|Inside OPERATING_SYSTEMS]]
+![[Blog/Media/Ventoy/ventoy-menu-os.webp|Inside OPERATING_SYSTEMS]]
 
 *These two images are drawn from the drive's own theme files (layout, colours, icons, selection bar), at the menu's 1440 × 900 resolution; on screen, the text uses GRUB's Unifont.*
 
