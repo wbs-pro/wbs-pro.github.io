@@ -26,10 +26,11 @@ const PRELOAD = [
 ]
 // The address fonts.css gives a file, with its fingerprint (?v=…): a preload
 // is only used for exactly the same address.
-const fontUrl = (file: string) =>
-  fontFaces.match(
-    new RegExp(`url\\((/static/plugins/${FONT_DIR}/${file.replace(/\./g, "\\.")}[^)]*)\\)`),
-  )?.[1] ?? `/static/plugins/${FONT_DIR}/${file}`
+function fontUrl(file: string): string {
+  const address = `/static/plugins/${FONT_DIR}/${file}`
+  const at = fontFaces.indexOf(`url(${address}`)
+  return at < 0 ? address : fontFaces.slice(at + "url(".length, fontFaces.indexOf(")", at))
+}
 // Emojis listed in update-fonts.mjs (ICONS) as Bootstrap Icons, then the rest
 const ICONS = "Site Icons"
 const EMOJI = "Noto Emoji"
