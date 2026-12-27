@@ -3,15 +3,15 @@ publish: true
 title: 🧰 Knowledge Base
 description: "The tools, systems and topics I have worked with in IT and cybersecurity, grouped by area: security operations, networking, systems, virtualization, cloud, monitoring, scripting and more."
 created: 2024-09-23
-modified: 2026-12-17
-published: 2026-12-23T00:51:02.043Z
+modified: 2026-12-27
+published: 2026-12-27T20:23:25.438Z
 tags:
   - skills
   - tools
   - cybersecurity
 draft: false
 show-date: false
-last-modified: 2026-12-17
+last-modified: 2026-12-27
 aliases:
 ---
 
@@ -196,11 +196,11 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 ## ✨ AI tools
 
 > [!skills]
-> - Language models: Claude Opus 5.5, Claude Fable 5.2, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes, *Claude Mythos*, *GPT Cyber*, *Gemini Titanium*
-> - Local language models: LM Studio, Ollama, Jan, GPT4All
+> - Language models: Claude Opus, Claude Fable, GPT Astra, Gemini Neon, Qwen, DeepSeek, Kimi, Mistral, Hermes, *Claude Mythos*, *GPT Cyber*, *Gemini Titanium*
+> - Local language models: LM Studio, Ollama, Jan, GPT4All, Strata
 > - Speech & text recognition: Whisper, OCR
 > - GPU computing: CUDA
-> - Coding agents & orchestration: **Claude Code**, Codex, GitHub Copilot, Herdr
+> - Coding agents & orchestration: **Claude Code**, Codex, GitHub Copilot, Herdr, OpenCode
 > - AI assistants: Microsoft Copilot (Windows)
 > - AI search: Perplexity
 > - Image & video generation: Stable Diffusion, ComfyUI, Flux, HiDream, FramePack, AI upscaling (Upscayl)
@@ -211,6 +211,7 @@ Everything I have worked with in IT, grouped by area, most of it learned through
 > [!skills]
 > - Firefox-based: Firefox, Zen, LibreWolf, Camoufox
 > - Chromium-based: Chrome, Vivaldi, Arc, Brave, Comet, Dia, Cosmic, SRWare Iron, Edge
+> - Independent engine: Ladybird
 > - Legacy: Edge Legacy
 > - Userscript managers: Tampermonkey, Greasemonkey, Violentmonkey
 
