@@ -1,3 +1,5 @@
+import { followHoverOnScroll } from "./hover-scroll"
+
 // After every page change:
 // - Links to other websites open in a new tab, so the visitor keeps this site
 //   open: every link on the page, including those the notes don't produce
@@ -16,3 +18,5 @@ document.addEventListener("nav", () => {
     a.title = "Link to this section"
   }
 })
+
+followHoverOnScroll()
