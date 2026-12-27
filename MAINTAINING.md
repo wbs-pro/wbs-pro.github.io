@@ -436,7 +436,7 @@ The tour (intro.js) steps and wording are in `buildSteps` in
 `local-plugins/onboarding-tour/src/tour.client.ts`; its look is in `tour.css`
 next to it. The "Last updated" line under the date (`last-updated`) shows
 when a note's frontmatter has `last-modified:` (only that name: Quartz
-Syncer writes `modified` into every note it publishes). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two compact rows of three on phones, and stays at the top of the window while the page scrolls. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `link-helpers` opens links to other websites in a new tab and gives the headings' `#` section links their tooltip. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
+Syncer writes `modified` into every note it publishes). `site-nav` draws the navigation bar above every page from the links in its options; the current page's link is highlighted, and a folder's link (Blog) also on that folder's pages. It shows the short labels and then a row of icon buttons as the column narrows, two compact rows of three with thin lines between the links on phones, and stays at the top of the window while the page scrolls. `toc-follow` keeps the section being read visible in a table of contents too long for its panel. `link-helpers` opens links to other websites in a new tab and gives the headings' `#` section links their tooltip. `explorer-helpers` (off with the explorer) makes a folder opened by clicking its name
 stay open on later pages, and closes the phone menu on Esc. The gallery's
 markup is described at the top of `local-plugins/gallery/src/index.tsx`.
 The strips show small copies of the images (300px wide WebP), made at each
@@ -599,7 +599,8 @@ doesn't change it.
     scanning with push protection (blocks a push that contains a key),
     CodeQL code scanning (results under Security → Code scanning; alerts
     in Quartz's own code, under `quartz/`, are fixed by upgrading Quartz, not
-    here: editing its files makes later upgrades conflict), and private
+    here: editing its files makes later upgrades conflict; the ones that can't
+    affect this site are dismissed there, each with its reason), and private
     vulnerability reporting (people can report a problem privately under
     Security → Report a vulnerability; security.txt points there too).
 - Your GitHub account is the key to the site: use a passkey or an

@@ -1850,6 +1850,24 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
 @container (max-width: 600px) {
   .site-nav ul {
     grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+
+  /* thin lines between the links; the highlight keeps its gap inside them.
+     (of-type: the script adds a span to the list) */
+  .site-nav li {
+    min-width: 0;
+    padding: var(--space-1, 4px);
+    border: 0 solid var(--lightgray);
+  }
+
+  .site-nav li:not(:nth-of-type(3n)) {
+    border-right-width: 1px;
+  }
+
+  .site-nav li:nth-of-type(n + 4) {
+    border-top-width: 1px;
   }
 
   .site-nav a {
@@ -1862,6 +1880,23 @@ var site_nav_default = `/* The navigation bar above every page (see index.tsx). 
 
   .site-nav-icon {
     font-size: 0.9rem;
+  }
+}
+
+/* The smallest phones: the longest label still fits between its lines */
+@container (max-width: 335px) {
+  .site-nav li {
+    padding: var(--space-1, 4px) 2px;
+  }
+
+  .site-nav a {
+    gap: 3px;
+    padding: 2px 0;
+    font-size: 0.72rem;
+  }
+
+  .site-nav-icon {
+    font-size: 0.8rem;
   }
 }
 `;
