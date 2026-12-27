@@ -1,16 +1,19 @@
 ---
-title: 🎯 Implementing an Onboarding Tutorial in Quartz
-draft: false
+publish: true
 permalink: blog/implementing-an-onboarding-tutorial-in-quartz
-created: 2024-09-08
+title: 🎯 Implementing an Onboarding Tutorial in Quartz
 description: "How I added an interactive guided tour to this Quartz site with Intro.js after feedback on its navigation: why I chose the library, how the steps are set up, and how the tour adapts to phones."
+created: 2024-09-08
+modified: 2026-12-23T03:00:26.803Z
+published: 2026-12-23T03:00:26.803Z
 tags:
   - web-development
   - quartz
   - javascript
   - ai-assisted
-publish: true
+draft: false
 ---
+
 # Implementing an Onboarding Tutorial in Quartz
 
 After receiving feedback on the navigation of this website, I decided to implement an interactive onboarding tutorial. After researching potential options, I settled on using Intro.js, a lightweight JavaScript library designed for creating step-by-step user onboarding tours.
@@ -290,8 +293,6 @@ The process also highlighted the value of iterative development and the importan
 - [Intro.js Documentation](https://introjs.com/docs/)
 - [Quartz Components Guide](https://quartz.jzhao.xyz/advanced/components)
 - [Material Design Motion Guidelines](https://m2.material.io/design/motion/understanding-motion.html)
-
-[Source: [Intro.js Official Website](https://introjs.com/)]
 
 <style>
 .tooltip-question {

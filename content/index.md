@@ -1,11 +1,15 @@
 ---
+publish: true
 title: Field Notes
+description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering and AI security. Notes, lab write-ups and resume."
+created: 2024-08-31
+modified: 2026-12-17
+published: 2024-08-31
 date: 2024-08-31
 last-modified: 2026-12-17
-description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering and AI security. Notes, lab write-ups and resume."
-publish: true
 show-date: false
 ---
+
 # William Bornet‑Sédiey
 
 **IT & Cybersecurity** · Security operations · Systems & networks · AI-assisted engineering · AI security
@@ -30,10 +34,7 @@ I'm a DevOps system administrator apprentice at KN Consulting, where I run the I
 
 ## Start here
 
-%% Uncomment when the first write-up is published (and add publish: true to Projects/index.md); put it first in the cards below:
-> - [🧪 Projects & labs](./Projects)
->   - Hands-on labs and incident-style write-ups: what happened, the evidence, how I detected it and what I'd do next.
-%%
+
 > [!cards] Pages
 > - [🧰 Knowledge Base](./knowledge-base)
 >   - A detailed overview of my IT and cybersecurity knowledge: the proficiencies and tools I have experience with, grouped by area.

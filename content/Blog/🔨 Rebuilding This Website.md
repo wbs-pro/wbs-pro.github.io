@@ -1,16 +1,19 @@
 ---
-title: 🔨 Rebuilding This Website
-draft: false
+publish: true
 permalink: blog/rebuilding-this-website
-created: 2026-12-12
+title: 🔨 Rebuilding This Website
 description: "How I rebuilt this site on Quartz 5: a publishing pipeline from Obsidian to GitHub Pages, a design system, self-served fonts and icons, a graph you can navigate, and four bugs worth writing down."
+created: 2026-12-12
+modified: 2026-12-13T03:29:26.446Z
+published: 2026-12-13T03:29:26.446Z
 tags:
   - web-development
   - quartz
   - security
   - ai-assisted
-publish: true
+draft: false
 ---
+
 ### Why rebuild it
 
 The first version of this site ([[🏗️ Building This Website]]) ran on Quartz 4, and I had customised it the quick way: by editing Quartz's own files. It worked, but every upgrade became a merge conflict, so the site stayed frozen on an old version. When Quartz 5 came out, I took the chance to rebuild it properly, with one rule: **never edit the framework**. Everything that makes the site mine had to live in places an upgrade doesn't touch.
@@ -20,16 +23,16 @@ The first version of this site ([[🏗️ Building This Website]]) ran on Quartz
 Drag the handle (or focus it and use the arrow keys) to compare the old site with the new one.
 
 > [!compare] The home page, in dark mode
-> ![[rebuild-home-before.webp|Before (Quartz 4)]]
-> ![[rebuild-home-after.webp|After (Quartz 5)]]
+> ![[Blog/Media/Rebuild/rebuild-home-before.webp|Before (Quartz 4)]]
+> ![[Blog/Media/Rebuild/rebuild-home-after.webp|After (Quartz 5)]]
 
 > [!compare] A blog post, in light mode
-> ![[rebuild-post-before.webp|Before (Quartz 4)]]
-> ![[rebuild-post-after.webp|After (Quartz 5)]]
+> ![[Blog/Media/Rebuild/rebuild-post-before.webp|Before (Quartz 4)]]
+> ![[Blog/Media/Rebuild/rebuild-post-after.webp|After (Quartz 5)]]
 
 > [!compare] The home page on a phone
-> ![[rebuild-phone-before.webp|Before]]
-> ![[rebuild-phone-after.webp|After]]
+> ![[Blog/Media/Rebuild/rebuild-phone-before.webp|Before]]
+> ![[Blog/Media/Rebuild/rebuild-phone-after.webp|After]]
 
 ### What changed
 

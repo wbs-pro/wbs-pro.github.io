@@ -1,22 +1,20 @@
 ---
+publish: true
+permalink: certifications
 title: 📜 Certifications & Training
+created: 2025-03-18
+modified: 2026-12-12
+published: 2025-03-18
 draft: false
 show-date: false
-permalink: certifications
 date: 2025-03-18
 last-modified: 2026-12-12
 tags:
-publish: true
 ---
+
 Courses and hands-on virtual labs I have completed on training platforms, with links to my public profiles. Their certificates of completion show finished training; they are not industry certifications.
 
-%% Industry certifications go here once earned (shown on the site when this block is uncommented):
-## Certifications
 
-| Certification | Issuer | Earned | Verify |
-| --- | --- | --- | --- |
-| (example) CompTIA Security+ | CompTIA | YYYY-MM | [Credly](https://www.credly.com/badges/...) |
-%%
 
 ## [Cybrary](https://app.cybrary.it/profile/WilliamBS)
 
