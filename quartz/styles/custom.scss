@@ -933,7 +933,8 @@ body[data-slug="index"] {
       }
     }
 
-    &:hover {
+    // (the classes: while scrolling, see link-helpers/src/hover-scroll.ts)
+    &:is(:hover:not(.hover-stale), .hover-now) {
       border-color: var(--secondary);
       transform: translateY(-2px);
 
@@ -950,7 +951,10 @@ body[data-slug="index"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .callout[data-callout="cards"] > .callout-content > ul > li:hover {
+  .callout[data-callout="cards"]
+    > .callout-content
+    > ul
+    > li:is(:hover:not(.hover-stale), .hover-now) {
     transform: none;
   }
 }
@@ -1127,7 +1131,8 @@ body[data-slug="index"] {
       }
     }
 
-    &:hover {
+    // (the classes: while scrolling, see link-helpers/src/hover-scroll.ts)
+    &:is(:hover:not(.hover-stale), .hover-now) {
       background: var(--highlight);
 
       & > a {
