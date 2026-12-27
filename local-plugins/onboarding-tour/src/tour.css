@@ -16,8 +16,9 @@
   height: 18px;
 }
 
-/* intro.js in the site's colours and fonts. Loaded after intro.js's own
-   stylesheet (see index.tsx), so these rules win. */
+/* intro.js as one of the site's cards (see the design rules at the top of
+   quartz/styles/custom.scss). Loaded after intro.js's own stylesheet (see
+   index.tsx), so these rules win. */
 
 /* intro.js 8 colours its parts with these variables, set by its "light" or
    "dark" theme class on the tour's wrapper (div.introjs-tour). The site's
@@ -25,9 +26,12 @@
    (the doubled class outranks intro.js's own rule). */
 .introjs-light.introjs-light,
 .introjs-dark.introjs-dark {
-  --introjs-bg: var(--light);
+  /* a shade off the page, like the search box, so the card stands out */
+  --tour-bg: color-mix(in srgb, var(--lightgray) 25%, var(--light));
+  --tour-shade: rgb(5 10 16 / 0.6);
+  --introjs-bg: var(--tour-bg);
   --introjs-color: var(--darkgray);
-  --introjs-arrow-color: var(--light);
+  --introjs-arrow-color: var(--tour-bg);
   --introjs-overlay-bg: rgb(5, 10, 16);
   --introjs-btn-bg: transparent;
   --introjs-btn-color: var(--darkgray);
@@ -41,64 +45,118 @@
   --introjs-btn-active-border: var(--secondary);
   --introjs-btn-textShadow: transparent;
 }
+
 .introjs-tooltip {
-  background-color: var(--light);
-  color: var(--darkgray);
-  border: 1px solid var(--lightgray);
+  box-sizing: border-box;
+  z-index: 1002 !important;
+  width: min(320px, calc(100vw - 2 * var(--space-4, 16px)));
+  min-width: 0;
+  max-width: none;
+  border: 1px solid color-mix(in srgb, var(--gray) 45%, var(--lightgray));
   border-radius: var(--radius, 10px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  background-color: var(--tour-bg);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.3);
+  color: var(--darkgray);
   font-family: var(--bodyFont);
-  max-width: 320px;
-  min-width: 260px;
 }
 
+/* Header: the "Site tour 2/6" label (added in tour.client.ts) and the close
+   button on one line, the step's title under them */
 .introjs-tooltip-header {
-  padding: 16px 16px 0;
+  min-height: 0;
+  padding: var(--space-3, 12px) var(--space-4, 16px) 0;
+}
+
+.tour-label {
+  margin: 0 var(--space-8, 32px) var(--space-2, 8px) 0;
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .introjs-tooltip-title {
-  font-family: var(--headerFont);
-  font-size: 1.05rem;
-  font-weight: 700;
+  width: auto;
+  min-height: 0;
   color: var(--dark);
-  letter-spacing: -0.01em;
+  font-family: var(--headerFont);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
 }
 
 .introjs-skipbutton {
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-small, 6px);
   color: var(--gray);
+  font-size: 1.2rem;
   font-weight: 400;
+  line-height: 32px;
 }
 
-.introjs-skipbutton:hover {
-  color: var(--dark);
+.introjs-skipbutton:hover,
+.introjs-skipbutton:focus {
+  color: var(--secondary);
 }
 
 .introjs-tooltiptext {
-  padding: 12px 16px;
-  line-height: 1.55;
+  padding: var(--space-2, 8px) var(--space-4, 16px) var(--space-3, 12px);
+  color: var(--darkgray);
   font-family: var(--bodyFont);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* The arrow: a corner of the card, with the card's border */
+.introjs-arrow {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 0 solid color-mix(in srgb, var(--gray) 45%, var(--lightgray));
+  background: var(--tour-bg);
+  transform: rotate(45deg);
 }
 
 .introjs-arrow.top,
 .introjs-arrow.top-middle,
 .introjs-arrow.top-right {
-  border-bottom-color: var(--light);
+  top: -6px;
+  border-width: 1px 0 0 1px;
 }
 
 .introjs-arrow.bottom,
 .introjs-arrow.bottom-middle,
 .introjs-arrow.bottom-right {
-  border-top-color: var(--light);
+  bottom: -6px;
+  border-width: 0 1px 1px 0;
 }
 
 .introjs-arrow.left,
 .introjs-arrow.left-bottom {
-  border-right-color: var(--light);
+  left: -6px;
+  border-width: 0 0 1px 1px;
 }
 
 .introjs-arrow.right,
 .introjs-arrow.right-bottom {
-  border-left-color: var(--light);
+  right: -6px;
+  border-width: 1px 1px 0 0;
+}
+
+.introjs-arrow.top,
+.introjs-arrow.bottom {
+  left: 16px;
+}
+
+.introjs-arrow.top-right,
+.introjs-arrow.bottom-right {
+  right: 16px;
 }
 
 /* The highlight: intro.js sizes it to the element plus helperElementPadding
@@ -106,59 +164,67 @@
    gap is the same on every side. */
 .introjs-helperLayer {
   box-sizing: border-box;
+  z-index: 1001 !important;
   border: 2px solid var(--secondary);
   border-radius: calc(var(--radius, 10px) + 2px);
-  box-shadow: 0 0 0 5000px rgba(5, 10, 16, 0.6) !important;
+  box-shadow: 0 0 0 5000px var(--tour-shade) !important;
 }
 
+/* The steps: one segment each across the card, filled up to the current one.
+   The line is drawn inside a 24px tall click target, for touch screens. */
 .introjs-bullets {
-  padding: 0 0 4px;
+  padding: 0 var(--space-4, 16px) var(--space-1, 4px);
 }
 
-/* The dot is drawn inside a 25px click target (padding), for touch screens */
+.introjs-bullets ul {
+  display: flex;
+  gap: var(--space-1, 4px);
+}
+
 .introjs-bullets ul li {
+  flex: 1;
+  float: none;
   margin: 0;
 }
 
-.introjs-bullets ul li a {
-  width: 7px;
-  height: 7px;
-  padding: 9px;
+.introjs-bullets ul li a,
+.introjs-bullets ul li a:hover,
+.introjs-bullets ul li a:focus,
+.introjs-bullets ul li a.active {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 24px;
+  border-radius: var(--radius-small, 6px);
   background: none;
-  transition: width 0.25s ease;
 }
 
 .introjs-bullets ul li a::before {
   content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 10px;
-  background: var(--lightgray);
-}
-
-.introjs-bullets ul li a.active,
-.introjs-bullets ul li a:hover {
-  background: none;
-  width: 20px;
-}
-
-.introjs-bullets ul li a.active::before,
-.introjs-bullets ul li a:hover::before {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
   background: var(--secondary);
+  transition: background-color 0.2s ease;
 }
 
-.introjs-bullets ul li a:focus-visible {
-  outline: 2px solid var(--secondary);
-  outline-offset: -2px;
+.introjs-bullets ul li:has(a.active) ~ li a::before {
+  background: color-mix(in srgb, var(--gray) 35%, transparent);
 }
 
+.introjs-bullets ul li a:hover::before,
+.introjs-bullets ul li:has(a.active) ~ li a:hover::before {
+  background: var(--tertiary);
+}
+
+/* The buttons: the site's controls; "Next" filled like the resume button */
 .introjs-tooltipbuttons {
-  border-top: 1px solid var(--lightgray);
-  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  border-top: 1px solid var(--lightgray);
 }
 
 /* intro.js's float clearfix would become a third flex item */
@@ -167,43 +233,51 @@
 }
 
 .introjs-button {
-  font-family: var(--bodyFont);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-shadow: none;
-  border-radius: var(--radius-small, 6px);
-  height: 2rem;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  padding: 0 0.85rem;
-  background: transparent;
-  color: var(--darkgray);
+  height: var(--control-size, 2.25rem);
+  padding: 0 var(--space-4, 16px);
   border: 1px solid var(--lightgray);
+  border-radius: var(--radius-small, 6px);
+  background: var(--light);
+  color: var(--darkgray);
+  font-family: var(--bodyFont);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-shadow: none;
 }
 
 .introjs-button:hover,
 .introjs-button:focus {
-  background: var(--highlight);
-  color: var(--dark);
   border-color: var(--secondary);
+  background: var(--light);
   box-shadow: none;
+  color: var(--secondary);
 }
 
-.introjs-nextbutton {
-  background: var(--secondary);
+.introjs-nextbutton,
+.introjs-nextbutton:focus {
   border-color: var(--secondary);
+  background: var(--secondary);
   color: var(--light);
 }
 
-.introjs-nextbutton:hover,
-.introjs-nextbutton:focus {
+.introjs-nextbutton:hover {
   background: color-mix(in srgb, var(--secondary) 85%, var(--dark));
   color: var(--light);
 }
 
-.introjs-disabled,
-.introjs-disabled:hover {
-  opacity: 0.5;
+.introjs-button:focus-visible,
+.introjs-skipbutton:focus-visible,
+.introjs-bullets ul li a:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.introjs-skipbutton:focus-visible,
+.introjs-bullets ul li a:focus-visible {
+  outline-offset: -2px;
 }
 
 body.introjs-open {
@@ -214,11 +288,16 @@ body.introjs-open {
   z-index: 1000 !important;
 }
 
-.introjs-helperLayer,
 .introjs-tooltipReferenceLayer {
   z-index: 1001 !important;
 }
 
-.introjs-tooltip {
-  z-index: 1002 !important;
+@media (prefers-reduced-motion: reduce) {
+  .introjs-overlay,
+  .introjs-helperLayer,
+  .introjs-tooltip,
+  .introjs-tooltipReferenceLayer,
+  .introjs-bullets ul li a::before {
+    transition: none;
+  }
 }

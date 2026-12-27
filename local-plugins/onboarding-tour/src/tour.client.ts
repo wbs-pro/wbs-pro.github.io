@@ -68,7 +68,8 @@ function buildSteps(mobile: boolean): Step[] {
   })
 }
 
-// Names for screen readers, which intro.js leaves out: the dialog is named by
+// The step count above the title, and names for screen readers, which intro.js
+// leaves out: the dialog is named by
 // its title, and the step dots are plain buttons ("Step 2 of 6"), not tabs.
 function labelTour(current: number) {
   const tooltip = document.querySelector(".introjs-tooltip")
@@ -79,6 +80,17 @@ function labelTour(current: number) {
   }
   document.querySelector(".introjs-bullets ul")?.removeAttribute("role")
   const dots = document.querySelectorAll(".introjs-bullets a")
+  // the small label above the title: "Site tour 2/6"
+  const header = document.querySelector(".introjs-tooltip-header")
+  if (header) {
+    let label = header.querySelector(".tour-label")
+    if (!label) {
+      label = document.createElement("p")
+      label.className = "tour-label"
+      header.prepend(label)
+    }
+    label.textContent = `Site tour ${current + 1}/${dots.length}`
+  }
   dots.forEach((dot, i) => {
     dot.parentElement?.removeAttribute("role")
     dot.setAttribute("aria-label", `Step ${i + 1} of ${dots.length}`)
@@ -154,7 +166,28 @@ function startTour() {
     }
   })
 
+  // A click on a step's segment goes to that step. intro.js 8.7's own handler
+  // (goToStep) doesn't wait for its first half, so it only moves to the next
+  // step; this one runs before it: jump beside the step, then move onto it.
+  const onSegmentClick = async (event: MouseEvent) => {
+    const segment = (event.target as Element).closest(".introjs-bullets a")
+    if (!segment) return
+    event.preventDefault()
+    event.stopPropagation()
+    const target = Number(segment.getAttribute("data-step-number")) - 1
+    const current = tour.getCurrentStep() ?? 0
+    if (target > current) {
+      if (target - 1 > current) await tour.setCurrentStep(target - 1)
+      await tour.nextStep()
+    } else if (target < current) {
+      if (target + 1 < current) await tour.setCurrentStep(target + 1)
+      await tour.previousStep()
+    }
+  }
+  document.addEventListener("click", onSegmentClick, true)
+
   tour.onExit(() => {
+    document.removeEventListener("click", onSegmentClick, true)
     if (mobile && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" })
   })
 
