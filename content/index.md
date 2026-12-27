@@ -3,10 +3,10 @@ publish: true
 title: Field Notes
 description: "William Bornet-Sédiey, IT and cybersecurity: security operations, systems and networks, AI-assisted engineering and AI security. Notes, lab write-ups and resume."
 created: 2024-08-31
-modified: 2026-12-17
+modified: 2026-12-27
 published: 2024-08-31
 date: 2024-08-31
-last-modified: 2026-12-17
+last-modified: 2026-12-27
 show-date: false
 ---
 
@@ -42,6 +42,8 @@ I'm a DevOps system administrator apprentice at KN Consulting, where I run the I
 >   - Courses and virtual labs I have completed, with links to my public profiles and the skills I learned.
 > - [📝 Blog](./blog/)
 >   - Real tasks and challenges I tackled, with the solutions and insights I found on my own: problem-solving and troubleshooting in practice.
+> - [[📚 Worth Your Time]]
+>   - Websites, YouTube channels and open source projects that interested me and that I think are worth someone's time.
 
 ## About Me
 
