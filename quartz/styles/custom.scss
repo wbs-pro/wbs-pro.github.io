@@ -940,6 +940,255 @@ body[data-slug="index"] {
   }
 }
 
+// "> [!cards|icons]" callout: the same cards with a small square icon beside
+// the title instead of a wide logo above it.
+.callout[data-callout="cards"][data-callout-metadata="icons"] > .callout-content > ul > li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-2) var(--space-3);
+
+  & > .image-embed {
+    margin: 0;
+  }
+
+  & > .image-embed > img,
+  & > img {
+    width: 40px;
+    height: 40px;
+    aspect-ratio: 1;
+    border: 0;
+  }
+
+  // level with the middle of its icon
+  & > a {
+    align-self: center;
+  }
+
+  & > ul {
+    grid-column: 1 / -1;
+  }
+}
+
+// "> [!projects]" callout: GitHub projects, one row each: logo, name and
+// description, then the release and status local-plugins/repo-status adds.
+// The whole row is the title's link. A folded one ("> [!projects]- Title") shows
+// its title as a bar that opens it.
+.callout[data-callout="projects"] {
+  // each at least 4.5:1 on the page background; the words carry the meaning too
+  --state-maintained: #1a7f37;
+  --state-quiet: #b45309;
+  --state-inactive: #c62828;
+
+  border: 0;
+  background: none;
+  padding: 0;
+  overflow: visible;
+
+  :root[saved-theme="dark"] & {
+    --state-maintained: #3fb950;
+    --state-quiet: #f0a030;
+    --state-inactive: #f8635a;
+  }
+
+  &:not(.is-collapsible) > .callout-title,
+  & > .callout-title > .callout-icon,
+  & .list-bullet {
+    display: none;
+  }
+
+  &.is-collapsible > .callout-title {
+    --color: var(--darkgray);
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--lightgray);
+    border-radius: var(--radius);
+    background: var(--light);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--secondary);
+    }
+  }
+
+  // folded: no line left from the list's own border
+  &.is-collapsed > .callout-content > ul {
+    border-width: 0;
+  }
+
+  & > .callout-content {
+    overflow: visible;
+  }
+
+  & > .callout-content > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--lightgray);
+    border-radius: var(--radius);
+    background: var(--light);
+    overflow: hidden;
+  }
+
+  & > .callout-content > ul > li {
+    position: relative;
+    display: grid;
+    grid-template:
+      "logo title status" auto
+      "logo about status" auto
+      / 40px 1fr 11.5rem;
+    align-items: center;
+    column-gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    transition: background 0.2s ease;
+
+    & + li {
+      border-top: 1px solid var(--lightgray);
+    }
+
+    & > .image-embed {
+      grid-area: logo;
+      display: block;
+      margin: 0;
+      line-height: 0;
+    }
+
+    & > .image-embed > img,
+    & > img {
+      grid-area: logo;
+      display: block;
+      width: 40px;
+      height: 40px;
+      margin: 0;
+      border-radius: var(--radius-small);
+      content-visibility: visible;
+    }
+
+    & > a {
+      grid-area: title;
+      justify-self: start;
+      padding: 0;
+      background: none;
+      color: var(--dark);
+      font-weight: 600;
+      text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    // the description, then the GitHub link on the same line
+    & > ul {
+      grid-area: about;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--darkgray);
+      font-size: 0.9rem;
+      line-height: 1.5;
+
+      & > li {
+        display: inline;
+        margin: 0;
+      }
+
+      // above the title link, which covers the whole row; kept on one line
+      // with its icon
+      & a {
+        position: relative;
+        z-index: 1;
+        white-space: nowrap;
+      }
+    }
+
+    &:hover {
+      background: var(--highlight);
+
+      & > a {
+        color: var(--secondary);
+      }
+    }
+
+    &:has(> a:focus-visible) {
+      outline: 2px solid var(--secondary);
+      outline-offset: -2px;
+    }
+  }
+
+  .repo-status {
+    grid-area: status;
+    display: flex;
+    flex-flow: column;
+    gap: 2px var(--space-3);
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--gray);
+
+    &[data-state="maintained"] {
+      --state: var(--state-maintained);
+    }
+
+    &[data-state="quiet"] {
+      --state: var(--state-quiet);
+    }
+
+    &[data-state="inactive"] {
+      --state: var(--state-inactive);
+    }
+  }
+
+  .repo-status time {
+    white-space: nowrap;
+  }
+
+  .repo-state {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 600;
+    color: var(--state);
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+
+  // phones: the status goes under the description
+  @media (max-width: 600px) {
+    & > .callout-content > ul > li {
+      grid-template:
+        "logo title" auto
+        "logo about" auto
+        "logo status" auto
+        / 40px 1fr;
+      align-items: start;
+      column-gap: var(--space-3);
+    }
+
+    .repo-status {
+      flex-flow: row wrap;
+      margin-top: var(--space-1);
+    }
+  }
+}
+
 // "> [!actions]" callout: its links as a row of buttons, the first one filled
 .callout[data-callout="actions"] {
   border: 0;
@@ -1043,7 +1292,7 @@ $icon-external: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 a.external .external-icon {
   width: 0.7em;
   height: 0.7em;
-  margin: 0 0.1em 0 0.15em;
+  margin: 0 0.1em 0 0.35em;
   vertical-align: 0.05em;
   background-color: currentColor;
   mask: $icon-external no-repeat center / contain;
@@ -1052,6 +1301,16 @@ a.external .external-icon {
   & > path {
     display: none;
   }
+}
+
+// "> [!projects]" rows without a logo: GitHub's mark in its place
+.callout[data-callout="projects"] > .callout-content > ul > li:not(:has(img))::before {
+  content: "";
+  grid-area: logo;
+  width: 40px;
+  height: 40px;
+  background-color: var(--gray);
+  mask: $logo-github no-repeat center / 32px;
 }
 
 footer ul li a,

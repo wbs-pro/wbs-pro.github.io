@@ -306,7 +306,24 @@ and remove `typography`, `colors` and that option from the config.
   `> [!cards]` callouts (three cards to a row on computers, so the order of
   the list sets the rows). Logos are
   2:1 images with their own background in the vault's
-  `Blog/Media/Support/` (`support-<name>.webp`).
+  `Blog/Media/Support/` (`support-<name>.webp`); the people's pictures are
+  128x128 there (`person-<name>.webp`), in a `> [!cards|icons]` callout.
+- `📚 Worth Your Time` shows websites and YouTube channels as
+  `> [!cards|icons]` callouts (cards with a small square icon beside the
+  title, from `Blog/Media/Icons/`) and the open source projects you follow
+  as `> [!projects]` callouts, one row per project: a small square logo
+  (`![[project-<name>.webp|<Name> logo|40]]`, 128x128, in the vault's
+  `Blog/Media/Projects/`), the title link, the description, and a link to
+  the GitHub repository. `local-plugins/repo-status` adds each project's
+  latest release and a status, asked from GitHub at each build (every Monday
+  at the latest, or **Run workflow** on the Actions tab): green, a release or
+  commit in the last 6 months; orange, nothing since; red, archived, removed
+  from GitHub, or nothing for a year. The two limits, and a `deprecated`
+  list for projects given up without being archived, are its options in
+  `quartz.config.yaml`. If GitHub can't be reached during a build, the rows
+  show without a status until the next one. A `-` (`> [!projects]- Title`)
+  folds the list behind its title, as for the AI safety tools. A project
+  without a logo gets GitHub's mark.
 - Lab and project write-ups go in a `Projects` folder in the vault, written
   from `Blog/Templates/Template - Lab write-up`. When the first one is
   ready, add `publish: true` to it and to `Projects/index.md`, and remove the
