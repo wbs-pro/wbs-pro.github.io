@@ -53,7 +53,12 @@ jobs:
       - name: Install Quartz plugins
         run: npm run install-plugins
 
+      # The token (read-only, made by GitHub for this run) is for
+      # local-plugins/repo-status, which asks GitHub for projects' releases:
+      # without it GitHub allows too few requests from shared machines.
       - name: Build site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npx quartz build
 
       # The resume is edited on Reactive Resume (rxresu.me). Its public PDF is

@@ -61,6 +61,12 @@
       "commit": "local",
       "installedAt": "2026-12-12T19:14:57.778Z"
     },
+    "repo-status": {
+      "source": "./local-plugins/repo-status",
+      "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\repo-status",
+      "commit": "local",
+      "installedAt": "2026-12-27T19:39:38.496Z"
+    },
     "resume": {
       "source": "./local-plugins/resume",
       "resolved": "C:\\Users\\$ROOT\\Documents\\GitHub\\quartz\\local-plugins\\resume",

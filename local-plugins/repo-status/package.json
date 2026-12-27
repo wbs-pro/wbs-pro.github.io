@@ -1,0 +1,28 @@
+{
+  "name": "repo-status",
+  "version": "1.0.0",
+  "description": "Shows on each row of a [!projects] callout the GitHub project's latest release and whether it is still maintained.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "repo-status",
+    "displayName": "GitHub project status",
+    "category": "transformer",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 66,
+    "defaultEnabled": true,
+    "defaultOptions": {}
+  }
+}

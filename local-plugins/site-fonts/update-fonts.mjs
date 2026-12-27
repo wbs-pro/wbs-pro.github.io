@@ -80,6 +80,9 @@ const ICONS = {
   "☁": "cloud", // cloud and Microsoft 365
   "📈": "graph-up", // monitoring and self-hosting
   "📋": "clipboard-check", // project management
+  // Worth Your Time sections
+  "▶": "youtube", // YouTube channels
+  "🐙": "github", // open source projects
   // the help tour and post details
   "🧭": "compass", // tour welcome
   "🔍": "search",

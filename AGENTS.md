@@ -71,8 +71,8 @@ Noto Emoji for the rest; regenerate with `npm run update-fonts`, which puts a co
 through `additionalHead`: the RSS link, `robots` meta, and JSON-LD WebSite,
 BlogPosting (under `blog/`, unless `show-date: false`) or WebPage, and
 breadcrumbs, all pointing at the profile plugin's Person `@id`
-`https://<baseUrl>/#person`), and one transformer,
-`emoji-text` (removes U+FE0F at build time so every emoji uses the site's
+`https://<baseUrl>/#person`), and two transformers:
+`repo-status` (on the rows of a `[!projects]` callout: latest release and maintained/quiet/inactive status of the linked GitHub repository, fetched at build time with the workflow's `GITHUB_TOKEN`, cached 12 h in `node_modules/.cache`; styles in `custom.scss`) and `emoji-text` (removes U+FE0F at build time so every emoji uses the site's
 one-colour fonts). Explorer order and filter: `quartz.ts`; its
 functions run in the browser after `toString()`, so no named inner functions
 (the build wraps them in an `__name` helper the browser lacks). Quartz places one component per plugin, so new features

@@ -483,6 +483,17 @@ plugins:
     enabled: true
     options: {}
     order: 50
+  # Rows of a "[!projects]" callout: each GitHub project's latest release
+  # and a green, orange or red status, asked from GitHub at each build
+  - source: ./local-plugins/repo-status
+    enabled: true
+    options:
+      quietAfterMonths: 6 # orange: no release or commit for this long
+      inactiveAfterMonths: 12 # red (archived projects are always red)
+      # projects given up without being archived, as "owner/name": red too
+      deprecated: []
+    # after Quartz has resolved the notes' links (60)
+    order: 66
 layout:
   groups:
     toolbar:
