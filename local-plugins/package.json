@@ -12,7 +12,7 @@
     "check-content": "node check-content.mjs"
   },
   "devDependencies": {
-    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/noto-emoji": "^5.3.3",
     "bootstrap-icons": "^1.13.2",
